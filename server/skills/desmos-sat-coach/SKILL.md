@@ -163,7 +163,10 @@ Use for: "which expression is equivalent", "which form shows the vertex / growth
 ### 11. Statistics with lists
 - `L = [4, 8, 8, 10, 15]`, then `mean(L)`, `median(L)`, `stdev(L)` (sample), `stdevp(L)` (population), `total(L)`, `max(L)`, `min(L)`.
 - Unknown data value: put x in the list and graph it, e.g. `y = mean([4, 8, 8, 10, 15, x])` and `y = 10`.
-- Comparing spread: type `stdev` for each set instead of guessing.
+- Comparing spread: type `stdev` for each set instead of guessing. Or skip calculating: clustered/tall peak = small SD, flat/wide = big SD; adding or subtracting a constant leaves SD unchanged; multiplying by k multiplies SD by |k|; adding a value equal to the mean lowers SD, an outlier raises it; a symmetric dot plot's median is its center.
+- Rational function with given zeros and a missing vertical line x = k: zeros build the numerator, e.g. (x - 5)(x - 6); the denominator is 0 at x = k (2k + c = 0). Desmos: a table of the zeros, then `y_1 ~ x_1^2 + a x_1 + b`.
+- Map/scale with a resized side: new miles per inch = old / (new side / old side). 65% shorter: 17/0.35 = 48.57; 65% bigger: 17/1.65 = 10.30. Multiplying (17 x 0.35) is the trap.
+- 1 radian = 180/pi, about 57.3 degrees.
 
 ### 12. Percent and exponential chains
 - Multiply factors: up 20% then down 25% is `1.2*0.75`.

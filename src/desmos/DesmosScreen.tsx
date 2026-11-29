@@ -91,6 +91,12 @@ export function DesmosScreen({ screen, compact = false, overlay }: { screen: Scr
   const svg = useMemo(() => renderDesmosSvg(screen), [screen])
   const src = useMemo(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, [svg])
   const fitted = screen.lines.filter((l) => l.params?.length)
+  // warm up the live calculator while the student reads, so "Live" opens at once
+  useEffect(() => {
+    const idle = (window as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback
+    const t = idle ? idle(() => void loadDesmos().catch(() => {})) : window.setTimeout(() => void loadDesmos().catch(() => {}), 1500)
+    return () => (idle ? undefined : window.clearTimeout(t))
+  }, [])
 
   function save() {
     const img = new Image()

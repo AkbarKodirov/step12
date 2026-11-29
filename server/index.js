@@ -7,7 +7,7 @@ import { GoogleGenAI } from '@google/genai'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { answerValue, DESMOS_GUIDE, prepareScreen } from './desmos.js'
+import { answerValue, DESMOS_GUIDE, prepareScreen, SAT_SHORTCUTS } from './desmos.js'
 import { backupNames, groqGenerate, groqReady, groqStream, mistralGenerate, mistralReady, mistralStream, othersReady, restBackup } from './groq.js'
 import { scanMessages } from './scan.js'
 import { findQuestion, memoryNote, memorySize, practiceSummary } from './retrieve.js'
@@ -429,7 +429,7 @@ const MATH_STYLE = `- Keep answers short and scannable; use plain text, not mark
   $x^2 - 5x + 6 = 0$, $\\frac{4}{7}$, $\\sqrt{2}$, $x \\le 3$, $a = -1$, $(x+1)^{3}$. Never write raw x^2, 4/7 or sqrt(2) in prose.
   Desmos lines (what the student types) go in \`backticks\` exactly as typed, e.g. \`a + 7 ~ 6\` — never inside $…$. Write money as 5 dollars (or \\$5).
 `
-const HUMO_CHAT = HUMO_SYSTEM.replace(PLAIN_MATH_RULE, MATH_STYLE)
+const HUMO_CHAT = `${HUMO_SYSTEM.replace(PLAIN_MATH_RULE, MATH_STYLE)}\n\n${SAT_SHORTCUTS}`
 const HUMO_FULL = `${HUMO_CHAT}\n\n${DESMOS_GUIDE}\n\n${PLAN_GUIDE}`
 // Ask Humo (the free 3-a-day chat) does not do Desmos Lab's job: Desmos-style solving belongs to Desmos Lab and its own quota.
 const HUMO_ASK = `${HUMO_CHAT}\n\n${PLAN_GUIDE}\n\nASK HUMO vs DESMOS LAB: this is the Ask Humo chat. Desmos Lab is a separate tool (/app/desmos) that solves SAT Math questions the Desmos way (photos, regression, graph screens).
@@ -488,25 +488,33 @@ async function finishReply(text, { expect, question, screen } = {}) {
   const desmos = []
   let plan = null
   const blocks = [...text.matchAll(/```desmos\s*([\s\S]*?)```/g)].slice(0, 3)
-  for (const m of blocks) {
-    let marker = ''
-    try {
-      let spec = parseSpec(m[1])
-      let r = prepareScreen(spec, { expect })
-      // up to two repairs: the checker's errors go back to Gemini with the question and the checked answer
-      for (let k = 0; k < 2 && r.errors.length && gemini; k++) {
-        spec = await repairDesmos(spec, r.errors, question, expect).catch(() => spec)
-        r = prepareScreen(spec, { expect })
+  // each screen is checked (and repaired, which is a model call) at the same time, not one after the other
+  const checked = await Promise.all(
+    blocks.map(async (m) => {
+      try {
+        let spec = parseSpec(m[1])
+        let r = prepareScreen(spec, { expect })
+        // up to two repairs: the checker's errors go back to Gemini with the question and the checked answer
+        for (let k = 0; k < 2 && r.errors.length && gemini; k++) {
+          spec = await repairDesmos(spec, r.errors, question, expect).catch(() => spec)
+          r = prepareScreen(spec, { expect })
+        }
+        if (r.errors.length) console.warn('Desmos screen refused:', r.errors)
+        return r.errors.length ? null : r.screen
+      } catch (e) {
+        console.warn('Desmos block unreadable:', e.message)
+        return null
       }
-      if (!r.errors.length) {
-        marker = `[[desmos:${desmos.length}]]`
-        desmos.push(r.screen)
-      } else console.warn('Desmos screen refused:', r.errors)
-    } catch (e) {
-      console.warn('Desmos block unreadable:', e.message)
+    }),
+  )
+  blocks.forEach((m, i) => {
+    let marker = ''
+    if (checked[i]) {
+      marker = `[[desmos:${desmos.length}]]`
+      desmos.push(checked[i])
     }
     text = text.replace(m[0], marker || (screen ? '[[desmos-slot]]' : ''))
-  }
+  })
   // Desmos Lab: the model skipped the desmos block, wrote it as plain code, or every repair failed → build the screen separately
   if (screen && !desmos.length && gemini && /\bType this\b/i.test(text)) {
     try {
@@ -665,14 +673,46 @@ function settle(promises, ms) {
 // the whole check gets at most this long, so a slow or busy model can't keep the student waiting for minutes
 const CHECK_MS = 25_000
 const TIEBREAK_MS = 12_000
+const GRACE_MS = 8_000 // how long the second solve may trail the first
 const FIRST_MS = 35_000 // extra wait when neither solve is back after CHECK_MS
 
 /** Two independent solves (each checked with Python); if they disagree, a third one decides. Null when it can't be settled.
  * Solves that are still running after CHECK_MS are not waited for: Humo then uses the answer that did arrive. */
+const CHECKED = new Map() // question text → { at, v } so a repeat, a retry or "explain again" doesn't pay for the double solve again
+const CHECKED_INFLIGHT = new Map()
+const CHECKED_TTL = 30 * 60_000
 async function verifiedAnswer(contents) {
+  const last = contents[contents.length - 1]
+  const key = last?.parts?.some((p) => p.inlineData) ? '' : String(last?.parts?.map((p) => p.text || '').join(' ') || '').replace(/\s+/g, ' ').trim().toLowerCase()
+  if (!key || key.length < 12) return verifiedAnswerUncached(contents)
+  const hit = CHECKED.get(key)
+  if (hit && Date.now() - hit.at < CHECKED_TTL) return hit.v
+  // two students (or two taps) asking the same thing share one check
+  let run = CHECKED_INFLIGHT.get(key)
+  if (!run) {
+    run = verifiedAnswerUncached(contents)
+      .then((v) => {
+        if (v?.kind === 'math' && v.agreed) {
+          CHECKED.set(key, { at: Date.now(), v })
+          if (CHECKED.size > 300) CHECKED.delete(CHECKED.keys().next().value)
+        }
+        return v
+      })
+      .finally(() => CHECKED_INFLIGHT.delete(key))
+    CHECKED_INFLIGHT.set(key, run)
+  }
+  return run
+}
+
+async function verifiedAnswerUncached(contents) {
   const input = flatContents(contents)
   const solves = [solveOnce(input, 0.2).catch(() => null), solveOnce(input, 0.8).catch(() => null)]
-  let got = await settle(solves, CHECK_MS)
+  // answer time: once the FIRST solve is back, the second gets only GRACE_MS more (not the full CHECK_MS);
+  // if it is late, Humo goes ahead with the one checked answer and thinks harder while writing
+  const firstKind = Promise.race([...solves.map((p) => p.then((x) => (x?.kind ? x : new Promise(() => {})))), Promise.all(solves).then(() => null)])
+  let waitTimer
+  await Promise.race([firstKind, new Promise((r) => (waitTimer = setTimeout(r, CHECK_MS)))]).finally(() => clearTimeout(waitTimer))
+  let got = await settle(solves, GRACE_MS)
   // nothing back yet (busy models): an unchecked answer is often wrong, so wait a little longer for the first solve
   if (!got.some((x) => x?.kind)) {
     const firstGood = Promise.race([...solves.map((p) => p.then((x) => (x?.kind ? x : new Promise(() => {})))), Promise.all(solves).then(() => null)])

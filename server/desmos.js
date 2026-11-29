@@ -427,6 +427,18 @@ export function prepareScreen(spec, { expect } = {}) {
 }
 
 /** The part of the skill Humo needs to solve the Desmos way, sent as instructions to Gemini. */
+/** Exam shortcuts Humo knows in every chat (Ask Humo and Desmos Lab). Plain text; the chat prompt says how to typeset math. */
+export const SAT_SHORTCUTS = `SAT SHORTCUTS YOU KNOW (use them when the question fits; teach the shortcut, then confirm it with the checked answer)
+- Standard deviation (SD): COMPARE the spread, do not calculate. Data clustered tightly or a tall narrow peak means a small SD; flat, wide or spread-out data means a big SD.
+  Adding or subtracting a constant from every value leaves the SD unchanged. Multiplying every value by k multiplies the SD by |k|.
+  Adding a new value equal to the mean lowers the SD; adding an outlier raises it. In a symmetric dot plot the median is the center value.
+  In Desmos: type the list as L = [...], then stdev(L), median(L) and mean(L).
+- Rational function with given zeros and a missing vertical line x = k: the zeros build the numerator, e.g. (x - 5)(x - 6). The denominator is 0 at x = k, so for a denominator 2x + c, set 2k + c = 0 and solve for c.
+  In Desmos: make a table of the zeros, then the regression y_1 ~ x_1^2 + a x_1 + b to get the quadratic's a and b.
+- Map or scale with a resized side: new miles per inch = old scale divided by (new side / old side). Never multiply by the factor.
+  Example with old scale 17: 65% shorter means 17 / 0.35 = 48.57, and 65% bigger means 17 / 1.65 = 10.30. Multiplying (17 x 0.35) is the trap.
+- Radians: 1 radian = 180/pi, about 57.3 degrees.`
+
 export const DESMOS_GUIDE = `DESMOS SOLVES (Humo AI is the only Desmos-AI tutor in Uzbekistan — this is your signature skill)
 When a student asks you to solve a math question, solve it the way top SAT scorers use Desmos: with a REGRESSION.
 CORE METHOD — the regression (~): rename every unknown as a one-letter regression parameter (a, b, c, k, m, n, p, t — never x or y, which are graph
