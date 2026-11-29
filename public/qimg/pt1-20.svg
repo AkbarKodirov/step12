@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" font-family="Onest, Arial, sans-serif" font-size="14" font-style="italic" fill="#0b1d36">
+<circle cx="140" cy="110" r="85" fill="none" stroke="#0b1d36" stroke-width="1.6"/>
+<g fill="none" stroke="#0b1d36" stroke-width="1.6" stroke-linejoin="round"><path d="M100.1 35.1 L140 110 L100.1 184.9 M100.1 35.1 L225 110 L100.1 184.9"/></g>
+<text x="87" y="32">C</text><text x="87" y="204">B</text><text x="232" y="115">A</text><text x="143" y="126">O</text>
+<g font-style="normal" font-size="10"><text x="108" y="60">19°</text><text x="108" y="168">19°</text></g>
+</svg>

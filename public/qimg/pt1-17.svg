@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" font-family="Onest, Arial, sans-serif" font-size="14" font-style="italic" fill="#0b1d36">
+<g fill="none" stroke="#0b1d36" stroke-width="1.6" stroke-linejoin="round">
+<path d="M70 200 L220 200 L300 160 M70 200 L170 20 L220 200 M170 20 L300 160"/>
+<path d="M70 200 L150 160 L300 160" stroke-dasharray="5 4"/>
+<path d="M170 20 V150" stroke-dasharray="5 4"/>
+<path d="M150 160 L170 150" stroke-width="0"/>
+</g>
+<path d="M172 150 V142 H180" fill="none" stroke="#0b1d36" stroke-width="1.2" transform="translate(-6 8)"/>
+<text x="176" y="100">h</text><text x="268" y="196">w</text><text x="142" y="220">ℓ</text>
+</svg>

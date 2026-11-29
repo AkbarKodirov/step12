@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 290" font-family="Onest, Arial, sans-serif" font-size="13" fill="#0b1d36">
+<g fill="none" stroke="#0b1d36" stroke-width="1.6">
+<ellipse cx="170" cy="60" rx="55" ry="17"/><ellipse cx="170" cy="60" rx="46" ry="12.5"/>
+<path d="M115 60 V232 M225 60 V232"/><path d="M115 232 A55 17 0 0 0 225 232"/>
+<path d="M115 38 V28 M225 38 V28" stroke-width="1"/><path d="M115 33 H225" stroke-width="1"/>
+<path d="M262 60 V232" stroke-width="1"/><path d="M262 60 l-4 9 h8 z M262 232 l-4 -9 h8 z" fill="#0b1d36" stroke="none"/>
+<path d="M98 56 L127 62" stroke-width="1"/>
+</g>
+<text x="170" y="24" text-anchor="middle">outside diameter</text>
+<text x="96" y="52" text-anchor="end">wall thickness</text>
+<text x="272" y="150">height</text>
+</svg>
