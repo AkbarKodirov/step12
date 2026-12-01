@@ -934,6 +934,20 @@ The function f is defined by f(x) = 50(1.21)^(x/2). For every increase of 1 in x
 - **Trap:** Answering 21: that is the increase for a step of 2.
 - **Next time:** Growth per step: compare two outputs one step apart with ~ and read p.
 
+### ADV-51 · Identity with product of binomials: two possible c (hard)
+
+(ax + 2)(bx + 7) = 15x^2 + cx + 14  
+In the equation above, a, b, and c are positive constants, and a + b = 8. If the equation is true for all values of x, what is one possible value of c?
+
+- **Answer:** 31 (41 also works)
+- **Hint 1:** Expand the left side and match it to 15x^2 + cx + 14. The x^2 terms give ab = 15, and the x terms give c = 7a + 2b.
+- **Hint 2:** Let x = a and y = b. Graph x + y = 8 and xy = 15, then click the intersections.
+- **Desmos:** x + y = 8 | xy = 15 | Click both intersections: (3, 5) and (5, 3). | Type 7x + 2y and evaluate at each point: (3, 5) gives 31 and (5, 3) gives 41. | Either 31 or 41 is a possible value of c.
+- **Look for:** Two intersection points, (3, 5) and (5, 3), each giving a different c.
+- **Why:** Expanding: abx^2 + (7a + 2b)x + 14. So ab = 15 and c = 7a + 2b. With a + b = 8 and ab = 15, a and b are 3 and 5. If a = 3, b = 5: c = 21 + 10 = 31. If a = 5, b = 3: c = 35 + 6 = 41. Both 31 and 41 work.
+- **Trap:** Stopping at the first intersection. Both (3, 5) and (5, 3) are valid, so there are two possible values of c: 31 and 41.
+- **Next time:** Treat a and b as x and y, graph the two conditions, click every intersection, then evaluate the expression you need at each point.
+
 ## Problem-Solving and Data Analysis
 
 ### PSD-01 · Linear regression prediction (hard)

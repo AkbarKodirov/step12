@@ -344,7 +344,7 @@ Pure percent arithmetic, unit conversions, probability from a two-way table, and
 
 ## Question bank
 
-132 verified questions live in `references/question-bank.md` (readable) and `references/question-bank.json` (for the script). Every answer was checked with a computer algebra system. Index:
+133 verified questions live in `references/question-bank.md` (readable) and `references/question-bank.json` (for the script). Every answer was checked with a computer algebra system. Index:
 
 | ID | Domain | Skill | Difficulty |
 |---|---|---|---|
@@ -479,5 +479,6 @@ Pure percent arithmetic, unit conversions, probability from a two-way table, and
 | ADV-48 | Advanced Math | Function on a list of inputs with a restriction | very hard |
 | ADV-49 | Advanced Math | No real solutions: read the discriminant inequality | hard |
 | ADV-50 | Advanced Math | Percent change per step from an exponential | hard |
+| ADV-51 | Advanced Math | Identity with product of binomials: two possible c | hard |
 | PSD-28 | Problem-Solving and Data Analysis | Mean equals median: graph both | very hard |
 
