@@ -6,7 +6,7 @@ import { GoldSwords } from '../icons'
 import { Confetti } from '../../components/motion'
 import { useAuth } from '../../lib/auth'
 import { useStore } from '../store'
-import { markLimit, noteUse, openUpgrade, useAccount } from '../account'
+import { markLimit, openUpgrade, refreshAccount, useAccount } from '../account'
 import { Passage } from './TakeTest'
 
 type Lang = 'en' | 'ru' | 'uz'
@@ -14,7 +14,7 @@ const T: Record<Lang, Record<string, string>> = {
   en: {
     title: 'Duels', sub: 'Challenge a friend or a student online. Same SAT questions, same clock, fastest correct answers win.',
     find: 'Find an opponent', findSub: 'Match with a student who is online now', invite: 'Invite a friend', inviteSub: 'Share a link or a code',
-    haveCode: 'Have a code?', join: 'Join', codePh: 'Enter code', left: 'free duels left today', none: 'Your free duels for today are used. Go Pro or come back tomorrow.', pro: 'Unlimited duels with Pro',
+    haveCode: 'Have a code?', join: 'Join', codePh: 'Enter code', left: 'free duel left today', daily: 'Free accounts get 1 duel a day. It counts only when a duel starts with an opponent. Pro has unlimited duels.', none: 'Your free duel for today is used. Go Pro or come back tomorrow.', pro: 'Unlimited duels with Pro',
     how: 'How it works', how1: '7 questions, the same for both', how2: '45 seconds each', how3: 'Correct = 100 points + up to 50 for speed',
     searching: 'Looking for an opponent…', searchingSub: 'Stay on this screen. We stop looking after 45 seconds.', online: 'searching now', cancel: 'Cancel',
     timeout: 'No opponent is online right now', timeoutSub: 'Try again in a minute, or invite a friend with a link.', again: 'Try again',
@@ -29,7 +29,7 @@ const T: Record<Lang, Record<string, string>> = {
   ru: {
     title: 'Дуэли', sub: 'Бросьте вызов другу или студенту онлайн. Одни и те же вопросы SAT, одно время, побеждает самый быстрый верный ответ.',
     find: 'Найти соперника', findSub: 'Соперник, который сейчас онлайн', invite: 'Пригласить друга', inviteSub: 'Отправьте ссылку или код',
-    haveCode: 'Есть код?', join: 'Войти', codePh: 'Введите код', left: 'бесплатных дуэлей сегодня', none: 'Бесплатные дуэли на сегодня закончились. Подключите Pro или вернитесь завтра.', pro: 'Безлимитные дуэли с Pro',
+    haveCode: 'Есть код?', join: 'Войти', codePh: 'Введите код', left: 'бесплатная дуэль сегодня', daily: 'У бесплатного аккаунта 1 дуэль в день. Она тратится, только когда дуэль началась с соперником. В Pro дуэли безлимитные.', none: 'Бесплатная дуэль на сегодня использована. Подключите Pro или вернитесь завтра.', pro: 'Безлимитные дуэли с Pro',
     how: 'Как это работает', how1: '7 одинаковых вопросов для обоих', how2: 'по 45 секунд на вопрос', how3: 'Верно = 100 очков + до 50 за скорость',
     searching: 'Ищем соперника…', searchingSub: 'Оставайтесь на этом экране. Поиск длится 45 секунд.', online: 'ищут сейчас', cancel: 'Отмена',
     timeout: 'Сейчас нет соперников онлайн', timeoutSub: 'Попробуйте через минуту или пригласите друга по ссылке.', again: 'Повторить',
@@ -44,7 +44,7 @@ const T: Record<Lang, Record<string, string>> = {
   uz: {
     title: 'Duellar', sub: "Do'stingiz yoki onlayn talaba bilan bellashing. Bir xil SAT savollari, bir xil vaqt, eng tez to'g'ri javob yutadi.",
     find: 'Raqib topish', findSub: 'Hozir onlayn bo‘lgan talaba bilan', invite: "Do'stni taklif qilish", inviteSub: 'Havola yoki kodni yuboring',
-    haveCode: 'Kod bormi?', join: 'Qo‘shilish', codePh: 'Kodni kiriting', left: 'ta bepul duel qoldi', none: 'Bugungi bepul duellar tugadi. Pro oling yoki ertaga qayting.', pro: 'Pro bilan cheksiz duellar',
+    haveCode: 'Kod bormi?', join: 'Qo‘shilish', codePh: 'Kodni kiriting', left: 'ta bepul duel qoldi', daily: 'Oddiy akkauntda kuniga 1 ta duel bor. U faqat raqib bilan duel boshlanganda hisoblanadi. Pro’da duellar cheksiz.', none: 'Bugungi bepul duel ishlatildi. Pro oling yoki ertaga qayting.', pro: 'Pro bilan cheksiz duellar',
     how: 'Qanday ishlaydi', how1: 'Ikkalangiz uchun bir xil 7 ta savol', how2: 'Har biriga 45 soniya', how3: "To'g'ri = 100 ball + tezlik uchun 50 gacha",
     searching: 'Raqib qidirilmoqda…', searchingSub: 'Shu ekranda qoling. Qidiruv 45 soniya davom etadi.', online: 'hozir qidirmoqda', cancel: 'Bekor qilish',
     timeout: 'Hozir onlayn raqib yo‘q', timeoutSub: "Bir daqiqadan keyin urinib ko'ring yoki do'stingizni havola orqali taklif qiling.", again: 'Qayta urinish',
@@ -96,6 +96,7 @@ export default function Duels() {
   const [hist, setHist] = useState<Hist | null>(null)
   const [offline, setOffline] = useState(false)
   const joined = useRef(false)
+  const counted = useRef('')
 
   const api = useCallback(
     async (path: string, method = 'GET', body?: unknown) => {
@@ -147,7 +148,6 @@ export default function Duels() {
       const { r, data } = await api('/queue', 'POST')
       if (limitHit(r, data)) return
       if (!r.ok) return setMsg(data.error || t.err)
-      if (!acc.pro) noteUse('duel')
       if (data.status === 'matched') return goDuel(data.id)
       setSearchInfo({ searching: 1, waited: 0 })
       setMode('searching')
@@ -166,7 +166,6 @@ export default function Duels() {
       const { r, data } = await api('/invite', 'POST')
       if (limitHit(r, data)) return
       if (!r.ok) return setMsg(data.error || t.err)
-      if (!acc.pro) noteUse('duel')
       setParams({ d: data.id }, { replace: true })
       setMode('duel')
     } catch {
@@ -186,7 +185,6 @@ export default function Duels() {
       const { r, data } = await api('/join', 'POST', { code: clean })
       if (limitHit(r, data)) return
       if (!r.ok) return setMsg(data.error || t.err)
-      if (!acc.pro) noteUse('duel')
       goDuel(data.id)
     } catch {
       setMsg(t.err)
@@ -241,6 +239,11 @@ export default function Duels() {
           setOffline(false)
           setOffset((data as Duel).now - Date.now())
           setDuel(data as Duel)
+          // the free daily duel is spent only when a duel really starts with an opponent
+          if ((data as Duel).status !== 'waiting' && (data as Duel).opp && counted.current !== duelId) {
+            counted.current = duelId
+            refreshAccount()
+          }
         }
       } catch {
         if (!stop) setOffline(true)
@@ -339,7 +342,7 @@ export default function Duels() {
               {t.join}
             </button>
           </form>
-          {acc.loaded && !acc.pro && <p className="relative mt-4 text-[12.5px] text-cream/60">{left > 0 ? `${left} ${t.left}` : t.none}</p>}
+          {acc.loaded && !acc.pro && <p className="relative mt-4 text-[12.5px] text-cream/60">{left > 0 ? `${left} ${t.left}` : t.none}<br />{t.daily}</p>}
           {msg && <p className="relative mt-3 text-[13px] text-orange-300">{msg}</p>}
           <div className="relative mt-6 grid gap-2 text-left text-[12.5px] text-cream/70 sm:grid-cols-3">
             {[t.how1, t.how2, t.how3].map((x) => (

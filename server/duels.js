@@ -11,6 +11,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomBytes } from 'node:crypto'
 import { kvAll, kvGet, kvSet } from './kv.js'
+import { nextReset, planOf, usageOf } from './billing.js'
+import { FREE_LIMITS } from '../shared/plans.js'
 
 const BANK = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'bank', 'bank.json')
 const ROUNDS = 7
@@ -214,20 +216,23 @@ function scoreOfShown(d, pid) {
   return (d.answers[pid] || []).reduce((s, a, r) => s + (d.status === 'done' || r < d.round || (r === d.round && d.closedAt) ? a?.pts || 0 : 0), 0)
 }
 
-export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, usageOf, FREE_LIMITS }) {
+export function mountDuels(app, { auth, getUser, account, takeUse, refundUse }) {
   const me = async (req, res) => {
     const u = await account(req.user.email)
     if (!u) res.status(401).json({ error: 'Log in again to duel.' })
     return u
   }
-  /** One duel counts against the free daily cap when it is joined or searched for; a search that finds nobody gives it back. */
-  const spend = async (u, req, res) => {
-    const use = await takeUse(u, req.user.email, 'duel')
-    if (!use.ok) {
-      res.status(402).json({ code: 'limit', feature: 'duel', resetAt: use.resetAt, error: "You've used today's free duels. Go Pro for unlimited duels, or come back tomorrow." })
-      return false
-    }
-    return true
+  const limitMsg = "You've used today's free duel. Free accounts get one duel a day. Go Pro for unlimited duels, or come back tomorrow."
+  const isPro = (u) => planOf(u, u.email).tier === 'pro'
+  /** Free students get one duel a day. This only checks the pass is still there; it is spent when a duel really starts with an opponent. */
+  const canDuel = async (u) => isPro(u) || (await usageOf(u.id)).duel < (FREE_LIMITS.duel ?? 1)
+  const deny = (res, u) => {
+    res.status(402).json({ code: 'limit', feature: 'duel', resetAt: nextReset(), error: limitMsg })
+    return false
+  }
+  const spend = async (u, res) => {
+    const use = await takeUse(u, u.email, 'duel')
+    return use.ok || deny(res, u)
   }
   const leaveAll = (uid) => {
     queue = queue.filter((q) => q.user.id !== uid || q.duelId)
@@ -249,9 +254,19 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
       mine.seen = now()
       return res.json(mine.duelId ? { status: 'matched', id: mine.duelId } : { status: 'searching', waitMs: QUEUE_WAIT_MS })
     }
-    if (!(await spend(u, req, res))) return
-    const other = queue.find((q) => !q.duelId && q.user.id !== u.id && now() - q.seen < 8_000)
-    if (other) {
+    if (!(await canDuel(u))) return deny(res, u)
+    // Match only with someone who still has their duel for today; the pass is spent for both when the duel starts.
+    for (;;) {
+      const other = queue.find((q) => !q.duelId && q.user.id !== u.id && now() - q.seen < 8_000)
+      if (!other) break
+      if (!(await spend(other.user, { status: () => ({ json: () => {} }) }))) {
+        queue = queue.filter((x) => x !== other)
+        continue
+      }
+      if (!(await spend(u, res))) {
+        await refundUse(other.user, 'duel')
+        return
+      }
       const d = makeDuel('queue', other.user)
       d.players.push({ ...who(u), seen: now() })
       startDuel(d)
@@ -277,7 +292,6 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
     }
     if (now() - q.since > QUEUE_WAIT_MS) {
       queue = queue.filter((x) => x !== q)
-      await refundUse(u, 'duel')
       return res.json({ status: 'timeout', searching })
     }
     res.json({ status: 'searching', searching, waitedMs: now() - q.since, waitMs: QUEUE_WAIT_MS })
@@ -289,7 +303,6 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
       const q = queue.find((x) => x.user.id === u.id && !x.duelId)
       if (q) {
         queue = queue.filter((x) => x !== q)
-        await refundUse(u, 'duel')
       }
     }
     res.json({ ok: true })
@@ -299,9 +312,10 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
   app.post('/api/duels/invite', auth, async (req, res) => {
     const u = await me(req, res)
     if (!u) return
-    if (!(await spend(u, req, res))) return
+    if (!(await canDuel(u))) return deny(res, u)
     leaveAll(u.id)
     const d = makeDuel('invite', u)
+    d.host = u
     res.json({ id: d.id, code: d.code })
   })
 
@@ -312,13 +326,19 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
     const d = duels.get(codes.get(code))
     if (!d || d.status !== 'waiting') return res.status(404).json({ error: 'That invite code is not open any more. Ask your friend for a new one.' })
     if (inDuel(d, u.id)) return res.status(400).json({ error: "That's your own invite. Send the code to a friend." })
-    if (!(await spend(u, req, res))) return
+    if (!(await canDuel(u))) return deny(res, u)
+    // the duel really starts now: spend the free pass for both players
+    if (d.host && !(await spend(d.host, { status: () => ({ json: () => {} }) }))) return res.status(409).json({ error: 'The host has no free duel left today, so this invite cannot start.' })
+    if (!(await spend(u, res))) {
+      if (d.host) await refundUse(d.host, 'duel')
+      return
+    }
     d.players.push({ ...who(u), seen: now() })
     startDuel(d)
     res.json({ id: d.id })
   })
 
-  // Cancel an invite nobody has joined yet (gives the free duel back).
+  // Cancel an invite nobody has joined yet (nothing was spent).
   app.delete('/api/duels/:id', auth, async (req, res) => {
     const u = await getUser(req.user.email)
     const d = duels.get(req.params.id)
@@ -328,7 +348,6 @@ export function mountDuels(app, { auth, getUser, account, takeUse, refundUse, us
         d.result = { winner: null, reason: 'cancelled', scores: {}, correct: {} }
         if (d.code) codes.delete(d.code)
         duels.delete(d.id)
-        await refundUse(u, 'duel')
       } else if (d.status === 'live') finish(d, d.players.find((p) => p.id !== u.id)?.id ?? null, 'left')
     }
     res.json({ ok: true })

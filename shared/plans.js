@@ -1,6 +1,6 @@
 /**
  * Humo AI plans: one source of truth for the server (limits, who is Pro) and the app (prices, copy).
- * Free: the whole question bank + 3 Ask Humo questions, 1 Desmos Lab solve and 1 Blitz run a day.
+ * Free: the whole question bank + 3 Ask Humo questions, 1 Desmos Lab solve and 1 Blitz run and 1 duel a day.
  * Pro: everything, unlimited.
  */
 export const PRICE_UZS = 149000
@@ -9,7 +9,7 @@ export const PRICE_USD = 12
 export const PRO_DAYS = 30
 
 /** Daily limits on the Free plan. Days start at 00:00 Tashkent time. */
-export const FREE_LIMITS = { humo: 3, desmos: 1, blitz: 1, duel: 5 }
+export const FREE_LIMITS = { humo: 3, desmos: 1, blitz: 1, duel: 1 }
 
 /** Always Pro, whatever the database says. */
 export const ALWAYS_PRO = ['jobirovich.akbarjon@gmail.com']
