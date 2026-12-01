@@ -352,6 +352,40 @@ app.post('/api/admin/plan', auth, admin, async (req, res) => {
   res.json({ ok: true, plan: planOf(u) })
 })
 
+/** Bulk Pro: a pasted list of emails (or exact names of existing students), one length, optional school tag. */
+app.post('/api/admin/bulk-pro', auth, admin, async (req, res) => {
+  const tokens = [...new Set(String(req.body?.list || '').split(/[\s,;]+/).map((t) => t.trim().toLowerCase()).filter(Boolean))]
+  if (!tokens.length) return res.status(400).json({ error: 'Paste at least one email.' })
+  if (tokens.length > 500) return res.status(400).json({ error: 'Up to 500 at a time.' })
+  const days = req.body?.days == null ? null : Math.max(1, Math.min(3650, Math.round(Number(req.body.days) || 0)))
+  const school = String(req.body?.school || '').trim().slice(0, 80) || undefined
+  const users = await kvAll('users')
+  const byName = new Map()
+  for (const u of users) {
+    const n = String(u?.name || '').trim().toLowerCase()
+    if (n && u.email) byName.set(n, byName.has(n) ? null : u.email.toLowerCase())
+  }
+  const existing = new Set(users.filter((u) => u?.email).map((u) => u.email.toLowerCase()))
+  const granted = []
+  const pending = []
+  const notFound = []
+  const now = Date.now()
+  for (const t of tokens) {
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? t : byName.get(t)
+    if (!email) {
+      notFound.push(t)
+      continue
+    }
+    const prev = (await getUser(email)) || { email, name: email.split('@')[0] }
+    const pro = { until: days == null ? null : now + days * 86400000, source: 'admin', by: req.user.email, at: now, ...(school ? { school } : {}) }
+    await upsertUser({ ...prev, email, pro })
+    granted.push(email)
+    if (!existing.has(email)) pending.push(email)
+  }
+  console.log(`Admin ${req.user.email} bulk-granted Pro to ${granted.length} (${notFound.length} not found)${school ? ` for ${school}` : ''}`)
+  res.json({ ok: true, granted, pending, notFound })
+})
+
 /* ---------- feedback: bug reports, questions and requests ---------- */
 const FB_TYPES = ['bug', 'question', 'request']
 app.post('/api/feedback', auth, async (req, res) => {

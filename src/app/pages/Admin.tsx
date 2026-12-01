@@ -197,6 +197,70 @@ function GrantForm() {
   )
 }
 
+function BulkGrant({ title, hint, schoolField }: { title: string; hint: string; schoolField?: boolean }) {
+  const { load } = useAdmin()
+  const { token } = useAuth()
+  const [list, setList] = useState('')
+  const [school, setSchool] = useState('')
+  const [dur, setDur] = useState<number | null>(30)
+  const [busy, setBusy] = useState(false)
+  const [res, setRes] = useState<{ granted: string[]; pending: string[]; notFound: string[] } | null>(null)
+  const [err, setErr] = useState('')
+  const count = list.split(/[\s,;]+/).filter(Boolean).length
+  return (
+    <form
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (!count || busy) return
+        if (!confirm(`Give Pro to ${count} ${count === 1 ? 'student' : 'students'}${schoolField && school.trim() ? ` (${school.trim()})` : ''}?`)) return
+        setBusy(true)
+        setErr('')
+        setRes(null)
+        try {
+          const r = await fetch('/api/admin/bulk-pro', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ list, days: dur, school: schoolField ? school : '' }) })
+          const d = await r.json()
+          if (!r.ok) throw new Error(d.error || 'Could not give Pro.')
+          setRes(d)
+          setList(d.notFound.join('\n'))
+          await load()
+        } catch (e2) {
+          setErr((e2 as Error).message)
+        } finally {
+          setBusy(false)
+        }
+      }}
+      className="card p-5"
+    >
+      <p className="flex items-center gap-2 text-[15px] font-semibold">
+        <Users className="size-4" /> {title}
+      </p>
+      <p className="mt-0.5 text-[12.5px] text-moss">{hint}</p>
+      <textarea value={list} onChange={(e) => setList(e.target.value)} rows={schoolField ? 6 : 4} placeholder={'student1@gmail.com\nstudent2@gmail.com'} className="mt-3 w-full rounded-xl border border-line bg-card p-3 text-[14px] focus:border-jg-500 focus:outline-none" />
+      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+        {schoolField && <input value={school} onChange={(e) => setSchool(e.target.value)} placeholder="School name (optional)" className="h-11 w-full min-w-0 rounded-xl border border-line bg-card px-3 text-[14px] focus:border-jg-500 focus:outline-none sm:flex-1" />}
+        <select value={dur ?? 'forever'} onChange={(e) => setDur(e.target.value === 'forever' ? null : Number(e.target.value))} className="h-11 rounded-xl border border-line bg-card px-3 text-[14px]">
+          {DURATIONS.map(([l, d]) => (
+            <option key={l} value={d ?? 'forever'}>
+              {l}
+            </option>
+          ))}
+        </select>
+        <button disabled={busy || !count} className="btn h-11 bg-gradient-to-r from-amber-300 to-amber-500 px-5 text-[14px] text-[#3a2400] disabled:opacity-60">
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />} Give Pro{count ? ` to ${count}` : ''}
+        </button>
+      </div>
+      {err && <p className="mt-3 rounded-2xl bg-red-50 px-4 py-2.5 text-[13px] font-medium text-red-700">{err}</p>}
+      {res && (
+        <div className="mt-3 space-y-2 text-[13px]">
+          <p className="rounded-2xl bg-emerald-50 px-4 py-2.5 font-medium text-emerald-700">{res.granted.length} now Pro.</p>
+          {res.pending.length > 0 && <p className="rounded-2xl bg-amber-50 px-4 py-2.5 text-amber-800">Not signed up yet, Pro waits for them ({res.pending.length}): {res.pending.join(', ')}</p>}
+          {res.notFound.length > 0 && <p className="rounded-2xl bg-red-50 px-4 py-2.5 text-red-700">Not found, not an email or an unknown name ({res.notFound.length}): {res.notFound.join(', ')}. They are left in the box.</p>}
+        </div>
+      )}
+    </form>
+  )
+}
+
 /** Smooth area chart for the last 14 days, with a hover (or tap) readout. */
 function AreaChart({ trend, keys, title, total }: { trend: Trend[]; keys: { k: keyof Trend; color: string; label: string }[]; title: string; total: string }) {
   const [hover, setHover] = useState<number | null>(null)
@@ -430,6 +494,10 @@ function Students() {
       <PageHead title="Students" sub="Everyone who signed up. Change any plan here." />
       <div className="mt-5">
         <GrantForm />
+      </div>
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <BulkGrant title="Quick batch" hint="About 10 students at once: paste their emails (or exact names of existing students), one per line." />
+        <BulkGrant title="School bulk grant" hint="For a school that bought Pro: paste 30+ emails, pick the length and tag the school." schoolField />
       </div>
       <Flash />
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">

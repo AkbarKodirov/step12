@@ -220,7 +220,7 @@ export async function adminOverview() {
   // who got Pro and how (admin grants and card payments), newest first
   const proActivity = users
     .filter((u) => u?.pro?.at)
-    .map((u) => ({ email: u.email, name: u.name || u.email.split('@')[0], at: u.pro.at, until: u.pro.until ?? null, source: u.pro.source, by: u.pro.by || null }))
+    .map((u) => ({ email: u.email, name: u.name || u.email.split('@')[0], at: u.pro.at, until: u.pro.until ?? null, source: u.pro.source, by: u.pro.by || null, school: u.pro.school || null }))
     .sort((a, b) => b.at - a.at)
     .slice(0, 50)
   const config = { ...billingInfo(), limits: FREE_LIMITS, alwaysPro: [...OWNER_SET], admins: [...ADMIN_SET] }
