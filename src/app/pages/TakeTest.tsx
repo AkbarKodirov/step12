@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Highlighter, Bookmark, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, LogOut, Save, Sigma, X } from 'lucide-react'
@@ -37,11 +37,21 @@ type Ans = RunAns
 
 /** The 10-minute break between Reading & Writing and Math on a full test. */
 const BREAK_SECONDS = 10 * 60
+/** sessionStorage flag: which test is on screen right now, so a reload can resume it */
+const LIVE_KEY = 'humo-live-test'
 
 export default function TakeTest() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
-  const saved = params.get('resume') ? getStore().runs?.[id] ?? null : null
+  // a page reload mid-test (the live flag is still set) picks the saved run back up, and the clock kept running meanwhile
+  const reloaded = !!id && sessionStorage.getItem(LIVE_KEY) === id
+  const saved = useMemo(() => {
+    const run = params.get('resume') || reloaded ? getStore().runs?.[id] ?? null : null
+    if (!run || !reloaded || run.mode === 'practice' || run.saved) return run
+    const gone = Math.max(0, Math.round((Date.now() - run.savedAt) / 1000))
+    return run.phase === 'break' ? { ...run, breakLeft: (run.breakLeft ?? BREAK_SECONDS) - gone } : { ...run, left: run.left - gone }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id])
   // a full test is always exam rules; a resumed test keeps the mode it was started in
   const mode: Mode = saved?.mode ?? (id.includes('+') ? 'exam' : (params.get('mode') as Mode) || 'exam')
   const { data: test, error } = useAsync(() => loadTest(id), [id])
@@ -288,6 +298,18 @@ function Runner({ test, mode, resume }: { test: Test; mode: Mode; resume: SavedR
   const snap = useRef<SavedRun | null>(null)
   const dirty = useRef(false)
   snap.current = { testId: test.id, name: test.name, type: full ? 'FULL' : test.type, mode, mod, idx, left, phase, ...(phase === 'break' ? { breakLeft } : {}), answers, startedAt: started.current, savedAt: 0, totalQuestions: test.modules.reduce((n, m) => n + m.questions.length, 0) }
+  // first save right away, so a reload before any answer still keeps the clock
+  useEffect(() => {
+    sessionStorage.setItem(LIVE_KEY, test.id)
+    const fresh = !getStore().runs?.[test.id]
+    if (fresh && snap.current) saveRun({ ...snap.current, savedAt: Date.now() })
+    return () => {
+      sessionStorage.removeItem(LIVE_KEY)
+      // leaving the page without doing anything shouldn't leave a phantom "in progress" test behind
+      if (fresh && !dirty.current && !finished.current) clearRun(test.id)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [test.id])
   const persist = useCallback((explicit = false) => {
     if (finished.current || !snap.current || (!explicit && !dirty.current)) return
     const sp = snap.current
