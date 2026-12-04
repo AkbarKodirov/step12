@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useNavigate } from 'react-router-dom'
 import { GOOGLE_CLIENT_ID, useAuth } from '../lib/auth'
@@ -72,6 +72,14 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
   const nav = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // arrived from the in-app browser with ?google=1: start Google sign-in right away
+  useEffect(() => {
+    const q = new URLSearchParams(location.search)
+    if (q.get('google') !== '1' || inAppBrowser()) return
+    q.delete('google')
+    history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : ''))
+    googleRedirect()
+  }, [])
   const login = useGoogleLogin({
     scope: 'openid email profile',
     onSuccess: async (r) => {
@@ -101,10 +109,19 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
         disabled={busy}
         onClick={() => {
           setError(null)
-          // Google refuses sign-in inside Instagram/Telegram. Never kick the student out of the page:
-          // just explain and let them use email here (the "Open in browser" link is optional).
+          // Google refuses sign-in inside Instagram/Telegram: open this page in the real browser in one tap,
+          // with ?google=1 so it starts Google sign-in by itself there. Email stays available here.
           if (inAppBrowser()) {
-            setError('Google sign-in is not available inside this app. Use email below, it works right here.')
+            setBusy(true)
+            const opened = openInRealBrowser(`${location.pathname}?google=1`)
+            setTimeout(() => {
+              setBusy(false)
+              setError(
+                opened
+                  ? 'If nothing opened: tap ⋮ or ⋯ and choose "Open in browser", or sign in with email below.'
+                  : 'Open this page in Chrome or Safari to use Google, or sign in with email below.',
+              )
+            }, 1800)
             return
           }
           setBusy(true)

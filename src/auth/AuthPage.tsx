@@ -76,7 +76,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
                 <b>You can sign up right here with email below.</b> Google sign-in is blocked inside Instagram and other in-app browsers. Prefer Google? Open the page in your phone browser.
                 <button
                   type="button"
-                  onClick={() => openInRealBrowser(location.pathname)}
+                  onClick={() => openInRealBrowser(`${location.pathname}?google=1`)}
                   className="mt-2 mr-2 rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
                 >
                   Open in browser
