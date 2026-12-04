@@ -47,7 +47,7 @@ export function ModeSheet({ test, onClose }: { test: TestMeta; onClose: () => vo
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 40, opacity: 0 }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="w-full max-w-3xl rounded-t-[28px] bg-card p-6 sm:rounded-[28px] sm:p-8"
+        className="max-h-[92svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[28px] bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-[28px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -146,7 +146,7 @@ export function FullSheet({ full, onClose }: { full: FullMeta; onClose: () => vo
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 40, opacity: 0 }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-t-[28px] bg-card p-6 sm:rounded-[28px] sm:p-8"
+        className="max-h-[92svh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] bg-card p-6 sm:rounded-[28px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>

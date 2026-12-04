@@ -672,7 +672,7 @@ function Runner({ test, mode, resume }: { test: Test; mode: Mode; resume: SavedR
       <AnimatePresence>
         {confirmExit && (
           <motion.div className="fixed inset-0 z-50 grid place-items-center bg-pine/50 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div role="alertdialog" className="w-full max-w-sm rounded-3xl bg-card p-6 text-center">
+            <div role="alertdialog" className="max-h-[90svh] w-full max-w-sm overflow-y-auto rounded-3xl bg-card p-6 text-center">
               <h3 className="font-serif text-[24px]">{xt.title}</h3>
               <p className="mt-2 text-[14px] text-moss">{xt.body}</p>
               <div className="mt-6 grid gap-2">

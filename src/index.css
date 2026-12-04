@@ -263,4 +263,6 @@ html, body { overflow-x: clip; }
   .h-svh { height: 100vh; }
   .min-h-svh { min-height: 100vh; }
   .max-h-\[70svh\] { max-height: 70vh; }
+  .max-h-\[92svh\] { max-height: 92vh; }
+  .max-h-\[90svh\] { max-height: 90vh; }
 }

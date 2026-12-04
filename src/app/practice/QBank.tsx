@@ -302,7 +302,7 @@ export function QBankSection() {
       <AnimatePresence>
         {mode && (
           <motion.div className="fixed inset-0 z-50 grid place-items-center bg-pine/40 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMode(null)}>
-            <motion.div initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-3xl bg-card p-6">
+            <motion.div initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-3xl bg-card p-6">
               <div className="flex items-center justify-between">
                 <p className="text-[18px] font-semibold">How would you like to practice?</p>
                 <button aria-label="Close" onClick={() => setMode(null)} className="rounded-full p-1 text-moss hover:bg-cream">
