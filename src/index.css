@@ -257,3 +257,10 @@ html.dark-app .prose-q th, html.dark-app .prose-q td { border-color: #2c3f5e; }
 }
 /* nothing may push the page sideways */
 html, body { overflow-x: clip; }
+
+/* older in-app browsers (Instagram/Facebook on iOS < 15.4) don't know svh units: fall back to vh */
+@supports not (height: 100svh) {
+  .h-svh { height: 100vh; }
+  .min-h-svh { min-height: 100vh; }
+  .max-h-\[70svh\] { max-height: 70vh; }
+}

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { GoogleButton, inAppBrowser } from './GoogleButton'
+import { GoogleButton, inAppBrowser, openInRealBrowser } from './GoogleButton'
 import { GOOGLE_CLIENT_ID, useAuth } from '../lib/auth'
 import { Logo } from '../landing/Landing'
 
@@ -73,11 +73,18 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <div className="mt-9 [&>div]:w-full [&_button]:w-full">
             {inAppBrowser() && (
               <div className="mb-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3.5 text-[13px] leading-snug text-amber-100">
-                <b>Open this page in Chrome or Safari.</b> Google blocks sign-in inside Telegram, Instagram and other in-app browsers. Tap ⋮ / ⋯ → “Open in browser”, or sign up with email below.
+                <b>You can sign up right here with email below.</b> Google sign-in is blocked inside Instagram and other in-app browsers. Prefer Google? Open the page in your phone browser.
+                <button
+                  type="button"
+                  onClick={() => openInRealBrowser(location.pathname)}
+                  className="mt-2 mr-2 rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
+                >
+                  Open in browser
+                </button>
                 <button
                   type="button"
                   onClick={() => navigator.clipboard?.writeText(location.href)}
-                  className="mt-2 block rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
+                  className="mt-2 rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
                 >
                   Copy link
                 </button>

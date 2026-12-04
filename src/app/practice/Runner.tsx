@@ -284,14 +284,14 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
         )}
         <main className={`relative min-w-0 flex-1 overflow-hidden ${paused ? 'blur-md' : ''}`}>
           <AnimatePresence mode="wait">
-            <motion.div key={item.key} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.22 }} className={`grid h-full ${q.passage || q.passageImage ? 'lg:grid-cols-2' : ''}`}>
+            <motion.div key={item.key} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.22 }} className={`grid h-full max-lg:block max-lg:overflow-y-auto max-lg:overscroll-contain ${q.passage || q.passageImage ? 'lg:grid-cols-2' : ''}`}>
               {(q.passage || q.passageImage) && (
-                <section className="overflow-y-auto border-b border-line px-5 py-7 sm:px-9 lg:border-b-0 lg:border-r">
+                <section className="border-b border-line px-5 py-7 lg:overflow-y-auto sm:px-9 lg:border-b-0 lg:border-r">
                   {q.passageImage && <img src={q.passageImage} alt="" className="mb-4 max-w-full rounded-xl" />}
                   {q.passage && (isRW ? <Highlightable html={q.passage} storeKey={`${item.key}:p`} enabled={hl} className="prose-q font-serif text-[17px] leading-[1.75]" /> : <div className="prose-q font-serif text-[17px] leading-[1.75]" dangerouslySetInnerHTML={{ __html: q.passage }} />)}
                 </section>
               )}
-              <section className={`overflow-y-auto px-5 py-7 sm:px-9 ${q.passage || q.passageImage ? '' : 'mx-auto w-full max-w-3xl'}`}>
+              <section className={`px-5 py-7 lg:overflow-y-auto sm:px-9 ${q.passage || q.passageImage ? '' : 'mx-auto w-full max-w-3xl'}`}>
                 <div className="flex items-center gap-2 rounded-xl bg-cream px-2.5 py-2">
                   <span className="grid h-7 min-w-7 place-items-center rounded-md bg-pine px-1.5 text-[13px] font-semibold text-cream tabular-nums">{i + 1}</span>
                   <button onClick={() => (item.r.bank ? toggleSavedBank(item.r.bank.id) : toggleSaved(item.ref.testId, item.ref.module, item.ref.index))} className={`flex items-center gap-1.5 rounded-lg px-2 py-1 text-[13px] ${saved ? 'font-semibold text-red-600' : 'text-moss hover:text-pine'}`}>

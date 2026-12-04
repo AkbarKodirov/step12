@@ -101,10 +101,10 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
         disabled={busy}
         onClick={() => {
           setError(null)
-          // inside Telegram/Instagram Google always fails: jump to Chrome/Safari first
+          // Google refuses sign-in inside Instagram/Telegram. Never kick the student out of the page:
+          // just explain and let them use email here (the "Open in browser" link is optional).
           if (inAppBrowser()) {
-            if (!openInRealBrowser(location.pathname)) setError('Open this page in Chrome or Safari to continue with Google.')
-            setTimeout(() => setError('If nothing opened: tap ⋮ or ⋯ and choose "Open in browser", or sign in with email below.'), 1500)
+            setError('Google sign-in is not available inside this app. Use email below, it works right here.')
             return
           }
           setBusy(true)
