@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 215" font-family="Onest, Arial, sans-serif" font-size="13" fill="#0b1d36">
+<line x1="24" y1="190" x2="24" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="46" y1="190" x2="46" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="68" y1="190" x2="68" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="90" y1="190" x2="90" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="112" y1="190" x2="112" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="134" y1="190" x2="134" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="156" y1="190" x2="156" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="178" y1="190" x2="178" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="200" y1="190" x2="200" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="222" y1="190" x2="222" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="244" y1="190" x2="244" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="266" y1="190" x2="266" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="288" y1="190" x2="288" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="310" y1="190" x2="310" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="332" y1="190" x2="332" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="354" y1="190" x2="354" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="376" y1="190" x2="376" y2="-19" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="190" x2="384.8" y2="190" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="168" x2="384.8" y2="168" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="146" x2="384.8" y2="146" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="124" x2="384.8" y2="124" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="102" x2="384.8" y2="102" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="80" x2="384.8" y2="80" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="58" x2="384.8" y2="58" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="36" x2="384.8" y2="36" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="14" x2="384.8" y2="14" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="15.199999999999989" y1="-8" x2="384.8" y2="-8" stroke="#0b1d36"  stroke-width="0.6" opacity="0.4"/>
+<line x1="10.800000000000011" y1="190" x2="393.6" y2="190" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="200" y1="176.8" x2="200" y2="-25.600000000000023" stroke="#0b1d36" stroke-width="1.6" />
+<text x="391.6" y="184" font-style="italic" >x</text>
+<text x="207" y="-21.19999999999999" font-style="italic" >y</text>
+<text x="186" y="205" font-style="italic" >O</text>
+<text x="24" y="205" text-anchor="middle" font-size="12">−8</text>
+<text x="68" y="205" text-anchor="middle" font-size="12">−6</text>
+<text x="112" y="205" text-anchor="middle" font-size="12">−4</text>
+<text x="156" y="205" text-anchor="middle" font-size="12">−2</text>
+<text x="244" y="205" text-anchor="middle" font-size="12">2</text>
+<text x="288" y="205" text-anchor="middle" font-size="12">4</text>
+<text x="332" y="205" text-anchor="middle" font-size="12">6</text>
+<text x="376" y="205" text-anchor="middle" font-size="12">8</text>
+<text x="194" y="150" text-anchor="end" font-size="12">2</text>
+<text x="194" y="106" text-anchor="end" font-size="12">4</text>
+<text x="194" y="62" text-anchor="end" font-size="12">6</text>
+<text x="194" y="18" text-anchor="end" font-size="12">8</text>
+<line x1="46" y1="102" x2="310" y2="36" stroke="#0b1d36"  stroke-width="2"/>
+<circle cx="46" cy="102" r="5" fill="#0b1d36"/>
+<circle cx="310" cy="36" r="5" fill="#0b1d36"/>
+</svg>

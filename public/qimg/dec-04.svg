@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" font-family="Onest, Arial, sans-serif" font-size="14" fill="#0b1d36">
+<line x1="40" y1="60" x2="130" y2="60" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="40" y1="60" x2="85" y2="140" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="130" y1="60" x2="85" y2="140" stroke="#0b1d36" stroke-width="1.6" />
+<text x="64" y="50" font-style="italic">A</text><text x="130" y="50" font-style="italic">B</text><text x="78" y="160" font-style="italic">C</text>
+<path d="M58 60 A18 18 0 0 1 49 76" fill="none" stroke="#0b1d36" stroke-width="1.2"/><text x="58" y="78" font-size="11">60°</text>
+<text x="30" y="106" font-style="italic" >d</text>
+<line x1="220" y1="30" x2="380" y2="30" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="220" y1="30" x2="300" y2="168" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="380" y1="30" x2="300" y2="168" stroke="#0b1d36" stroke-width="1.6" />
+<text x="212" y="24" font-style="italic" >X</text>
+<text x="382" y="24" font-style="italic" >Y</text>
+<text x="296" y="188" font-style="italic" >Z</text>
+</svg>

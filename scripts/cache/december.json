@@ -1,0 +1,673 @@
+[
+{
+"n": 1,
+"topic": "Lines, angles, and triangles",
+"difficulty": "Hard",
+"stem": [
+"In triangle ABC, AB = BC. Points D and E lie on line segments AB and BC, respectively, such that line segments DE and AC are parallel. Point O is the midpoint of line segment DE, and the measure of ∠OAC is 30°. Point F lies on line segment AC, and line segment BF passes through point O. If AB = 81 and AO = BO, what is the length of line segment BE?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "Since AB = BC and DE ∥ AC, BF is the altitude from B, so BF ⟂ AC and F is the midpoint of AC. In right triangle AFO with ∠OAF = 30°, OF = AO/2 and AF = (√3/2)·AO. Because BO = AO, BF = BO + OF = 1.5·AO. In right triangle ABF: AB² = AF² + BF² = (3/4 + 9/4)·AO² = 3·AO², so 81² = 3·AO² and AO = 27√3. Then BO = 27√3 and BF = 40.5√3, so BO/BF = 2/3. Triangle BOE is similar to triangle BFC, so BE/BC = BO/BF = 2/3, and BE = (2/3)(81) = 54.",
+"answer": "54",
+"image": "/qimg/dec-01.svg"
+},
+{
+"n": 2,
+"topic": "Right triangles and trigonometry",
+"difficulty": "Medium",
+"stem": [
+"For triangle ABC, the length of AB is 11 less than the length of AC. Point D (not shown) lies on AC such that BD (not shown) is perpendicular to AC. What is the value of {BC/BD}?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "Triangle ABC is a right triangle with the right angle at B and hypotenuse AC = 28, so AB = 28 − 11 = 17. BD is the altitude to the hypotenuse, so the area gives ½·AB·BC = ½·AC·BD, which means BC/BD = AC/AB = 28/17 ≈ 1.647.",
+"answer": "28/17",
+"image": "/qimg/dec-02.svg"
+},
+{
+"n": 3,
+"topic": "Area and volume",
+"difficulty": "Hard",
+"stem": [
+"The figure shown is a right rectangular pyramid, where ℓ = 18 units, w = 9 units, and h = 12 units. What is the surface area, in square units, of the pyramid?"
+],
+"explanation": "The base is 18 by 9, so its area is 162. The apex is above the center of the base. The two triangular faces on the 9-unit sides have slant height √(12² + 9²) = 15, so each has area ½·9·15 = 67.5, together 135. The two faces on the 18-unit sides have slant height √(12² + 4.5²) = √164.25 = (3√73)/2, so each has area ½·18·(3√73)/2 = 27√73/2, together 27√73. Total surface area: 162 + 135 + 27√73 = 297 + 27√73 ≈ 527.67.",
+"answer": "527.67",
+"dup": "hb-G77"
+},
+{
+"n": 4,
+"topic": "Lines, angles, and triangles",
+"difficulty": "Easy",
+"stem": [
+"For the triangles shown, triangle ABC is dilated by a scale factor of 5 to obtain triangle XYZ, where d = 19. What is the measure, in degrees, of angle X?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "A dilation changes lengths but keeps every angle the same. Angle X corresponds to angle A, which measures 60°, so angle X is 60°. The value d = 19 is not needed.",
+"options": [
+"12",
+"55",
+"60",
+"65"
+],
+"correct": 2,
+"image": "/qimg/dec-04.svg"
+},
+{
+"n": 5,
+"topic": "Systems of two linear equations in two variables",
+"difficulty": "Medium",
+"stem": [
+"$ 2x + 5y = 3",
+"$ 8x + 20y = 12",
+"For each real number r, which of the following points lies on the graph of each equation in the xy-plane for the given system?"
+],
+"explanation": "The second equation is 4 times the first, so the two equations describe the same line and every point on 2x + 5y = 3 lies on both graphs. Test choice D: 2(−5r/2 + 3/2) + 5r = −5r + 3 + 5r = 3, which is true for every r. Choices A, B and C fail: for B, 2r + 5(2r/5 + 3/5) = 4r + 3, which is not 3 for every r.",
+"options": [
+"(r, −{5r/2} + {3/2})",
+"(r, {2r/5} + {3/5})",
+"({r/4} + 3, −{r/4} + 12)",
+"(−{5r/2} + {3/2}, r)"
+],
+"correct": 3
+},
+{
+"n": 6,
+"topic": "Linear equations in two variables",
+"difficulty": "Easy",
+"stem": [
+"The cost of renting a piece of construction equipment for up to 5 days is $350 for the first day and $175 for each additional day. Which of the following equations gives the cost y, in dollars, of renting the equipment for x days, where x is a positive integer and x ≤ 5?"
+],
+"explanation": "The first day costs $350 and each of the other x − 1 days costs $175, so y = 350 + 175(x − 1) = 175x + 175.",
+"options": [
+"y = 175x + 175",
+"y = 350x − 175",
+"y = 175x + 350",
+"y = 350x + 175"
+],
+"correct": 0
+},
+{
+"n": 7,
+"topic": "Nonlinear equations in one variable and systems of equations in two variables",
+"difficulty": "Medium",
+"stem": [
+"$ x^2 + 11x + 19 = 0",
+"One solution to the given equation can be written as x = {−11 − √{k}/2}, where k is a constant. What is the value of k?"
+],
+"explanation": "By the quadratic formula, x = (−11 ± √(11² − 4·1·19))/2 = (−11 ± √(121 − 76))/2 = (−11 ± √45)/2. The solution with the minus sign is (−11 − √45)/2, so k = 45.",
+"answer": "45"
+},
+{
+"n": 8,
+"topic": "Equivalent expressions",
+"difficulty": "Hard",
+"stem": [
+"Which of the following expressions has a factor of x + 2b, where b is a positive integer constant?"
+],
+"explanation": "If x + 2b is a factor, the expression must equal 0 when x = −2b. For 3x² + 25x + 14b: 3(4b²) − 50b + 14b = 12b² − 36b = 12b(b − 3), which is 0 when b = 3, a positive integer. Choice A gives 12b², which is never 0. Choice B gives 12b² − 18b = 6b(2b − 3), which is 0 only when b = 3/2, not an integer. Choice C gives 12b² − 22b = 2b(6b − 11), which is 0 only when b = 11/6, not an integer.",
+"options": [
+"3x² + 7x + 14b",
+"3x² + 16x + 14b",
+"3x² + 18x + 14b",
+"3x² + 25x + 14b"
+],
+"correct": 3,
+"dup": "hb-M44"
+},
+{
+"n": 9,
+"topic": "Linear inequalities in one or two variables",
+"difficulty": "Easy",
+"stem": [
+"$ y ≥ x + 15",
+"$ y ≤ −5x − 15",
+"Which point (x, y) is a solution to the given system of inequalities in the xy-plane?"
+],
+"explanation": "Test each point. For (−6, 13): 13 ≥ −6 + 15 = 9 is true, and 13 ≤ −5(−6) − 15 = 15 is true, so (−6, 13) is a solution. The other three points each break the first or second inequality: (−6, 8) fails 8 ≥ 9; (−4, 13) fails 13 ≤ 5; (−4, 8) fails 8 ≥ 11.",
+"options": [
+"(−6, 13)",
+"(−6, 8)",
+"(−4, 13)",
+"(−4, 8)"
+],
+"correct": 0
+},
+{
+"n": 10,
+"topic": "Percentages",
+"difficulty": "Hard",
+"stem": [
+"A researcher investigated two species of mites: a predator and its prey. At the start of a week, there was an equal number of the two species. At the end of the week, the number of prey had increased by 2,700% of the number of prey at the start of the week, and the number of predators had increased by 180% of the number of predators at the start of the week. The number of prey at the end of the week was p% greater than the number of predators at the end of the week. What is the value of p?"
+],
+"explanation": "Let the starting number of each species be N. Prey increased by 2,700%, so prey = N + 27N = 28N. Predators increased by 180%, so predators = N + 1.8N = 2.8N. Then prey ÷ predators = 28N ÷ 2.8N = 10, so prey is 10 times predators, which is 900% greater. So p = 900.",
+"answer": "900",
+"dup": "mb2-10-62"
+},
+{
+"n": 11,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"A quadratic function models the height, in feet, of an object above the ground in terms of the time, in seconds, after the object was launched. According to the model, the object was launched from a height of 0 feet and reached its maximum height of 1,600 feet 10 seconds after it was launched. Based on the model, what was the height, in feet, of the object 7 seconds after it was launched?"
+],
+"explanation": "The height is zero at t = 0 and maximum at t = 10, so the model is h(t) = a(t − 10)² + 1,600. At t = 0, 100a + 1,600 = 0, so a = −16. At t = 7, h = −16(3)² + 1,600 = 1,600 − 144 = 1,456.",
+"answer": "1456",
+"dup": "hb-M42"
+},
+{
+"n": 12,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"| x | y |",
+"| 20 | −20 |",
+"| 24 | 12 |",
+"| 28 | −20 |",
+"The table shows three values of x and their corresponding values of y, where y = f(x) + 6 and f is a quadratic function. What is the y-coordinate of the y-intercept of the graph of y = f(x) in the xy-plane?"
+],
+"explanation": "The y-values at x = 20 and x = 28 are equal, so the vertex of the parabola is at x = 24 with y = 12. Write y = a(x − 24)² + 12. At x = 20: 16a + 12 = −20, so a = −2. Therefore f(x) + 6 = −2(x − 24)² + 12, so f(x) = −2(x − 24)² + 6. The y-intercept of y = f(x) is f(0) = −2(576) + 6 = −1,152 + 6 = −1,146.",
+"answer": "-1146"
+},
+{
+"n": 13,
+"topic": "Ratios, rates, proportional relationships, and units",
+"difficulty": "Medium",
+"stem": [
+"The area of a rectangular region is increasing at a rate of 260 square feet per hour. Which of the following is closest to this rate in square meters per minute?",
+"(Use 1 meter = 3.28 feet.)"
+],
+"explanation": "Since 1 meter = 3.28 feet, 1 square meter = 3.28² = 10.7584 square feet. Then 260 ft²/hr ÷ 10.7584 = 24.17 m²/hr, and dividing by 60 minutes per hour gives about 0.40 square meters per minute.",
+"options": [
+"0.40",
+"1.32",
+"14.21",
+"24.17"
+],
+"correct": 0,
+"dup": "mb2-11-9"
+},
+{
+"n": 14,
+"topic": "Percentages",
+"difficulty": "Hard",
+"stem": [
+"Of the land used by a school district, 44.0% of the square footage is used by middle schools and the remaining square footage is used by elementary schools. There are buildings on exactly 24.5% of the square footage of the land used by middle schools, and there are buildings on exactly 12.0% of the square footage of the land used by elementary schools. If there are buildings on exactly p% of the square footage of the land used by the school district, what is the value of p?"
+],
+"explanation": "Middle schools use 44.0% of the land and elementary schools use the other 56.0%. Buildings cover 0.245(44) + 0.12(56) = 10.78 + 6.72 = 17.5 percent of the district’s land, so p = 17.5.",
+"answer": "17.5",
+"dup": "j-0274fb8456"
+},
+{
+"n": 15,
+"topic": "Linear functions",
+"difficulty": "Medium",
+"stem": [
+"For the linear function p, p(c) = −2, where c is a constant, p(5) = 22, and the slope of the graph of y = p(x) in the xy-plane is 4. For the linear function t, t(c) = −5 and t(6) = 44. What is the slope of the graph of y = t(x) in the xy-plane?"
+],
+"explanation": "For p, the slope is 4, so p(5) − p(c) = 4(5 − c). That gives 22 − (−2) = 24 = 4(5 − c), so 5 − c = 6 and c = −1. For t, the points (−1, −5) and (6, 44) give a slope of (44 − (−5))/(6 − (−1)) = 49/7 = 7.",
+"options": [
+"−1",
+"2",
+"4",
+"7"
+],
+"correct": 3
+},
+{
+"n": 16,
+"topic": "Nonlinear functions",
+"difficulty": "Medium",
+"stem": [
+"$ f(x) = {a − 15/x} + 5",
+"In the given function f, a is a constant. The graph of function f in the xy-plane, where y = f(x), is translated 3 units down and 2 units to the right to produce the graph of y = g(x). Which equation defines function g?"
+],
+"explanation": "Moving a graph 2 units right replaces x with x − 2, and moving it 3 units down subtracts 3. So g(x) = (a − 15)/(x − 2) + 5 − 3 = (a − 15)/(x − 2) + 2. Choice B has the right denominator (x − 2) and the constant 2. Choices C and D change a − 15 to a − 18 and keep −5, which no translation produces. (The source PDF printed choice B with “− 2”; it is shown here as “+ 2” so that one choice is correct.)",
+"options": [
+"g(x) = {a − 15/x + 2} − 2",
+"g(x) = {a − 15/x − 2} + 2",
+"g(x) = {a − 18/x + 2} − 5",
+"g(x) = {a − 18/x − 2} − 5"
+],
+"correct": 1
+},
+{
+"n": 17,
+"topic": "Two-variable data: Models and scatterplots",
+"difficulty": "Easy",
+"stem": [
+"For how many of the 9 data points is the actual y-value greater than the y-value predicted by the line of best fit?"
+],
+"explanation": "A point has an actual y-value greater than the predicted y-value when it lies above the line of best fit. Reading the graph, 5 of the 9 points are above the line and 4 are below it.",
+"options": [
+"8",
+"7",
+"5",
+"2"
+],
+"correct": 2,
+"image": "/qimg/dec-17.svg"
+},
+{
+"n": 18,
+"topic": "Percentages",
+"difficulty": "Medium",
+"stem": [
+"The mass of object A is 462% of the mass of object B, and the mass of object A is 0.084% of the mass of object C. If the mass of object C is p% of the mass of object B, what is the value of {p/1,000}?"
+],
+"explanation": "Let B = 1. Then A = 4.62. Since A = 0.00084·C, C = 4.62/0.00084 = 5,500. So C is 5,500 times B, which is 550,000% of B, and p = 550,000. Therefore p/1,000 = 550.",
+"answer": "550"
+},
+{
+"n": 19,
+"topic": "Right triangles and trigonometry",
+"difficulty": "Hard",
+"stem": [
+"In the figure, 3r > 11s. Which of the following values must be the greatest?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "The two acute angles of a right triangle add up to 90°, so sin s° = cos r° and cos s° = sin r°. Then sin r°/cos s° = 1, and sin r°/sin s° = sin r°/cos r° = tan r°. From 3r > 11s and r + s = 90 we get 3r > 11(90 − r), so r > 70.7°, which makes tan r° greater than 1. The values sin r° and cos r° are both at most 1, so the greatest is sin r°/sin s°.",
+"options": [
+"sin r°",
+"cos r°",
+"{sin r°/sin s°}",
+"{sin r°/cos s°}"
+],
+"correct": 2,
+"image": "/qimg/dec-19.svg"
+},
+{
+"n": 20,
+"topic": "Right triangles and trigonometry",
+"difficulty": "Medium",
+"stem": [
+"In triangle ABC, the measure of angle B is 90° and BD is an altitude of the triangle. The length of AB is 13 and the length of AC is 19 greater than the length of AB. What is the value of {BC/BD}?"
+],
+"explanation": "AC = 13 + 19 = 32. The area of the right triangle can be written two ways: ½·AB·BC = ½·AC·BD, so BC/BD = AC/AB = 32/13 ≈ 2.462.",
+"answer": "32/13"
+},
+{
+"n": 21,
+"topic": "Linear equations in two variables",
+"difficulty": "Medium",
+"stem": [
+"In the xy-plane, line h passes through the point (0, 0) and is perpendicular to the line represented by the equation −3x + y = 20. If line h also passes through the point (18, t), what is the value of t?"
+],
+"explanation": "The line −3x + y = 20 is y = 3x + 20, with slope 3. A perpendicular line has slope −1/3, and line h passes through the origin, so h is y = −x/3. At x = 18, t = −18/3 = −6.",
+"options": [
+"−54",
+"−6",
+"6",
+"54"
+],
+"correct": 1
+},
+{
+"n": 22,
+"topic": "Two-variable data: Models and scatterplots",
+"difficulty": "Medium",
+"stem": [
+"Which of the following equations is the most appropriate linear model for the data shown in the scatterplot?"
+],
+"explanation": "The points rise from about (1, 3) to (10, 22.5), so the slope is about (22.5 − 3)/9 ≈ 2.2 and the y-intercept is close to 0. Only y = 0.2 + 2.28x has a positive slope near 2.2 and a small intercept. (The source PDF printed all four choices with minus signs and two of them twice; they are shown here as plus and minus versions so that one choice is correct.)",
+"options": [
+"y = 0.2 + 2.28x",
+"y = 0.2 − 2.28x",
+"y = 2.28 + 0.2x",
+"y = 2.28 − 0.2x"
+],
+"correct": 0,
+"image": "/qimg/dec-22.svg"
+},
+{
+"n": 23,
+"topic": "Linear functions",
+"difficulty": "Easy",
+"stem": [
+"The function f is defined by the equation f(x) = 100x + 7. What is the value of f(x) when x = 5?"
+],
+"explanation": "Substitute x = 5: f(5) = 100(5) + 7 = 507.",
+"options": [
+"112",
+"135",
+"500",
+"507"
+],
+"correct": 3
+},
+{
+"n": 24,
+"topic": "Lines, angles, and triangles",
+"difficulty": "Medium",
+"stem": [
+"The line segment shown in the xy-plane represents side JK of isosceles triangle JKL, where side JL is congruent to side KL. The perimeter of this triangle is 13√{17}. What is the length, in units, of side JL of this triangle?"
+],
+"explanation": "From the graph, J = (−7, 4) and K = (5, 7), so JK = √(12² + 3²) = √153 = 3√17. The two equal sides JL and KL share the rest of the perimeter: 2·JL = 13√17 − 3√17 = 10√17, so JL = 5√17.",
+"options": [
+"√{17}",
+"3√{17}",
+"5√{17}",
+"13√{17}"
+],
+"correct": 2,
+"image": "/qimg/dec-24.svg"
+},
+{
+"n": 25,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"$ f(x) = 3(x − a)(x − b)(x − c)",
+"The function f is defined by the given equation, where a, b, and c are distinct constants. When a < x < b, the value of f(x) is positive. The graph of y = f(x) in the xy-plane contains the point (r, s), where r and s are constants. If s = 8, which of the following could be true?",
+"I. r < a",
+"II. b < r < c",
+"III. r > c"
+],
+"explanation": "The leading coefficient 3 is positive, so f(x) is positive for x greater than the largest zero. Because f is positive on the interval (a, b) and a cubic changes sign at each zero, a < b < c. Then f is negative for x < a and for b < x < c, and positive for a < x < b and x > c. Since s = 8 is positive, r must be between a and b or greater than c. Statement I (r < a) and statement II (b < r < c) give negative values, so only statement III could be true.",
+"options": [
+"I only",
+"III only",
+"I and III only",
+"II and III only"
+],
+"correct": 1
+},
+{
+"n": 26,
+"topic": "Systems of two linear equations in two variables",
+"difficulty": "Medium",
+"stem": [
+"$ 7(5x) + 9(8y) = 189",
+"$ 7(5x) − 9(8y) = −819",
+"The solution to the given system of equations is (x, y). What is the value of 5x + 8y?"
+],
+"explanation": "Add the equations: 14(5x) = −630, so 5x = −45. Subtract the second from the first: 18(8y) = 1,008, so 8y = 56. Then 5x + 8y = −45 + 56 = 11.",
+"options": [
+"−101",
+"−45",
+"11",
+"56"
+],
+"correct": 2
+},
+{
+"n": 27,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"A beekeeper’s initial observation of the population of a certain bee colony was 1,100 bees. The beekeeper set a goal to increase the population to 2,600 bees. The beekeeper uses a model that predicts the population of this bee colony begins at 1,100 and increases by 120 bees per week in the first two weeks after the initial observation, and then increases by 180 bees per week until the beekeeper’s goal is reached. According to this model, at the end of week w after the initial observation, where w > 2, which of the following functions gives the predicted number of bees still needed to reach the beekeeper’s goal?"
+],
+"explanation": "In the first two weeks the colony grows by 120 each week, reaching 1,100 + 240 = 1,340 bees. After that it grows by 180 per week, so at week w the population is 1,340 + 180(w − 2) = 980 + 180w. The number still needed is 2,600 − (980 + 180w) = 1,620 − 180w.",
+"options": [
+"p(w) = 2,600 − 180w",
+"p(w) = 2,480 + 180w",
+"p(w) = 1,620 − 180w",
+"p(w) = −120 + 180w"
+],
+"correct": 2,
+"dup": "hb-A20"
+},
+{
+"n": 28,
+"topic": "Nonlinear functions",
+"difficulty": "Medium",
+"stem": [
+"On January 1, there were 237 views of a video posted on a social media site. Every 2 days after January 1, the number of views of the video had increased by 70% of views 2 days earlier. The function f gives the predicted number of views x days after January 1. Which equation defines f?"
+],
+"explanation": "An increase of 70% every 2 days multiplies the views by 1.70 once per 2-day period. In x days there are x/2 periods, so f(x) = 237(1.70)^{x/2}.",
+"options": [
+"f(x) = 237(0.70)^{x/2}",
+"f(x) = 237(0.70)^{2x}",
+"f(x) = 237(1.70)^{x/2}",
+"f(x) = 237(1.70)^{2x}"
+],
+"correct": 2
+},
+{
+"n": 29,
+"topic": "Linear equations in two variables",
+"difficulty": "Easy",
+"stem": [
+"| x | y |",
+"| −6 | 48 |",
+"| −3 | 39 |",
+"| 3 | 21 |",
+"| 6 | 12 |",
+"The table shows four values of x and their corresponding values of y. There is a linear relationship between x and y. Which of the following equations represents this relationship?"
+],
+"explanation": "The slope is (39 − 48)/(−3 − (−6)) = −9/3 = −3. Using the point (3, 21): y − 21 = −3(x − 3), so y = −3x + 30. Multiplying by 3 gives 9x + 3y = 90.",
+"options": [
+"9x + 3y = 90",
+"9x + 3y = 3",
+"3x + 9y = 90",
+"3x + 9y = 90"
+],
+"correct": 0
+},
+{
+"n": 30,
+"topic": "Probability and conditional probability",
+"difficulty": "Easy",
+"stem": [
+"| The table summarizes the distribution of age and assigned group for 105 participants in a study.",
+"|  | 0–9 years | 10–19 years | 20+ years | Total |",
+"| Group A | 5 | 19 | 11 | 35 |",
+"| Group B | 9 | 6 | 20 | 35 |",
+"| Group C | 21 | 10 | 4 | 35 |",
+"| Total | 35 | 35 | 35 | 105 |",
+"One of these participants will be selected at random. What is the probability of selecting a participant from group A, given that the participant is at least 10 years of age?"
+],
+"explanation": "There are 35 + 35 = 70 participants who are at least 10 years old. Of them, 19 + 11 = 30 are in group A. The probability is 30/70 = 3/7 ≈ 0.4286.",
+"answer": "3/7"
+},
+{
+"n": 31,
+"topic": "Linear inequalities in one or two variables",
+"difficulty": "Easy",
+"stem": [
+"A city employee will plant two types of bushes, azaleas and boxwoods, in a park. There will be no more than 164 total bushes planted, and the number of azaleas planted will be at most three times the number of boxwoods planted. Which of the following systems of inequalities best represents this situation, where a is the number of azaleas that will be planted, and b is the number of boxwoods that will be planted?"
+],
+"explanation": "“No more than 164 total bushes” means a + b ≤ 164. “The number of azaleas will be at most three times the number of boxwoods” means a ≤ 3b.",
+"options": [
+"a + b ≥ 164 <br> 3a ≥ b",
+"a + b ≥ 164 <br> a ≤ 3b",
+"a + b ≤ 164 <br> 3a ≥ b",
+"a + b ≤ 164 <br> a ≤ 3b"
+],
+"correct": 3
+},
+{
+"n": 32,
+"topic": "Linear equations in one variable",
+"difficulty": "Easy",
+"stem": [
+"To purchase a used car at a total price of 13,000 dollars, a onetime down payment is required, and then fixed monthly payments are made for the remaining amount owed for the car. The equation 13,000 = 2,600 + 260t represents this situation, where t is the number of fixed monthly payments that are made. Which of the following is the best interpretation of 260 in this context?"
+],
+"explanation": "The term 260t is the amount paid in monthly payments, where t is the number of payments, so 260 is the amount of each fixed monthly payment. The constant 2,600 is the down payment.",
+"options": [
+"The amount, in dollars, of the down payment.",
+"The amount, in dollars, of each fixed monthly payment.",
+"The total amount, in dollars, paid for the car after t fixed monthly payments.",
+"The total number of monthly payments."
+],
+"correct": 1
+},
+{
+"n": 33,
+"topic": "One-variable data: Distributions and measures of center and spread",
+"difficulty": "Hard",
+"stem": [
+"Two data sets of 25 integers each are summarized in the histograms shown. For each of the histograms, the first interval represents the frequency of integers greater than or equal to 10, but less than 20. The second interval represents the frequency of integers greater than or equal to 20, but less than 30, and so on. What is the smallest possible difference between the mean of data set Y and the mean of data set X?"
+],
+"explanation": "The intervals of data set Y are exactly the intervals of data set X moved up by 10, with the same frequencies. To make the mean of Y as small as possible and the mean of X as large as possible, put every integer of Y at the bottom of its interval and every integer of X at the top of its interval. For integers, the top of X’s interval [10, 20) is 19, while the bottom of Y’s matching interval [20, 30) is 20, a difference of 1 for every value. So the smallest possible difference between the means is 1.",
+"options": [
+"0",
+"1",
+"10",
+"25"
+],
+"correct": 1,
+"image": "/qimg/dec-33.svg"
+},
+{
+"n": 34,
+"topic": "Linear inequalities in one or two variables",
+"difficulty": "Medium",
+"stem": [
+"When several resistors are connected in series in a circuit, the total resistance of the circuit is the sum of the resistances of the resistors. A certain circuit consists of 9 resistors connected in series, where the resistance of each resistor is positive. The total resistance of 4 resistors in this circuit is 60 ohms. Each of the other 5 resistors in this circuit has a resistance of at most 25 ohms. The total resistance of this circuit is x ohms. Which inequality best represents this situation?"
+],
+"explanation": "The other 5 resistors each have a positive resistance of at most 25 ohms, so together they add more than 0 and at most 5(25) = 125 ohms. Adding the 60 ohms of the first 4 resistors gives 60 < x ≤ 185.",
+"options": [
+"0 < x ≤ 185",
+"60 < x ≤ 125",
+"60 < x ≤ 185",
+"x ≥ 125"
+],
+"correct": 2
+},
+{
+"n": 35,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"The equation of a parabola is written in the form y = ax² + bx + c, where a, b, and c are constants. When graphed in the xy-plane, the parabola has vertex (−1, 4) and does not intersect the x-axis. Which of the following could be the value of a − b − c?"
+],
+"explanation": "The vertex is above the x-axis and the parabola never crosses the axis, so it opens upward and a > 0. In vertex form, y = a(x + 1)² + 4 = ax² + 2ax + (a + 4), so b = 2a and c = a + 4. Then a − b − c = a − 2a − (a + 4) = −2a − 4. Because a > 0, this is less than −4, and among the choices only −5 qualifies (a = 1/2).",
+"options": [
+"−5",
+"−4",
+"0",
+"4"
+],
+"correct": 0
+},
+{
+"n": 36,
+"topic": "Nonlinear functions",
+"difficulty": "Hard",
+"stem": [
+"The function g is a quadratic function. In the xy-plane, the graph of y = g(x) has a vertex at (−1, −4) and passes through the points (−2, −43) and (1, −160). What is the value of g(0) − g(2)?"
+],
+"explanation": "Write g(x) = a(x + 1)² − 4. Using (−2, −43): a(1) − 4 = −43, so a = −39. (Check with (1, −160): 4a − 4 = −160 gives a = −39.) Then g(0) = −39 − 4 = −43 and g(2) = −39(9) − 4 = −355. So g(0) − g(2) = −43 + 355 = 312.",
+"options": [
+"−121",
+"0",
+"117",
+"312"
+],
+"correct": 3
+},
+{
+"n": 37,
+"topic": "Nonlinear equations in one variable and systems of equations in two variables",
+"difficulty": "Hard",
+"stem": [
+"$ y = −4x^2 − 23",
+"$ y = qx − 19",
+"In the given system of equations, q is a positive constant. The graphs of the equations in the given system intersect at exactly one point (x, y) in the xy-plane. What is the value of x?"
+],
+"explanation": "Set the expressions for y equal: −4x² − 23 = qx − 19, which gives 4x² + qx + 4 = 0. One intersection point means the discriminant is 0: q² − 4(4)(4) = 0, so q² = 64 and q = 8 (q is positive). The repeated solution is x = −q/(2·4) = −8/8 = −1.",
+"options": [
+"−42",
+"−27",
+"−8",
+"−1"
+],
+"correct": 3
+},
+{
+"n": 38,
+"topic": "Circles",
+"difficulty": "Hard",
+"stem": [
+"In the figure shown, points A, B, C, and E lie on the circle, and AB < BC. Segment AC is perpendicular to segment BE at point D, and BD = √{346}. The diameter of the circle is 175. If {CD/AD} = r, what is the value of r?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "Angle ABC is a right angle (marked in the figure), so AC is a diameter and AC = 175. In right triangle ABC, BD is the altitude to the hypotenuse, so BD² = AD·CD, which gives AD·CD = 346. With AD + CD = 175, AD and CD are the roots of t² − 175t + 346 = 0, which are 173 and 2 (since 173 + 2 = 175 and 173·2 = 346). Because AB < BC, AD is the smaller part, so AD = 2 and CD = 173. Then r = 173/2 = 86.5.",
+"answer": "86.5",
+"image": "/qimg/dec-38.svg",
+"dup": "hb-G10"
+},
+{
+"n": 39,
+"topic": "Linear functions",
+"difficulty": "Medium",
+"stem": [
+"The graph of the linear function y = f(x) − 11 is shown. If c and d are positive constants, which equation could define f?"
+],
+"explanation": "The graph crosses the y-axis at 1 and falls 2 units for each unit moved right, so it is y = −2x + 1. Then f(x) = (−2x + 1) + 11 = −2x + 12. This has a negative slope and a positive y-intercept, matching f(x) = d − cx with c = 2 and d = 12.",
+"options": [
+"f(x) = −d − cx",
+"f(x) = d + cx",
+"f(x) = d − cx",
+"f(x) = −d + cx"
+],
+"correct": 2,
+"image": "/qimg/dec-39.svg"
+},
+{
+"n": 40,
+"topic": "Percentages",
+"difficulty": "Hard",
+"stem": [
+"On a plot of land, 52.0% of the square footage is farmland and the remaining square footage is pasture. There are buildings on exactly 21.5% of the square footage of the farmland, and there are buildings on exactly 14.0% of the square footage of the pasture. If there are buildings on exactly p% of the square footage of the plot of land, what is the value of p?"
+],
+"explanation": "Farmland is 52.0% of the plot and pasture is 48.0%. Buildings cover 0.215(52) + 0.14(48) = 11.18 + 6.72 = 17.9 percent of the plot, so p = 17.9.",
+"answer": "17.9",
+"dup": "hb-P43"
+},
+{
+"n": 41,
+"topic": "Linear equations in one variable",
+"difficulty": "Easy",
+"stem": [
+"A company that manufactures staplers calculates its monthly profit, in dollars, by subtracting its fixed monthly costs, in dollars, from its monthly sales revenue, in dollars. The equation 11,000 = 2.00x − 6,500 represents this situation for a month where x staplers are manufactured and sold. Which statement is the best interpretation of 2.00x in this context?"
+],
+"explanation": "Profit equals sales revenue minus fixed costs, so 2.00x is the sales revenue. Each stapler sells for $2.00, so 2.00x is the monthly sales revenue, in dollars, from selling x staplers.",
+"options": [
+"The monthly sales revenue, in dollars, from selling x staplers",
+"The monthly sales revenue, in dollars, from each stapler sold",
+"The monthly cost, in dollars, of manufacturing each stapler",
+"The monthly cost, in dollars, of manufacturing x staplers"
+],
+"correct": 0
+},
+{
+"n": 42,
+"topic": "Linear inequalities in one or two variables",
+"difficulty": "Hard",
+"stem": [
+"When several resistors are connected in series in a circuit, the total resistance of the circuit is the sum of the resistances of these resistors. A certain circuit consists of 8 resistors connected in series, where the resistance of each resistor is positive. This circuit has a total resistance of 130 ohms. The total resistance of 3 resistors in this circuit is 90 ohms. Which inequality best represents all possible values of the resistance x, in ohms, of one of the other 5 resistors in this circuit?"
+],
+"explanation": "The 8 resistors total 130 ohms and 3 of them total 90 ohms, so the other 5 total 130 − 90 = 40 ohms. Each resistance is positive, so one of these 5 resistors must be more than 0 and less than 40 (the other four are also positive). So 0 < x < 40.",
+"options": [
+"0 < x < 8",
+"0 < x < 40",
+"40 < x < 90",
+"40 < x < 130"
+],
+"correct": 1,
+"dup": "mb2-4-36"
+},
+{
+"n": 43,
+"topic": "Lines, angles, and triangles",
+"difficulty": "Medium",
+"stem": [
+"A property owner wants to find the length x, in feet, across a pond as represented in the figure. PR intersects ST at point Q, and ∠PTQ is congruent to ∠RSQ. The lengths represented by PQ, TQ, QS, and RS were determined to be 4,900 feet, 9,800 feet, 1,400 feet, and 1,400 feet, respectively. What is the value of x?",
+"Note: Figure not drawn to scale."
+],
+"explanation": "Angles PQT and RQS are vertical angles, so they are equal, and ∠PTQ = ∠RSQ is given. By AA, triangle PQT is similar to triangle RQS, with T matching S and P matching R. So PT/RS = TQ/SQ = 9,800/1,400 = 7. Since RS = 1,400, x = PT = 7(1,400) = 9,800.",
+"answer": "9800",
+"image": "/qimg/dec-43.svg"
+},
+{
+"n": 44,
+"topic": "Equivalent expressions",
+"difficulty": "Medium",
+"stem": [
+"The expression 6x⁴ + 31x² + 35 can be rewritten as (3x² + a)(2x² + b), where a and b are positive integers, or as (3x² + c)(2x² + d), where c and d are positive nonintegers. What is the value of a + c?"
+],
+"explanation": "Expanding (3x² + a)(2x² + b) gives 6x⁴ + (3b + 2a)x² + ab, so ab = 35 and 2a + 3b = 31. With positive integers, a = 5 and b = 7 works (10 + 21 = 31). For c and d, the same two equations hold: cd = 35 and 2c + 3d = 31. Substituting c = 35/d gives 3d² − 31d + 70 = 0, so d = 7 or d = 10/3. The nonintegers are d = 10/3 and c = 35/(10/3) = 10.5. So a + c = 5 + 10.5 = 15.5.",
+"answer": "15.5"
+}
+]

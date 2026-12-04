@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225" font-family="Onest, Arial, sans-serif" font-size="14" fill="#0b1d36">
+<line x1="40" y1="30" x2="40" y2="200" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="40" y1="200" x2="330" y2="200" stroke="#0b1d36" stroke-width="1.6" />
+<line x1="40" y1="30" x2="330" y2="200" stroke="#0b1d36" stroke-width="1.6" />
+<path d="M40 188 L52 188 L52 200" fill="none" stroke="#0b1d36" stroke-width="1.2"/>
+<text x="50" y="64" font-style="italic" font-size="16">r°</text><text x="282" y="190" font-style="italic" font-size="16" text-anchor="end">s°</text>
+</svg>
