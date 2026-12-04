@@ -122,8 +122,8 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
               setBusy(false)
               setError(
                 opened
-                  ? 'Instagram blocked it. Tap ⋯ (or ⋮) at the top right and choose "Open in external browser", or just sign in with email below.'
-                  : 'Open this page in Chrome or Safari to use Google, or sign in with email below.',
+                  ? 'To use Google, tap ⋯ (or ⋮) at the top right and choose "Open in external browser", or just sign in with email below.'
+                  : 'To use Google, open this page in Chrome or Safari, or sign in with email below.',
               )
             }, 2800)
             return
@@ -142,7 +142,7 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
         <GoogleG />
         {busy ? 'Opening Google…' : label}
       </button>
-      {error && <p className="text-xs text-red-300">{error}</p>}
+      {error && <p className={`text-xs ${inAppBrowser() ? "text-white/70" : "text-red-300"}`}>{error}</p>}
     </div>
   )
 }

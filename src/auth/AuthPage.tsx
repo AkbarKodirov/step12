@@ -7,6 +7,67 @@ import { Logo } from '../landing/Landing'
 
 const HumoScene = lazy(() => import('../three/HumoScene'))
 
+function copyText(text: string) {
+  try {
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text))
+  } catch {
+    /* fall through */
+  }
+  return Promise.resolve(legacyCopy(text))
+}
+function legacyCopy(text: string) {
+  try {
+    const t = document.createElement('textarea')
+    t.value = text
+    t.setAttribute('readonly', '')
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'
+    document.body.appendChild(t)
+    t.focus()
+    t.select()
+    t.setSelectionRange(0, text.length)
+    const ok = document.execCommand('copy')
+    document.body.removeChild(t)
+    return ok
+  } catch {
+    return false
+  }
+}
+
+/** Shown inside Instagram/Telegram in-app browsers: Google is blocked there, email works. */
+function InAppBanner() {
+  const [msg, setMsg] = useState('')
+  const btn = 'relative z-10 mt-2 mr-2 inline-flex min-h-11 touch-manipulation items-center rounded-full bg-cream px-4 py-2 text-[13px] font-semibold text-ink active:scale-95'
+  return (
+    <div className="relative z-10 mb-3 rounded-2xl border border-white/15 bg-white/[0.06] p-3.5 text-[13px] leading-snug text-white/80">
+      <b>Sign up with email below, it takes a few seconds.</b> Want to use Google instead? Open Humo Prep in your phone browser.
+      <div className="flex flex-wrap">
+        <button
+          type="button"
+          className={btn}
+          onClick={() => {
+            const ok = openInRealBrowser(`${location.pathname}?google=1`)
+            setMsg(ok ? 'Opening your browser…' : 'Tap Copy link, then paste it in Chrome or Safari.')
+            setTimeout(() => setMsg('Tap Copy link, or use ⋯ → "Open in external browser".'), 2500)
+          }}
+        >
+          Open in browser
+        </button>
+        <button
+          type="button"
+          className={btn}
+          onClick={async () => {
+            const ok = await copyText(`${location.origin}${location.pathname}?google=1`)
+            setMsg(ok ? 'Copied! Paste it in Chrome or Safari.' : 'Could not copy. Press and hold the address to copy it.')
+          }}
+        >
+          Copy link
+        </button>
+      </div>
+      {msg && <p role="status" className="mt-1 text-[12px] font-medium text-white/80">{msg}</p>}
+    </div>
+  )
+}
+
 export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const { user, signInWithEmail } = useAuth()
   const nav = useNavigate()
@@ -71,25 +132,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <p className="mt-3 text-[15px] text-white/50">{signup ? 'Start with a free diagnostic. Takes 40 minutes.' : 'Pick up where you left off with Humo.'}</p>
 
           <div className="mt-9 [&>div]:w-full [&_button]:w-full">
-            {inAppBrowser() && (
-              <div className="mb-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-3.5 text-[13px] leading-snug text-amber-100">
-                <b>You can sign up right here with email below.</b> Google sign-in is blocked inside Instagram and other in-app browsers. Prefer Google? Open the page in your phone browser.
-                <button
-                  type="button"
-                  onClick={() => openInRealBrowser(`${location.pathname}?google=1`)}
-                  className="mt-2 mr-2 rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
-                >
-                  Open in browser
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigator.clipboard?.writeText(location.href)}
-                  className="mt-2 rounded-full bg-amber-200 px-3 py-1.5 text-[12px] font-semibold text-ink"
-                >
-                  Copy link
-                </button>
-              </div>
-            )}
+            {inAppBrowser() && <InAppBanner />}
             <GoogleButton size="lg" className="w-full" label={signup ? 'Sign up with Google' : 'Continue with Google'} />
           </div>
           {!GOOGLE_CLIENT_ID && <p className="mt-2 text-[11px] text-white/30">Demo mode — Google sign-in opens a demo account until a client ID is configured.</p>}
