@@ -42,6 +42,10 @@ export function openInRealBrowser(path = '/login') {
   }
   if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     location.href = `x-safari-${url.href}`
+    // Instagram on iPhone often ignores the Safari scheme: if we are still here, try Chrome (if installed)
+    setTimeout(() => {
+      if (!document.hidden) location.href = `googlechromes://${url.host}${url.pathname}${url.search}`
+    }, 900)
     return true
   }
   return false
@@ -118,10 +122,10 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
               setBusy(false)
               setError(
                 opened
-                  ? 'If nothing opened: tap ⋮ or ⋯ and choose "Open in browser", or sign in with email below.'
+                  ? 'Instagram blocked it. Tap ⋯ (or ⋮) at the top right and choose "Open in external browser", or just sign in with email below.'
                   : 'Open this page in Chrome or Safari to use Google, or sign in with email below.',
               )
-            }, 1800)
+            }, 2800)
             return
           }
           setBusy(true)
