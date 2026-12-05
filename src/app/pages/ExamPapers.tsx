@@ -6,6 +6,7 @@ import { useStore, type SavedRun, type TestMeta } from '../store'
 import { ScoreRing, Tilt } from '../../components/motion'
 import { FullSheet, ModeSheet } from './Tests'
 import { openUpgrade, useAccount } from '../account'
+import { isFreeTest } from '../../../shared/plans.js'
 
 type PaperTest = TestMeta & { year: number; month: number; region: string; form?: string }
 
@@ -31,7 +32,7 @@ const T: Record<Lang, Record<string, string>> = {
     done: 'Completed',
     pro: 'Pro',
     unlock: 'Unlock with Pro',
-    proNote: 'Exam papers are for Pro students. You can see every paper here, and Pro opens them all.',
+    proNote: 'Exam papers are for Pro students (December 2026 Version 1 is free). You can see every paper here, and Pro opens them all.',
     unlockAll: 'Unlock all papers',
     fullTest: 'Full test',
     rwMath: 'Reading & Writing + Math',
@@ -383,7 +384,7 @@ export default function ExamPapers() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((it, i) => (
-              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked} best={best} run={s.runs?.[it.key]} delay={Math.min(i * 0.04, 0.35)} onStart={() => startItem(it)} />
+              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked && !isFreeTest(it.rw.id)} best={best} run={s.runs?.[it.key]} delay={Math.min(i * 0.04, 0.35)} onStart={() => startItem(it)} />
             ))}
           </div>
         </div>

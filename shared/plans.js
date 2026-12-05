@@ -23,9 +23,9 @@ export const ADMINS = ['akbarjon160609@gmail.com', 'khusanovbekhruz@gmail.com']
 export const TELEGRAM_MANAGER = 'https://t.me/HUMO_SAT_SUPPORT'
 
 /** Practice tests Free students can take (test ids). Every other practice test needs Pro. */
-export const FREE_TESTS = ['pt15', 'pt16', 'pt14']
+export const FREE_TESTS = ['pt15', 'pt16', 'pt14', 'dsat26-12-v1-rw', 'dsat26-12-v1-math']
 
-/** Can a Free student take this test? Practice tests only from FREE_TESTS; exam papers (ids start with dsat<yy>-) are Pro only. */
+/** Can a Free student take this test? Practice tests only from FREE_TESTS; exam papers (ids start with dsat<yy>-) are Pro only, except December 2026 Version 1. */
 export const isFreeTest = (id) => FREE_TESTS.includes(id)
 
 /** App pages only Pro students can open (paths under /app). */
