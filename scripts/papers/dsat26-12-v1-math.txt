@@ -1,0 +1,267 @@
+!id: dsat26-12-v1-math
+!name: December 2026 · Version 1 · Math
+!type: MATH
+!year: 2026
+!month: 12
+!region: International
+!form: 1
+!missing: M2 #1, M2 #2, M2 #8, M2 #14
+=M1
+#1
+Q: Evaluate f(9) for f(x) = 4x.
+K: 36
+#2
+Q: If 5x + 37 = 17,
+Q: what is the value of x + 11?
+A) 48
+B) 17
+C) 7
+D) 4
+K: C
+#3
+Q: Expand 9(x^2 + 7).
+A) 9x^2 + 2
+B) 9x^2 + 7
+C) 9x^2 + 16
+D) 9x^2 + 63
+K: D
+#4
+Q: Which form of y = 9x^2 − 54x + 45 shows the x-intercepts directly?
+A) y = 9(x − 1)(x − 5)
+B) y = 9(x − 3)^2 − 36
+C) y = 9x(x − 6) + 45
+D) y = 9(x^2 − 6x) + 45
+K: A
+#5
+Q: The straight line y = f(x) crosses the axes at (0, −6) and (9, 0). Find its slope.
+A) 6
+B) (2)/(3)
+C) −(2)/(3)
+D) −6
+K: B
+#6
+Q: A positive number p is 30% less than a positive number q.
+Q: A number r is 250% of p, and a number s is 10% less than r. The number s is what percent greater than q?
+A) 20%
+B) 32.5%
+C) 57.5%
+D) 75%
+K: C
+#7
+Q: An equation of the line in the xy-plane that contains (0, −7) and (−8, 0) is Ax + By = 6, where A and B are constants.
+Q: What is the value of B?
+A) −(4)/(3)
+B) −(7)/(6)
+C) −(6)/(7)
+D) −(3)/(4)
+K: C
+#8
+Q: The price of an item increased by p% from $24 to $29.
+Q: What is the value of p?
+K: 125/6 | 20.83 | 20.833 | 20.8333
+#9
+Q: Ella models the depth of water in a glass by f(x) = 33 − 0.17x cm, where x is the number of days elapsed. Interpret the value 33.
+A) Water depth at the start
+B) Water depth at the end
+C) Daily change in the water depth
+D) Number of days until the glass is empty
+K: A
+#10
+Q: y = 5^{x − 2} − 3
+Q: For which table are all the values of x and their corresponding values of y solutions to the equation?
+A) (1, 2), (2, 22), (3, 122)
+B) (1, −(14)/(5)), (2, −2), (3, 2)
+C) (1, (16)/(5)), (2, 4), (3, 8)
+D) (1, 8), (2, 28), (3, 128)
+K: B
+#11
+I: /qimg/26-dec-v1-math-m1-q11.png
+Q: In the figure, D lies on segment AC, E lies on segment AB, and <span style="text-decoration:overline">DE</span> is parallel to <span style="text-decoration:overline">CB</span>. If AD = 12, DC = 9, and AE = 20, what is the length of <span style="text-decoration:overline">EB</span>?
+A) 9
+B) 35
+C) 20
+D) 15
+K: D
+#12
+Q: For the linear function g, g(4) = 11 and g(x + 1) − g(x) = 6.
+Q: Which equation defines g?
+A) g(x) = 4x + 7
+B) g(x) = 4x + 11
+C) g(x) = 6x − 24
+D) g(x) = 6x − 13
+K: D
+#13
+Q: The function f(x) = 8,000(0.70)^x estimates a local invasive insect population x years after 2008 for x ≤ 8. What does 8,000 represent?
+A) The estimated population in 2008
+B) The estimated population eight years after 2008
+C) The estimated annual percentage decrease
+D) The estimated percentage decrease every eight years
+K: A
+#14
+Q: The plotted data rise from near zero at small positive x to about 40 at x = 55 and about 290 at x = 70. Which model best fits the points?
+A) y = 0.05(0.11)^{x/10}
+B) y = 0.05(1.01)^{x/10}
+C) y = 0.05(1.13)^{x/10}
+D) y = 0.05(3.47)^{x/10}
+K: D
+#15
+Q: The line y = x + (2)/(9) meets the x-axis at (a, 0). Find a.
+K: -.2222
+#16
+Q: If (x − 11)^2 = 25, find one possible value of x + 14.
+K: 20
+#17
+Q: A quantity is modeled by P(t) = 450(1.10)^{t/4}, where t is the number of months after an initial measurement.
+Q: Which statement best interprets P(6 · 4) ≈ 797?
+A) After 24 months, the quantity is approximately 797.
+B) Six months after the initial measurement, the quantity is about 797.
+C) The quantity increases by about 797 every 4 months.
+D) The quantity is multiplied by about 797 every 24 months.
+K: A
+#18
+Q: In triangle JKL, cos(K) = (36)/(60) and angle J is a right angle.
+Q: What is the value of cos(L)?
+K: 4/5 | .8 | 0.8
+#19
+Q: Find the x-coordinate of the solution with y > 0 to y = 5x + 12
+Q: and (y)/(10) = (x + (12)/(5))^2.
+K: -1.9
+#20
+Q: Choose a solution to x^2 − 5x + 2 = 0.
+A) (5 + √(17))/(2)
+B) (5 + √(33))/(2)
+C) (−5 + √(17))/(2)
+D) (−5 + √(33))/(2)
+K: A
+#21
+I: /qimg/26-dec-v1-math-m1-q21.png
+Q: In right triangle ABC shown, angle B is a right angle, AC = 34, and the measure of angle A is θ.
+Q: Which expression represents the length of segment BC?
+A) 34 sin θ
+B) 34 cos θ
+C) 34 tan θ
+D) (34)/(sin θ)
+K: A
+#22
+Q: A circle has center (15, 17) and radius 9k. Choose its equation.
+A) (x − 15)^2 + (y − 17)^2 = 81k
+B) (x − 15)^2 + (y − 17)^2 = 81k^2
+C) (x − 15)^2 + (y − 17)^2 = 9k
+D) (x − 15)^2 + (y − 17)^2 = 9k^2
+K: B
+=M2
+#3
+Q: A customer spent $16 to purchase apples at $2 per pound. How many pounds of apples did the customer purchase?
+K: 8
+#4
+Q: What value of p is the solution to the equation 2p + 14 = 28?
+A) 7
+B) 12
+C) 21
+D) 28
+K: A
+#5
+Q: What is the area, in square inches, of a rectangle with a length of 3 inches and a width of 4 inches?
+A) 7
+B) 10
+C) 12
+D) 24
+K: C
+#6
+Q: Rectangle P has an area of 69 square inches. If a rectangle with an area of 30 square inches is removed from rectangle P, what is the area, in square inches, of the resulting figure?
+A) 39
+B) 76
+C) 82
+D) 99
+K: A
+#7
+Q: During peak rainfall season, a scientist collected 510 samples of soil for a study on plant growth. 51 of these samples had a neutral pH. What percentage of the collected samples had a neutral pH?
+A) 510%
+B) 100%
+C) 51%
+D) 10%
+K: D
+#9
+Q: A gym charges its members a one-time $35 enrollment fee and a membership fee of $17 per month. If there are no charges other than the enrollment fee and the membership fee, after how many months will a member have been charged a total of $239 at the gym?
+K: 12
+#10
+Q: A sleep study consisted of 67 participants, of which 59 participants each had an average of more than 120 minutes of rapid eye movement (REM) sleep per night. If a participant from this sleep study is selected at random, what is the probability of selecting a participant that had an average of more than 120 minutes of REM sleep per night?
+A) (59)/(100)
+B) (67)/(100)
+C) (59)/(67)
+D) (67)/(59)
+K: C
+#11
+Q: The function j is defined by j(x) = (10x + 5)/(3p), and the function k is defined by k(x) = (j(x) · p)/(x + 1), where p is a positive constant. What is the value of k(9)?
+A) (19)/(6)
+B) (10)/(3)
+C) (95)/(13)
+D) (85)/(3)
+K: A
+#12
+Q: For the linear function f, f(−6) = −9, and the slope of the graph of y = f(x) in the xy-plane is 2. Which equation defines f?
+A) f(x) = 2x + 3
+B) f(x) = 2x − 6
+C) f(x) = 2x − 9
+D) f(x) = 2x − 15
+K: A
+#13
+Q: Equation A: y = 8x
+Q: Equation B: y = −3x + 11
+Q: When the system of equations consisting of equation A and equation B is graphed in the xy-plane, which statement is true about the point (1, 8)?
+A) The point (1, 8) satisfies only equation A.
+B) The point (1, 8) satisfies only equation B.
+C) The point (1, 8) satisfies both equations in the system.
+D) The point (1, 8) satisfies neither equation in the system.
+K: C
+#15
+Q: A store has p jigsaw puzzles in its inventory. The number of jigsaw puzzles in the store’s inventory that contain nature scenes is represented by the expression 0.49p. What percentage of the jigsaw puzzles in the store’s inventory contain nature scenes?
+A) 0.49%
+B) 4.9%
+C) 49%
+D) 490%
+K: C
+#16
+Q: An investment account was opened with an initial value of $870. The value of the account doubled every 10 years. Which equation represents the value of the account M(t), in dollars, t years after the account was opened?
+A) M(t) = 870((1)/(2))^{t/10}
+B) M(t) = 870((1)/(10))^{t/2}
+C) M(t) = 870(2)^{t/10}
+D) M(t) = 870(10)^{t/2}
+K: C
+#17
+Q: j − 9k = 11
+Q: The given equation relates the distinct positive numbers j and k. Which equation correctly expresses j in terms of k?
+A) j = 11 − 9k
+B) j = 11 + 9k
+C) j = (11)/(9k)
+D) j = (9k)/(11)
+K: B
+#18
+Q: Triangles JKL and PQR are congruent, where J corresponds to P, and K corresponds to Q. The measure of angle J is 65°, the measure of angle K is 20°, and the measure of angle L is 95°. What is the measure, in degrees, of angle P? (Disregard the degree symbol when entering your answer.)
+K: 65
+#19
+Q: x^2 − 12x + 36 = 0
+Q: What are all possible solutions to the given equation?
+A) 6
+B) 0
+C) −6
+D) −6 and 6
+K: A
+#20
+Q: y = (8z)/(x + 9)
+Q: The given equation relates the positive numbers x, y, and z. Which equation correctly expresses z in terms of x and y?
+A) z = (xy)/(8)
+B) z = (x + 9)/(8y)
+C) z = (8y)/(x + 9)
+D) z = ((x + 9)y)/(8)
+K: D
+#21
+Q: The function r is defined by r(t) = −2t^4 + 7t^2 − 15. For what positive value of t does r(t) = −37?
+A) √((11)/(2))
+B) (√(11))/(2)
+C) (11)/(2)
+D) (121)/(4)
+K: A
+#22
+Q: The function f(t) = 224(1 + (4)/(100))^{t − 2} gives the estimated number of elk in a certain area t years after the start of a study, where 2 ≤ t ≤ 10. According to this function, what was the estimated number of elk in this area 2 years after the start of the study?
+K: 224

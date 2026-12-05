@@ -1,0 +1,282 @@
+!id: dsat26-12-v4-math
+!name: December 2026 · Version 4 · Math
+!type: MATH
+!year: 2026
+!month: 12
+!region: US
+!form: 4
+=M1
+#1
+Q: In right triangle ABC, angle B measures 90° and angle C measures 13°. What is the measure x of angle A?
+A) 13
+B) 26
+C) 77
+D) 180
+K: C
+#2
+Q: Find the solution (x, y) of x + 9 = 15 and y = 2x + 50.
+A) (24, 98)
+B) (15, 50)
+C) (6, 62)
+D) (6, 56)
+K: C
+#3
+Q: A car travels at least 35 mph and at most 45 mph. Which inequality describes its speed x?
+A) x ≥ 35
+B) x ≥ 45
+C) 35 ≤ x ≤ 45
+D) x ≤ 80
+K: C
+#4
+Q: Simplify (x^3 + 9x^2 − 3x) + 2(x^2 + 5).
+A) x^3 + 11x^2 − 3x + 10
+B) x^3 + 9x^2 − 3x + 10
+C) x^3 + 5x^2 − 3x + 10
+D) x^3 + 2x^2 − 3x + 10
+K: A
+#5
+Q: The ancient Roman unit called a leuga was equal to 7,500 pedes. Convert 4.6 leugas to pedes.
+K: 34500
+#6
+Q: If (x)/(3) = 5, find (3)/(x).
+K: .2
+#7
+Q: Angles A and B of triangle ABC have the same measure, x°. Angle C measures 22°. Find x.
+K: 79
+#8
+Q: A boulder weighs 160 pounds per cubic foot. Its volume is between 13.3 and 16.3 cubic feet, excluding both endpoints. Which inequality gives its possible weight x in pounds?
+A) 160 − 16.3 < x < 160 − 13.3
+B) 160 + 13.3 < x < 160 + 16.3
+C) 160(13.3) < x < 160(16.3)
+D) (160)/(16.3) < x < (160)/(13.3)
+K: C
+#9
+T: <table style="border-collapse:collapse"><tr><th style="border:1px solid #000;padding:4px 10px">x</th><th style="border:1px solid #000;padding:4px 10px">1</th><th style="border:1px solid #000;padding:4px 10px">2</th><th style="border:1px solid #000;padding:4px 10px">3</th><th style="border:1px solid #000;padding:4px 10px">4</th></tr><tr><th style="border:1px solid #000;padding:4px 10px">f(x)</th><td style="border:1px solid #000;padding:4px 10px">4,000</td><td style="border:1px solid #000;padding:4px 10px">2,400</td><td style="border:1px solid #000;padding:4px 10px">1,440</td><td style="border:1px solid #000;padding:4px 10px">864</td></tr></table>
+Q: For the function f, the table shows four values of x and their corresponding values of f(x).
+Q: Which of the following could describe this function?
+A) Decreasing exponential
+B) Increasing exponential
+C) Decreasing linear
+D) Increasing linear
+K: A
+#10
+Q: A rational function f satisfies f(−8) = −(1)/(10), f(0) = −(1)/(2), and f(7) = (1)/(5). Which equation could define f?
+A) f(x) = (1)/(x + 2)
+B) f(x) = (1)/(x) − 2
+C) f(x) = (1)/(x) + 2
+D) f(x) = (1)/(x − 2)
+K: D
+#11
+Q: What is the x-intercept of the graph of y = (28 − x)/(ax + b) in the xy-plane, where a and b are positive constants?
+A) (−(b)/(a), 0)
+B) (0, (28)/(b))
+C) (0, −28)
+D) (28, 0)
+K: D
+#12
+I: /qimg/26-dec-v4-math-m1-q12.png
+Q: A chemist performed an experiment using a set of beakers that can each be modeled by a right circular cylinder with a height of 110 millimeters.
+Q: The equation y = 110πx^2 gives the volume y, in cubic millimeters, of the right circular cylinder that models a beaker in this set, where x is the radius, in millimeters, of the base of the cylinder. Which graph best represents this equation in the xy-plane?
+A) Graph A
+B) Graph B
+C) Graph C
+D) Graph D
+K: A
+#13
+Q: Which list gives the y-values at x = 1, 2, and 4, respectively, for (3)/(5)x + (3)/(7)y = 5?
+A) (139)/(35), (118)/(35), (76)/(35)
+B) (47)/(5), (44)/(5), (38)/(5)
+C) (63)/(5), (56)/(5), (42)/(5)
+D) (154)/(15), (133)/(15), (91)/(15)
+K: D
+#14
+Q: Solve √(x^2 + 83x − 78) = √(x + 5).
+K: 1
+#15
+Q: Find the data set whose range equals the range of 4, 8, 7, 2, 4, 6, 6.
+A) 3, 8, 7, 1, 4, 6, 5
+B) 5, 8, 7, 3, 4, 6, 7
+C) 14, 18, 17, 12, 14, 16, 16
+D) 40, 80, 70, 20, 40, 60, 60
+K: C
+#16
+Q: The height of a kicked ball is h = −4.9t^2 + 9t + 16 meters, where t is time after the kick in seconds. What does 16 represent?
+A) Height when the ball is kicked
+B) Maximum height after the kick
+C) Speed when the ball is kicked
+D) Time the ball spends in the air
+K: A
+#17
+Q: The lab has 163 rocks. The counts by texture and composition are: coarse-grained, 38 granitic, 22 andesitic, 42 basaltic; fine-grained, 14 granitic, 16 andesitic, 31 basaltic. What fraction of the granitic rocks are coarse-grained?
+A) (38)/(52)
+B) (38)/(102)
+C) (38)/(163)
+D) (102)/(163)
+K: A
+#18
+Q: The concentration of calcium, in milligrams per liter (mg/L), is found for three samples of water: bottled, tap, and mineral.
+Q: The concentration in the bottled water is 64% of that in the tap water and 16% of that in the mineral water. If the concentration in the tap water is 27 mg/L, what is the concentration in the mineral water, in mg/L?
+K: 108
+#19
+Q: Angle G measures (π)/(10) radians, or 9n degrees. Find n.
+A) 2
+B) 9
+C) 10
+D) 18
+K: A
+#20
+Q: y = 121^{3x + 2}
+Q: The graph has a y-intercept of (r, s).
+Q: Which equivalent equation displays the value of s as a constant, a coefficient, or the base?
+A) y = ((1)/(11))(11)^{6x + 5}
+B) y = ((1)/(121))(121)^{3x + 3}
+C) y = 11^{6x + 4}
+D) y = 14,641((3)/(2))^{x + 1}
+K: D
+#21
+Q: Which circle can be tangent to y = x if w is a positive constant?
+A) (x − 22)^2 + (y − 22)^2 = w
+B) (x + 22)^2 + (y + 22)^2 = w
+C) x^2 + (y − 22)^2 = w
+D) x^2 + y^2 = w
+K: C
+#22
+Q: Find the negative solution to (a − x)/(4) = −(a − x)(9x + 7)/(4), where a > 0.
+K: -.8888
+=M2
+#1
+Q: A 40 mm by 10.5 mm rectangle has three times the area of a right triangle with a 20 mm base. Find the triangle’s height.
+A) 7
+B) 14
+C) 21
+D) 42
+K: B
+#2
+Q: The function g is defined by g(x) = |2x − 9| + |x|. What is the value of g(−10)?
+A) −39
+B) −21
+C) 21
+D) 39
+K: D
+#3
+Q: If 19 : x = 209 : y, write y in terms of x.
+A) (x)/(11)
+B) 11x
+C) (x)/(19)
+D) 19x
+K: B
+#4
+Q: At closing time, 209 people remain in a ride’s queue. Ten board every minute and nobody joins the queue. Which function gives the number remaining after t minutes?
+A) 209 − 10t
+B) 209 + 10t
+C) 10t − 209
+D) 219t
+K: A
+#5
+Q: For what k does the horizontal line y = 4k meet y = 12x^2 − 72x at exactly one point?
+A) 12
+B) 3
+C) −27
+D) −108
+K: C
+#6
+Q: Which expression is a factor of 42x^4 + 35x^3 − 6x^2 − 5x?
+A) 6x − 5
+B) 6x + 1
+C) 7x^2 − 1
+D) 7x^2 + 1
+K: C
+#7
+Q: The graph of f(x) = 2a^x − b intersects the y-axis at (0, −22), where a and b are positive. Find b.
+A) 20
+B) 22
+C) 23
+D) 24
+K: D
+#8
+Q: A cube has volume 262,144 cubic units. Find its surface area.
+K: 24576
+#9
+Q: The equations ax + by = 96 and 2ax + 8y = 84 have a common solution with y = 6. Find b.
+A) 13
+B) 8
+C) 6
+D) 4
+K: A
+#10
+Q: A histogram of 30 baseball teams gives these counts by home-run interval: 100–140, 11 teams; 140–180, 13 teams; 180–220, 5 teams; 220–260, 1 team. At most, what percent of teams could have hit more than 197 home runs?
+A) 6%
+B) 17%
+C) 20%
+D) 24%
+K: C
+#11
+Q: P and Q are endpoints of a diameter. The semicircular arc from P to Q measures 48π cm. Find the diameter in centimeters.
+K: 96
+#12
+Q: The amount of water y, in gallons, in a reservoir x minutes after the reservoir begins to drain using a pump is given by the equation y = 4,500 − 9x. If the equation is graphed in the xy-plane, which of the following is the best interpretation of the x-intercept?
+A) The reservoir drains at a rate of 9 gallons per minute.
+B) There are 500 gallons of water in the reservoir before it begins to drain.
+C) There are 4,500 gallons of water in the reservoir before it begins to drain.
+D) The water will completely drain from the reservoir 500 minutes after the reservoir begins to drain.
+K: D
+#13
+Q: A linear function satisfies f(3) = 19 and f(9) = 1. Choose its equation.
+A) f(x) = −4x + 20
+B) f(x) = 4x − 2
+C) f(x) = −8x + 22
+D) f(x) = −3x + 28
+K: D
+#14
+Q: A tree grows by 226% over ten years. Its initial height is x feet and its final height is kx feet. Find k.
+K: 3.26
+#15
+Q: Triangle ABC is similar to triangle DEF, where angle A corresponds to angle D and angles C and F are right angles.
+Q: The length of AB is 3.4 times the length of DE. If tan A = (12)/(35), what is the value of sin D?
+K: 12/37 | .3243 | 0.3243
+#16
+Q: If the expression ^{5}√(p^t) · ^{3}√(p^6) is equivalent to ^{5}√(p^7) for all positive values of p,
+Q: what is the value of t?
+K: -3
+#17
+Q: For groups of 9 or more people, a tour guide charges $15 for the first person in the group and $11 for each additional person. Which function g gives the total charge, in dollars, for a tour with a group of n people, where n ≥ 9?
+A) g(n) = 11n + 15
+B) g(n) = 11n + 4
+C) g(n) = 26n
+D) g(n) = 26n − 15
+K: B
+#18
+Q: The population t years after 2002 is modeled by P(t) = 270(1.04)^{3t/2}, in thousands. Every how many months does it grow by 4%?
+A) 8
+B) 12
+C) 18
+D) 36
+K: A
+#19
+Q: A computer program models the total mass of the population of a certain type of algae after the algae was placed in an environment where it has no natural predators. According to the model, the estimated total mass of this population of algae at the end of every 6-hour period is 122% greater than the estimated total mass of this population of algae at the end of the previous 6-hour period, and the estimated total mass of this population of algae is 570.25 grams after 18 hours. Which equation best represents this model, where A is the estimated total mass, in grams, of the population of algae after x hours, and x < 50?
+A) A = 31.68(1.22)^{x/6}
+B) A = 31.68(2.22)^{x/6}
+C) A = 52.12(2.22)^{x/6}
+D) A = 314.04(1.22)^{x/6}
+K: C
+#20
+Q: A parabola y = ax^2 + bx + c has vertex (3, −15) and two x-intercepts. Which listed number could equal a + b + c?
+A) −19
+B) −18
+C) −15
+D) −14
+K: D
+#21
+Q: Two lines cross above a pair of horizontal parallel lines and form a triangle with the upper parallel line. The angle above the crossing is 37°. At the lower parallel line, the angle vertically opposite the corresponding left base angle is 54°. Find the triangle’s right base angle x.
+A) 37°
+B) 89°
+C) 91°
+D) 143°
+K: B
+#22
+Q: A truck starts at mile marker 21 and moves at p miles per hour. If y − 21 = px after x hours, which equation gives y?
+A) y = px − 21
+B) y = 21px
+C) y = px + 21
+D) y = 21x + p
+K: C

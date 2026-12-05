@@ -1,0 +1,242 @@
+!id: dsat26-12-v3-math
+!name: December 2026 · Version 3 · Math
+!type: MATH
+!year: 2026
+!month: 12
+!region: International
+!form: 3
+!missing: M2 #6, M2 #7, M2 #11, M2 #14, M2 #16, M2 #20
+=M1
+#1
+Q: In right triangle ABC, angle B measures 90° and angle C measures 13°. What is the measure x of angle A?
+A) 13
+B) 26
+C) 77
+D) 180
+K: C
+#2
+Q: Find the solution (x, y) of x + 9 = 15 and y = 2x + 50.
+A) (24, 98)
+B) (15, 50)
+C) (6, 62)
+D) (6, 56)
+K: C
+#3
+Q: A car travels at least 35 mph and at most 45 mph. Which inequality describes its speed x?
+A) x ≥ 35
+B) x ≥ 45
+C) 35 ≤ x ≤ 45
+D) x ≤ 80
+K: C
+#4
+Q: Simplify (x^3 + 9x^2 − 3x) + 2(x^2 + 5).
+A) x^3 + 11x^2 − 3x + 10
+B) x^3 + 9x^2 − 3x + 10
+C) x^3 + 5x^2 − 3x + 10
+D) x^3 + 2x^2 − 3x + 10
+K: A
+#5
+Q: The ancient Roman unit called a leuga was equal to 7,500 pedes. Convert 4.6 leugas to pedes.
+K: 34500
+#6
+Q: If (x)/(3) = 5, find (3)/(x).
+K: .2
+#7
+Q: Angles A and B of triangle ABC have the same measure, x°. Angle C measures 22°. Find x.
+K: 79
+#8
+Q: A boulder weighs 160 pounds per cubic foot. Its volume is between 13.3 and 16.3 cubic feet, excluding both endpoints. Which inequality gives its possible weight x in pounds?
+A) 160 − 16.3 < x < 160 − 13.3
+B) 160 + 13.3 < x < 160 + 16.3
+C) 160(13.3) < x < 160(16.3)
+D) (160)/(16.3) < x < (160)/(13.3)
+K: C
+#9
+T: <table style="border-collapse:collapse"><tr><th style="border:1px solid #000;padding:4px 10px">x</th><th style="border:1px solid #000;padding:4px 10px">1</th><th style="border:1px solid #000;padding:4px 10px">2</th><th style="border:1px solid #000;padding:4px 10px">3</th><th style="border:1px solid #000;padding:4px 10px">4</th></tr><tr><th style="border:1px solid #000;padding:4px 10px">f(x)</th><td style="border:1px solid #000;padding:4px 10px">4,000</td><td style="border:1px solid #000;padding:4px 10px">2,400</td><td style="border:1px solid #000;padding:4px 10px">1,440</td><td style="border:1px solid #000;padding:4px 10px">864</td></tr></table>
+Q: For the function f, the table shows four values of x and their corresponding values of f(x).
+Q: Which of the following could describe this function?
+A) Decreasing exponential
+B) Increasing exponential
+C) Decreasing linear
+D) Increasing linear
+K: A
+#10
+Q: A rational function f satisfies f(−8) = −(1)/(10), f(0) = −(1)/(2), and f(7) = (1)/(5). Which equation could define f?
+A) f(x) = (1)/(x + 2)
+B) f(x) = (1)/(x) − 2
+C) f(x) = (1)/(x) + 2
+D) f(x) = (1)/(x − 2)
+K: D
+#11
+Q: What is the x-intercept of the graph of y = (28 − x)/(ax + b) in the xy-plane, where a and b are positive constants?
+A) (−(b)/(a), 0)
+B) (0, (28)/(b))
+C) (0, −28)
+D) (28, 0)
+K: D
+#12
+I: /qimg/26-dec-v3-math-m1-q12.png
+Q: A chemist performed an experiment using a set of beakers that can each be modeled by a right circular cylinder with a height of 110 millimeters.
+Q: The equation y = 110πx^2 gives the volume y, in cubic millimeters, of the right circular cylinder that models a beaker in this set, where x is the radius, in millimeters, of the base of the cylinder. Which graph best represents this equation in the xy-plane?
+A) Graph A
+B) Graph B
+C) Graph C
+D) Graph D
+K: A
+#13
+Q: Which list gives the y-values at x = 1, 2, and 4, respectively, for (3)/(5)x + (3)/(7)y = 5?
+A) (139)/(35), (118)/(35), (76)/(35)
+B) (47)/(5), (44)/(5), (38)/(5)
+C) (63)/(5), (56)/(5), (42)/(5)
+D) (154)/(15), (133)/(15), (91)/(15)
+K: D
+#14
+Q: Solve √(x^2 + 83x − 78) = √(x + 5).
+K: 1
+#15
+Q: Find the data set whose range equals the range of 4, 8, 7, 2, 4, 6, 6.
+A) 3, 8, 7, 1, 4, 6, 5
+B) 5, 8, 7, 3, 4, 6, 7
+C) 14, 18, 17, 12, 14, 16, 16
+D) 40, 80, 70, 20, 40, 60, 60
+K: C
+#16
+Q: The height of a kicked ball is h = −4.9t^2 + 9t + 16 meters, where t is time after the kick in seconds. What does 16 represent?
+A) Height when the ball is kicked
+B) Maximum height after the kick
+C) Speed when the ball is kicked
+D) Time the ball spends in the air
+K: A
+#17
+Q: The lab has 163 rocks. The counts by texture and composition are: coarse-grained, 38 granitic, 22 andesitic, 42 basaltic; fine-grained, 14 granitic, 16 andesitic, 31 basaltic. What fraction of the granitic rocks are coarse-grained?
+A) (38)/(52)
+B) (38)/(102)
+C) (38)/(163)
+D) (102)/(163)
+K: A
+#18
+Q: The concentration of calcium, in milligrams per liter (mg/L), is found for three samples of water: bottled, tap, and mineral.
+Q: The concentration in the bottled water is 64% of that in the tap water and 16% of that in the mineral water. If the concentration in the tap water is 27 mg/L, what is the concentration in the mineral water, in mg/L?
+K: 108
+#19
+Q: Angle G measures (π)/(10) radians, or 9n degrees. Find n.
+A) 2
+B) 9
+C) 10
+D) 18
+K: A
+#20
+Q: y = 121^{3x + 2}
+Q: The graph has a y-intercept of (r, s).
+Q: Which equivalent equation displays the value of s as a constant, a coefficient, or the base?
+A) y = ((1)/(11))(11)^{6x + 5}
+B) y = ((1)/(121))(121)^{3x + 3}
+C) y = 11^{6x + 4}
+D) y = 14,641((3)/(2))^{x + 1}
+K: D
+#21
+Q: Which circle can be tangent to y = x if w is a positive constant?
+A) (x − 22)^2 + (y − 22)^2 = w
+B) (x + 22)^2 + (y + 22)^2 = w
+C) x^2 + (y − 22)^2 = w
+D) x^2 + y^2 = w
+K: C
+#22
+Q: Find the negative solution to (a − x)/(4) = −(a − x)(9x + 7)/(4), where a > 0.
+K: -.8888
+=M2
+#1
+Q: An agricultural scientist needs to collect at least 200 soil samples in a certain area for a study on soil quality. If the scientist has already collected 157 soil samples, what is the minimum number of additional soil samples the scientist needs to collect for the study?
+A) 23
+B) 43
+C) 137
+D) 357
+K: B
+#2
+Q: 5x = 35
+Q: What value of x is the solution to the given equation?
+K: 7
+#3
+Q: If x = ^{2n}√(6x^n + 27), where n is a positive integer constant, what is the value of x^n?
+K: 9
+#4
+Q: An object travels at a constant speed of 6 centimeters per second. At this speed, what is the time, in seconds, that it would take the object to travel 66 centimeters?
+A) 11
+B) 60
+C) 72
+D) 726
+K: A
+#5
+Q: Carlos bought 3 shirts that were each the same price. He used a coupon for $12 off the entire purchase. The cost for the entire purchase after using the coupon was $48. What was the original price for 1 shirt?
+A) $12
+B) $16
+C) $20
+D) $28
+K: C
+#8
+Q: The initial area of a composite figure was 260 square units. Pieces are added to the figure such that the area of the figure increases by 6 square units for each piece added. What is the area, in square units, of the figure after 10 pieces are added?
+A) 60
+B) 200
+C) 260
+D) 320
+K: D
+#9
+Q: Which expression is equivalent to 10x^2 + 320?
+A) 10(32x^2)
+B) 320(10x^2)
+C) 10(x^2 + 32)
+D) 320(10x^2 + 1)
+K: C
+#10
+Q: x^2 = 64
+Q: Which value is a solution to the given equation?
+A) 8
+B) 10
+C) 16
+D) 128
+K: A
+#12
+Q: Which expression is equivalent to 5(x^2 − 49)?
+A) 5(x − 7)
+B) 5(x + 7)(x + 7)
+C) 5(x − 7)(x − 7)
+D) 5(x − 7)(x + 7)
+K: D
+#13
+Q: In triangle RST, RS = ST and the length of <span style="text-decoration:overline">RT</span> is 76 units. If tan T = (9)/(38), what is the area, in square units, of triangle RST?
+A) 722
+B) 684
+C) 342
+D) 171
+K: C
+#15
+Q: There are 20 marbles in a bag: 6 pink marbles, 5 yellow marbles, and 9 teal marbles. If one of these marbles is selected at random, what is the probability of selecting a pink marble? (Express your answer as a decimal or fraction, not as a percent.)
+K: 3/10 | .3 | 0.3
+#17
+Q: In the xy-plane, the graph of y = f(x) is a line that passes through (0, 21) and has a slope of 5. Which equation defines f?
+A) f(x) = 21x
+B) f(x) = 21x + 5
+C) f(x) = 5x
+D) f(x) = 5x + 21
+K: D
+#18
+Q: f(x) = 2x + b
+Q: For the linear function f, b is a constant and f(0) = 13. What is the value of b?
+K: 13
+#19
+Q: Scientists collected fallen acorns that each housed a colony of the ant species <i>P. ohioensis</i> and analyzed each colony’s structure. For any of these colonies, if the colony has x worker ants, the equation y = 0.67x + 2.6, where 20 ≤ x ≤ 110, gives the predicted number of larvae, y, in the colony. If one of these colonies has 44 worker ants, which of the following is closest to the predicted number of larvae in the colony?
+A) 144
+B) 62
+C) 47
+D) 32
+K: D
+#21
+Q: The function f is defined by f(x) = 12x^2 − 34x − 168. What is the value of f(0)?
+A) −168
+B) −34
+C) 0
+D) 12
+K: A
+#22
+Q: Triangle TUV is similar to triangle XYZ such that T and U correspond to X and Y, respectively. Each side of triangle TUV is (1)/(4) the length of the corresponding side of triangle XYZ. The measure of angle V is 60°. What is the measure, in degrees, of angle Z?
+K: 60

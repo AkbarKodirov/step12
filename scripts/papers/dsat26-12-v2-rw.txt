@@ -1,0 +1,478 @@
+!id: dsat26-12-v2-rw
+!name: December 2026 · Version 2 · Reading & Writing
+!type: EBRW
+!year: 2026
+!month: 12
+!region: International
+!form: 2
+=M1
+#1
+P: The influence of William Shakespeare’s writings is clear in a vast range of subsequent literary works and is similarly ______ in many works in other media, from fine art (such as Richard Kindersley’s sculpture The Seven Ages of Man) to popular music (such as the musician Elvis Costello’s song “Miss Macbeth”).
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) unusual
+B) subtle
+C) excessive
+D) apparent
+K: D
+#2
+P: The following text is adapted from Charles Chesnutt’s early twentieth-century novel The Colonel’s Dream. Mr. French and Mr. Kirby work together.
+P: Mr. French, the senior partner, who sat opposite Kirby, was an older man—a safe guess would have <u>placed</u> him somewhere in the debatable ground between fifty and sixty; of a good height, as could be seen even from the seated figure, the upper part of which was held erect with the unconscious ease which one associates with military training.
+Q: As used in the text, what does the word “placed” most nearly mean?
+A) Enlisted
+B) Modified
+C) Arranged
+D) Estimated
+K: D
+#3
+P: The following text is adapted from the late nineteenth-century poem “Ojistoh” by Emily Pauline Johnson, a Kanienkahagen (Mohawk) writer also known as Tekahionwake.
+P: I am Ojistoh, I am she, the wife<br>Of him whose name <u>breathes</u> bravery and life And courage to the tribe who calls him chief.<br>I am Ojistoh, his white star, and he Is land, and lake, and sky —and soul to me.
+Q: As used in the text, what does the word “breathes” most nearly mean?
+A) Imparts
+B) Disavows
+C) Assents
+D) Absorbs
+K: A
+#4
+P: Writer Lydia Davis observed that while traditional literary forms, such as the poem, are recognizable as such even as they evolve, there are more ______ forms that might, for example, borrow elements from both fables and realist narratives to make something unconventional. The late-period pieces of James Tate arguably fit in this category, since they straddle the line between prose and poetry.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) amorphous
+B) conventional
+C) dispersed
+D) neutral
+K: A
+#5
+P: Climate strongly influences glacial mass change, but there are examples of glaciers growing or shrinking in ways inconsistent with prevailing climatic factors. In a recent study of Greenland’s Midgaard Glacier, Flora Huiban and her colleagues showed that an important contributor to glacial dynamics is ice flow piracy, in which complex topography redirects a glacier’s ice flow into another glacier’s catchment basin, thereby changing each glacier’s mass and ice supply independent of climate. This process, which takes decades to unfold, is poorly represented in many models of glacial change.
+Q: Which choice best states the main purpose of the text?
+A) To present research into why a specific glacier has shown less mass change than would be expected on the basis of climate factors
+B) To explain a phenomenon that can contribute to changes in glaciers’ mass that are not attributable to the influence of climate
+C) To argue that landforms and climate probably have equally large effects on glacial mass in some places
+D) To discuss how a shortcoming in some models of climate change led to inaccurate predictions about changes in glaciers’ mass
+K: B
+#6
+P: The Thirteen-Gun Salute, first published in the late 1980s, is a novel in Patrick O’Brian’s Aubrey/Maturin series, which includes many completed books plus an unfinished final fragment. <u>Some critics have found fault with the abrupt endings of The Thirteen-Gun Salute and other books in the series, saying that they do not finish conclusively but arbitrarily stop.</u> But other critics argue that the books should not be thought of as discrete texts with traditional beginnings and endings but as a single incredibly long work, similar to other multivolume stories, such as Anthony Powell’s A Dance to the Music of Time.
+Q: Which choice best describes the function of the underlined portion in the text as a whole?
+A) It argues that the unusual structure that O’Brian uses for The Thirteen-Gun Salute makes it one of his least entertaining books.
+B) It describes a characteristic of the Aubrey/Maturin novels and summarizes a negative assessment of it.
+C) It presents a reason most critics think the Aubrey/Maturin series should not have the literary renown of similar works like A Dance to the Music of Time.
+D) It explains why numerous critics enjoy the novels even though they find the novels’ structures flawed.
+K: B
+#7
+P: To reconstruct ancient rainfall, geochemists can analyze oxygen isotopes in cave deposits called speleothems. Rainwater’s isotopic composition changes with atmospheric conditions, and layers of calcite deposited in caves can preserve those signatures for tens of thousands of years. Because uranium-thorium dating can determine when particular calcite layers formed, researchers can pair isotopic measurements with dates to build a time series of past hydroclimate.
+Q: According to the text, why is uranium-thorium dating useful in studies of speleothems?
+A) It allows researchers to assign ages to layers whose isotopic composition records past conditions.
+B) It determines precisely how much rain fell as each calcite layer formed.
+C) It measures the exact concentration of oxygen isotopes preserved in ancient rainwater.
+D) It identifies the atmospheric processes that altered rainwater’s isotopic composition.
+K: A
+#8
+P: In Chiwere, an Indigenous language from the Midwest region of what is now the United States, hgá means “white,” whereas hgáhga means “white in spots.” This phenomenon, in which an element of a root word is repeated, sometimes with modification, within another word that is related to the root word, is called reduplication. In this case, the entire word hgá gets repeated in hgáhga. There are many examples of this type of reduplication in Chiwere.
+Q: The text makes which point about Chiwere?
+A) It has a wide variety of reduplicated words and phrases that mean “white.”
+B) It is closely related to another language from the Midwest region of what is now the United States that also makes use of reduplication.
+C) It contains many instances of the type of reduplication seen in the words hgá and hgáhga.
+D) It is one of the only languages in the world that makes use of reduplication.
+K: C
+#9
+P: Life Among the Paiutes is an 1882 autobiographical narrative by Sarah Winnemucca Hopkins. In the work, Winnemucca explicitly indicates when and how she is shifting the focus of the narrative, as when she writes, —
+Q: Which quotation from Life Among the Paiutes most effectively illustrates the claim?
+A) “But how can I describe the scene that followed? Some of you, dear readers, can imagine.”
+B) “I will now stop writing about myself and family and tribe customs, and tell about the wars, and the causes of the wars. I will jump over about six years.”
+C) “We left Stockton and went on farther to a place called San Joaquin River. It took us only one day to go there. We only crossed that river at that time.”
+D) “Oh, dear readers, these soldiers had gone only sixty miles away to Muddy Lake, where my people were then living and fishing.”
+K: B
+#10
+P: Digital images of some works of art by Ghada Jamal and Hung Liu are available online in a collection from the National Museum of Women in the Arts in Washington, DC. The original works of art presented in those images are part of the full collection at the museum. People can access the digital images online at any time, but <u>it isn’t always possible to experience the originals at the museum.</u>
+Q: Which statement, if true, would most directly support the underlined claim?
+A) The National Museum of Women in the Arts doesn’t have all the original works of art from its full collection on display all the time.
+B) The National Museum of Women in the Arts only recently made some of the works of art from its full collection available online.
+C) Some other museums have larger permanent collections than the National Museum of Women in the Arts.
+D) The National Museum of Women in the Arts has more works of art by Ghada Jamal than by Hung Liu in its full collection.
+K: A
+#11
+P: Urea, a nitrogenous compound, is a fertilizer commonly used in rice cultivation. However, it begins breaking down when applied to soil, releasing much of the nitrogen as ammonia gas (NH3) before it can be used by plants. Ana Gabriela Perez-Castillo and her team tested whether slowing the release of NH3 by coating urea with the chemical NBPT before application would improve nitrogen absorption and crop productivity of rice plants in Costa Rica. They found that while absorption improved by almost 7%, rice yield wasn’t significantly improved—a finding they attributed to tropical soil conditions.
+Q: Which statement about NBPT is most strongly supported by the text?
+A) Using NBPT with urea helps other tropical crops more than it helps rice.
+B) The use of NBPT-coated urea can slightly increase the ability of rice plants to absorb nitrogen in tropical soil and is likely to greatly increase that ability in more temperate growing conditions.
+C) Although adding NBPT to urea can slow the release of NH3, other approaches to reducing nitrogen loss have resulted in greater improvements in rice plant productivity.
+D) Although the use of NBPT-coated urea can help rice plants in tropical soil absorb more nitrogen, that increase isn’t necessarily associated with an increase in rice plants’ productivity.
+K: D
+#12
+P: Uncle Vanya: Scenes from Country Life in Four Acts is a late nineteenth-century play by Anton Chekhov, originally written in Russian. In the play, Professor Serebrakoff and his wife Helena have come to stay at their country estate, which Vanya manages with the help of Sonia, the professor’s daughter from a previous marriage. Chekhov portrays the professor as being unable to adjust to living at the country estate, as is evident when ______
+Q: Which quotation from a translation of Uncle Vanya most effectively illustrates the claim?
+A) Speaking to Helena, the professor says, “Ever since I have been old I have been hateful to myself, and I am sure, hateful to you all as well.”
+B) Vanya says to himself, “I was proud of [Professor Serebrakoff] and of his learning; I received all his words and writings as inspired and now? Now he has retired, and what is the total of his life? A blank!”
+C) Professor Serebrakoff says, “I am a book-worm and a scholar, and am unfamiliar with practical affairs. I cannot, I find, dispense with the help of well- informed people.”
+D) Professor Serebrakoff says to Helena, “I am used to my library and the lecture hall and to the esteem and admiration of my colleagues. Now I suddenly find myself plunged into this wilderness [the estate], condemned to see the same stupid people from morning till night and listen to their futile conversations.”
+K: D
+#13
+I: /qimg/26-dec-v2-rw-m1-q13.png
+P: A student is writing a research paper on the global rise of the home video game industry during the 1980s and early 1990s. The student wants to know the approximate number of units sold worldwide of the NEC PC-88, manufactured by NEC. The student finds that the number sold was approximately ______
+Q: Which choice most effectively uses data from the table to complete the statement?
+A) 1,750,000 systems.
+B) 4,580,000 units.
+C) 17,800,000 units.
+D) 3,660,000 units.
+K: B
+#14
+P: Kenzaburō Ōe’s 1960s novel A Personal Matter is regularly described as autobiographical. That characterization is apt— there are many parallels between the experiences of the novel’s protagonist, Bird, and those of Ōe—but it should not be taken to mean that all the people and events depicted in A Personal Matter are based on actual people and events. The novel is largely pure invention, and readers who neglect this fact and instead try to identify more and more real-life analogues thus risk ______
+Q: Which choice most logically completes the text?
+A) exaggerating the degree to which earlier writers inspired Ōe.
+B) positing unsupportable connections between A Personal Matter and Ōe’s life.
+C) misrepresenting A Personal Matter as being more widely read than it actually is.
+D) minimizing the fact that Ōe drew on real-world material when writing A Personal Matter.
+K: B
+#15
+P: Scientists recently created a model to predict how shorter winters will affect future mammal population sizes in US national forests. Unfortunately, when the model is applied to large forests, its predictions for large-mammal populations are too high, and when applied to small forests, its predictions for small-mammal populations are too high. Tuskegee National Forest in Alabama is a small forest, covering less than 120,000 acres. If used to evaluate the effect of shorter winters on this forest in twelve years, the model would likely therefore ______
+Q: Which choice most logically completes the text?
+A) exaggerate the effect of shorter winters on large mammals.
+B) reflect factors affecting small mammals other than shorter winters.
+C) overestimate the actual population sizes of small mammals.
+D) overlook how large and small mammals interact as predators and prey.
+K: C
+#16
+P: The great egret and the small dark heron are long-legged birds that live in wetlands, like the Everglades in Florida. Laura D’Acunto and colleagues wanted to know how these birds choose an area in which to live. They looked at features of the birds’ habitats, such as the geographic location of the area and how deep the water is during breeding season. They found that although only great egrets prefer areas with deep water during breeding season, both great egrets and small dark herons prefer areas that have standing water for more than 75 days per year. The researchers therefore concluded that neither species is very drawn to areas where ______
+Q: Which choice most logically completes the text?
+A) there is relatively deep water during the breeding season.
+B) birds that breed for longer than 75 days are likely to be found.
+C) there are any features that attract the other species.
+D) there is standing water for far fewer than 75 days per year.
+K: D
+#17
+P: In their early 2000s study of Kenyan ruby deposits, the ______ discovered that rocks containing these gemstones have distinctive electrical resistance and radioactivity signatures.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) geologist Cédric Simonet and his colleagues
+B) geologist, Cédric Simonet, and his colleagues,
+C) geologist Cédric Simonet and his colleagues,
+D) researcher Cédric Simonet, and his colleagues
+K: A
+#18
+P: In their 2020 study of butterfly diversity at Rupa Lake in Nepal, researcher Hari Adhikari and his colleagues counted eleven Paris peacock ______ to the Papilionidae family, the Paris peacock (Papilio paris) is known to be rare.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) butterflies and belonging
+B) butterflies belonging
+C) butterflies. Belonging
+D) specimens, belonging
+K: C
+#19
+P: The editors of Home Ground: A Guide to the American Landscape turned to Stephen Graham Jones, a novelist, to craft the entry for “hueco,” a term referring to a water-retaining depression in a rock face. For “sassat,” however, the editors chose the ______ author of Becoming Earth.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) poet and essayist Eva Saulitis
+B) poet Eva Saulitis,
+C) poet, Eva Saulitis
+D) poet, Eva Saulitis,
+K: B
+#20
+P: For more than two millennia, purple dye was derived from mollusks of the Muricidae ______ from the Mediterranean Sea and processed through an odorous and labor-intensive method dating back to the ancient Phoenicians, these sea snails were nearly driven to extinction by the desire for a color often associated with royalty and power.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) family, which were harvested
+B) family, collected
+C) family. Harvested
+D) family; which were harvested
+K: C
+#21
+P: The melodica is a wind instrument with similarities to a harmonica or accordion. Typically having between 32 and 37 keys, ______ when air blown through it vibrates an individual reed for each key.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) the production of sound in the instrument occurs
+B) the instrument produces sound
+C) the sound of the instrument is produced
+D) sound is produced in the instrument
+K: B
+#22
+P: A group of University of Ghana faculty known for advocating an approach to African Studies centered on cultural and linguistic studies, ______ from faculty such as J.H. Kwabena Nketia, St. Clair Drake, and others who envisioned a more expansive, interdisciplinary approach that included history, politics, and economics. The latter approach would win out, serving as the basis for the university’s new Institute of African Studies.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) the Shinnie Committee’s opposition came
+B) there was resistance to the Shinnie Committee
+C) opposition to the Shinnie Committee came
+D) the Shinnie Committee met opposition
+K: D
+#23
+P: The ancient Persians eventually united under a great king named Cyrus, who ruled their vast empire. ______ they had lived as separate independent tribes with their own local leaders and customs.
+Q: Which choice completes the text with the most logical transition?
+A) Additionally,
+B) Previously,
+C) Likewise,
+D) Therefore,
+K: B
+#24
+P: In the West African country of Togo, the percentage of the population living in cities rose from 40.1% to 42.8% between 2015 and 2020. ______ urbanization rates climbed across West Africa as a whole, rising 3.2 percentage points in that five-year period.
+Q: Which choice completes the text with the most logical transition?
+A) Eventually,
+B) In other words,
+C) Concurrently,
+D) For example,
+K: C
+#25
+P: While researching a topic, a student has taken the following notes:
+L: Harbor seals can hold their breath underwater for about 36 minutes.
+L: Harbor seals must come to the surface to breathe air.
+L: Fin whales can hold their breath underwater for about 24 minutes.
+L: Fin whales must come to the surface to breathe air.
+Q: The student wants to contrast how long harbor seals and fin whales can hold their breath underwater. Which choice best uses information from the notes to do this?
+A) Both species can hold their breath while submerged but must surface to breathe.
+B) Fin whales can hold their breath underwater for more than 36 minutes, much longer than harbor seals can hold their breath underwater.
+C) Harbor seals must come to the surface to breathe, but they can hold their breath underwater for about 24 minutes.
+D) Harbor seals can hold their breath underwater for about 36 minutes, but fin whales can only hold theirs for about 24 minutes.
+K: D
+#26
+P: While researching a topic, a student has taken the following notes:
+L: Antelope House in northeastern Arizona is a former Ancestral Puebloan settlement.
+L: It was constructed under a rock overhang on the side of a cliff and inhabited from approximately 1070– 1280 CE.
+L: Woods Canyon Pueblo in southwestern Colorado is another former Ancestral Puebloan settlement. It was constructed on a relatively flat plain and inhabited from approximately 1020–1310 CE. The Ancestral Puebloan civilization was the precursor of modern Pueblo tribal nations.
+Q: The student wants to contrast Antelope House and Woods Canyon Pueblo. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) Antelope House was built underneath a rock overhang on the side of a cliff, whereas Woods Canyon Pueblo was built on a relatively flat plain.
+B) Both sites were once inhabited by the Ancestral Puebloans and have since been abandoned.
+C) Unlike Antelope House, Woods Canyon Pueblo was constructed by the Ancestral Puebloan civilization, the precursor of modern Pueblo tribal nations.
+D) In contrast to Antelope House, Woods Canyon Pueblo was built underneath a rock overhang on the side of a cliff.
+K: A
+#27
+P: While researching a topic, a student has taken the following notes:
+L: The most common type of 3D food printing (3DFP) technology is fused deposition modeling (FDM).
+L: FDM printers extrude a substance through a heated nozzle to build objects layer by layer.
+L: In 2015, the Barilla Group began developing an FDM printer that could print pasta dough in unique shapes.
+L: In 2023, Barilla began selling eighteen varieties of 3D-printed pasta to consumers.
+L: These varieties included butterflies, hearts, and sea urchins.
+Q: The student wants to provide an example of a company that uses 3DFP technology. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) FDM printing is an example of the 3DFP technology available to companies.
+B) The Barilla Group uses FDM food-printing technology to create pasta in a variety of unique shapes.
+C) The Barilla Group began selling 3DFP printers to consumers in 2023.
+D) 3DFP can turn pasta dough into butterflies, hearts, and sea urchins.
+K: B
+=M2
+#1
+P: Although the literary works of David Malo and Brandy Nālani McDougall have universal appeal, they are also ______ the Hawaiian literary tradition in which both authors work and that stretches back to the traditional stories of the Kānaka Maoli, the Native Hawaiian people.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) inextricable from
+B) presaged by
+C) subverted by
+D) at odds with
+K: A
+#2
+P: When constructing commercial buildings in areas that reach very high temperatures, it may seem reasonable to install the largest, strongest air-conditioning system available, but a system that is ______ its building size can end up delivering inefficient cooling at a needlessly high cost.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) overpowered for
+B) too exposed to
+C) overfamiliar with
+D) overwhelmed by
+K: A
+#3
+P: Whatever the general attitude toward Andrew L. Stone’s 1940s film Stormy Weather and William Greaves’s late 1960s film Symbiopsychotaxiplasm, Take One when they were initially released, both films now tend to be regarded quite ______. In the late 2010s, for example, critics for the New York Times praised the former as “[an] anthology of great performances” and the latter as “a vital artifact of its time.”
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) neutrally
+B) favorably
+C) doubtfully
+D) strangely
+K: B
+#4
+P: Evaluating the utility of using measurements of chlorophyll a (chl a)—a pigment present in coccolithophores, green algae, and other phytoplankton-as ______ phytoplankton biomass, Claire H. Davies et al. concluded that although relative proportions of chl a are affected by factors such as low-light conditions, chl a remains an adequate proxy for phytoplankton biomass.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) a complement to
+B) a surrogate for
+C) an amalgam of
+D) a stipulation for
+K: B
+#5
+P: The Museum of Modern Art (MOMA) in New York City has an exhibition of video games that includes Street Fighter II released in the early 1990s, which museum visitors can play on site, and The Sims released in the early 2000s, which visitors can see only in a video presentation. <u>MOMA claims the video presentations are only for games that would be impractical to display in a playable form</u>, but video games are an inherently interactive medium, a feature that is grossly absent in a video-only presentation.
+Q: Which choice best describes the function of the underlined portion in the text as a whole?
+A) It provides MOMA’s rationale for a decision that the author critiques.
+B) It states an objection to MOMA that the writer rebuts later in the sentence.
+C) It presents a misconception about video games that the author believes is evident in MOMA’s choice about which video games to exhibit.
+D) It introduces a fact about video games that the author thinks MOMA did not appropriately consider when choosing which video games to exhibit.
+K: A
+#6
+P: Microwave heating, a thermal technology used to preserve food on an industrial scale, is generally considered to be an improvement over more conventional thermal preservation methods. Scientists in Latin America have contributed to a better understanding of this technology, with researchers from Brazil demonstrating its effectiveness in preserving mango peels. As research continues, scientists hope to make advancements in hybrid systems combining multiple food preservation technologies, which would be advantageous over using microwave heating alone, given that <u>it often heats food unevenly.</u>
+Q: Which choice best describes the function of the underlined portion in the text as a whole?
+A) It explains the commercial popularity of older heat-based processing methods.
+B) It suggests an advantage that microwave heating has over conventional thermal processing methods.
+C) It identifies a flaw of microwave heating technologies.
+D) It introduces microwave heating as a food processing technology.
+K: C
+#7
+P: Text 1
+P: In traditionally formatted novels, readers uncover meaning embedded in sentences and paragraphs. But in graphic novels, readers track the progression of a story or development of a character through panels of images arranged on the pages as well as through words. In many classrooms, novels with that format have been used as a way to entice reluctant readers to engage with the elements of storytelling.
+P: Text 2
+P: Although graphic novels are increasingly being used as an educational tool to reach unenthusiastic readers, many educators remain skeptical of their literary merit. Still other educators argue that when the graphic novel is posited as a bridge for students to engage with more traditional literature, the literary merit of the graphic novel as a distinct art form is overlooked.
+Q: Based on the texts, both the author of Text 1 and the author of Text 2 would most likely agree with which statement?
+A) Some educators are using graphic novels as teaching tools to encourage certain readers.
+B) The illustrations in graphic novels permit more nuanced storytelling than conventional novels do.
+C) Educators increasingly are open to analyzing the graphic novel as a reputable genre of literature in their classrooms.
+D) Graphic novels necessarily serve as a bridge to help students comprehend and appreciate literary works that consist only of text.
+K: A
+#8
+P: Arturo Casadevall et al. have confirmed that twenty-four mushroom species (including Coprinellus micaceus and species from the genus Cantharellus) maintain subambient temperatures in both their fruited bodies and their mycelium (the root-like hyphae from which the fruited bodies grow), though the benefits of this hypothermic behavior are unclear. Noting that relative coldness was more pronounced in fruiting than in nonfruiting sites of the mycelium—a difference that persisted even after fruited bodies were detached—the researchers speculate that thermoregulation in the mycelium may influence reproductive success.
+Q: Which statement about the mycelium of the twenty-four mushroom species is best supported by the text?
+A) The mycelium generally maintains temperatures lower than those of the fruited bodies even when considering temperature variations between fruiting and nonfruiting sites.
+B) The correlation between higher mycelium temperature and greater fruit productivity indicates that successful reproduction may be dependent on thermoregulation in the mycelium.
+C) Variation in thermoregulation across the mycelium may occur independent of the presence or absence of fruited bodies.
+D) How deep and far the mycelium extends explains why the sites where mushrooms fruit are colder.
+K: C
+#9
+I: /qimg/26-dec-v2-rw-m2-q9.png
+P: Private foundations that engage in certain prohibited activities must file Form 4720 and pay penalties. The table summarizes filings and penalties by taxable activity.
+Q: Which choice best describes a conclusion supported by the data in the table?
+A) Those that engaged in self-dealing and those that had taxable expenditures collectively paid a greater portion of the total penalty than those that failed to meet the minimum charitable distribution requirement did.
+B) Those that failed to meet the minimum charitable distribution requirement must have paid higher penalties, on average, than those organizations that filed Form 990 but also filed Form 4720 for the same reason did.
+C) Those that engaged in self-dealing must have paid higher penalties, on average, than those that failed to meet the minimum charitable distribution requirement did.
+D) Those that failed to meet the minimum charitable distribution requirement filed a majority of the forms but did not pay a majority of the penalties.
+K: C
+#10
+P: A film studies student is researching early 20th-century film serials, which consisted of individual episodes of a single long story that were shown weekly in theaters. The Shadow of the Eagle is a 1932 serial that, over its 12 episodes, kept its audience interested with the suspense and drama that are typical of the crime genre. The student, however, claims that ultimately audiences of the time preferred resolution and closure over ongoing tension.
+Q: Which finding, if true, would most directly support the student’s claim?
+A) Audiences of the time considered The Shadow of the Eagle to belong to a genre other than the crime genre.
+B) The 12th episode of The Shadow of the Eagle was the most expensive episode of the series to produce.
+C) Modern critics generally regard the first episode as the best installment of The Shadow of the Eagle.
+D) The 12th episode of The Shadow of the Eagle was viewed by more people than was any previous episode in the series.
+K: D
+#11
+P: Vegetation has two principal mechanisms by which it reduces air pollution: deposition (absorption of pollutants) and, the more effective, dispersion (dilution of pollutants by ventilation). Accordingly, establishment of green space to reduce major air pollutants such as coarse particulate matter in urban areas receives considerable attention. Research by Zander S. Venter et al. comprised data from air-quality monitoring stations in Andorra, the US state of California, and hundreds of other global locations over a eight-year span, coupled with aerial imagery of those locations from the same period. The researchers ultimately recommended that reducing anthropogenic emissions remain the primary focus of urban air-quality improvement efforts.
+Q: Which finding from the study, if true, would most directly account for the recommendation by Venter et al.?
+A) The association between levels of coarse particulate matter and green space is strongly negative for locations containing or in close proximity to major cities but becomes insignificant for more rural locations.
+B) There is a predictable relationship between a location’s typical climate conditions and the efficacy of green spaces in that location, but anomalous local weather events have an outsized effect on deposition and dispersion of coarse particulate matter.
+C) The association between green space and coarse particulate matter levels is moderately negative overall but becomes slightly negative and sometimes positive when consideration is limited to busy streets with tree cover heavy enough to hinder ventilation.
+D) Locations with similar buildings have similar coarse particle levels unless their predominant vegetation differs.
+K: C
+#12
+I: /qimg/26-dec-v2-rw-m2-q12.png
+P: Researchers measured pollinator visits in three wildflower meadows immediately before and after mowing narrow strips through each meadow. A student claims that mowing consistently increased pollinator activity.
+Q: Which choice best describes data from the graph that weaken the student’s claim?
+A) Meadow B decreased from 23 to 20 visits per hour after mowing.
+B) Meadow A increased from 14 to 17 visits per hour after mowing.
+C) In both measurements, Meadow C recorded fewer visits than Meadow A.
+D) The three meadows had different numbers of visits before mowing.
+K: A
+#13
+P: Studying animals in a laboratory allows variables to be systematically controlled, but removing animals from their wild habitats can affect their behavior and biology in unforeseen ways. Given this, biologists Rebecca M. Calisi-Rodríguez and George E. Bentley examined research on tucos and white-throated sparrows to see whether results from studies in the wild were consistent with the results of studies in the laboratory. Therefore, data showing that tucos tend to be most active during the daytime in the wild would be irrelevant to Calisi-Rodríguez and Bentley’s investigation if ______
+Q: Which choice most logically completes the text?
+A) such data have been collected for white-throated sparrows in laboratory settings but not in the wild.
+B) tucos tend to be more active at night under laboratory conditions.
+C) white-throated sparrows have low levels of corticosterone hormones outside of the breeding season in the wild.
+D) this behavior pattern has not been studied in the lab.
+K: D
+#14
+P: Exclusively inhabiting tropical countries such as the Republic of the Congo, wild chimpanzees lack adaptations to seasonal variations in ultraviolet B (UVB) irradiance from sunlight; since UVB exposure enables vertebrates to synthesize vitamin D, this raises questions about how chimpanzees in mid-latitude zoos are affected by the lower and more variable UVB irradiance in those locations. In a study of zoo chimpanzees in Spain and other mid-latitude countries, Sophie Moittié and colleagues found not only that chimpanzees’ vitamin D levels correlate with UVB irradiance but also that vitamin D levels show no evidence of plateauing as UVB irradiance reaches its highest local levels, suggesting that ______
+Q: Which choice most logically completes the text?
+A) zoo chimpanzees in mid-latitude countries may be becoming adapted to seasonal changes in UVB.
+B) averaged across seasons, vitamin D levels in zoo chimpanzees in mid-latitude countries such as Spain tend to be comparable to those in wild chimpanzees in tropical countries such as the Republic of the Congo.
+C) providing supplemental vitamin D to chimpanzees in zoos in Spain and other mid-latitude countries would likely not be beneficial.
+D) zoo chimpanzees in Spain and other mid-latitude countries tend to synthesize less vitamin D than they are inherently capable of synthesizing.
+K: D
+#15
+P: Mountain chickadees (Poecile gambeli) survive winters by retrieving thousands of seeds cached across their range. Studying how cognitive ability relates to lifespan, researchers observed wild P. gambeli performing two survival-relevant tasks. In a spatial-memory test, individuals had to recall and revisit the location of a feeder; then, the feeder location was changed to test their ability to replace obsolete knowledge with current information (reversal learning). Overall, a positive correlation was observed between strong spatial memory and both reversal-learning performance and lifespan, while no such relationship was observed between reversal-learning performance and lifespan. Taken together, these findings suggest that P. gambeli _
+Q: Which choice most logically completes the text?
+A) derive a greater survival benefit from the ability to retain memories of resource locations than from the ability to adapt to significant changes in their environments.
+B) depend on their capacity for reversal learning in order to memorize cached seed locations that are widely dispersed across landscapes that are subject to frequent change.
+C) utilize reversal learning to adapt to gradual seasonal transitions but rely on spatial memory when resource availability is unexpectedly interrupted.
+D) activate the same cognitive abilities when they adjust to substantial shifts in their environments and when they recall the locations of resources essential to winter survival.
+K: A
+#16
+P: A set of artfully constructed, botanically accurate wax sculptures of ______ created in the late 1910s for the New York State Museum in Albany by Henri Marchand and his son Paul, has long been praised by museum visitors.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) fungi, were originally
+B) fungi was
+C) fungi,
+D) fungi were
+K: C
+#17
+P: Located on the banks of the Passaic River was a thriving textile center that dominated US silk production in the latter half of the nineteenth ______ an industrial powerhouse that processed Japanese raw silk using the soft waters of the local river and transformed it into fabrics that rivaled European imports.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) century. Paterson, New Jersey, known as America’s “Silk City,”
+B) century: America’s “Silk City” of Paterson, New Jersey—
+C) century—America’s “Silk City” of Paterson, New Jersey
+D) century; America’s “Silk City” of Paterson, New Jersey,
+K: B
+#18
+P: The complex interplay of vegetation created when chaparral shrublands intersect with other ecological communities, forming transitional areas known as ecotones, ______ fascinating opportunities for researchers to examine how soil pH, texture, and water-holding capacity determine these community boundaries.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) offering
+B) have presented
+C) present
+D) presents
+K: D
+#19
+P: In 2021, Slovak photographer Mária Švarbová’s work was seen by audiences across the ______ the United States to Taiwan, her photos, which utilize vivid pastel colors, overexposed tones, and mirrorlike symmetry to evoke a Socialist-era aesthetic, captivated viewers and critics alike.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) world. From
+B) globe, from
+C) world from
+D) world and from
+K: A
+#20
+P: Contemporary board game designers have found unprecedented opportunities through crowdfunding platforms. This direct-to-consumer model allows independent creators to develop complex or niche game concepts that might not otherwise receive traditional publishing support because creative freedom in conventional board game publishing houses ______ frequently sacrificed for mass-market appeal and commercial profit margins.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) is
+B) are
+C) having been
+D) were
+K: A
+#21
+P: As an object-oriented computer programming language, Groovy is used by coders like Black Girls Code founder Kimberly Bryant ______ programs by manipulating “objects” (that is, specifically defined variables or combinations of variables) into interacting with each other. Conversely, Small Basic, used in software development and educational instruction, is not an object-oriented language.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) created
+B) to create
+C) create
+D) is creating
+K: B
+#22
+P: A group of late twentieth-century Nigerian artists based in Nsukka that included Uche Okeke and Obiora Udechukwu, ______ a form of Igbo art called uli.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) the works of the Nsukka School artists were known for integrating
+B) the Nsukka School artists’ works were known for integrating
+C) what the Nsukka School artists were known for was integrating into their works
+D) the Nsukka School artists were known for integrating into their works
+K: D
+#23
+P: The Crown of Aragon, a Mediterranean sea power based in eastern Spain that reached the height of its influence around 1320 CE, is classified as a thalassocracy. Thalassocracies are generally considered distinct from tellurocracies, or land-based powers. ______ the Ottoman Empire (fourteenth to twentieth centuries CE) notably extended its hegemony across both land and sea.
+Q: Which choice completes the text with the most logical transition?
+A) Exemplifying this distinction,
+B) Reinforcing this distinction,
+C) Supporting this claim,
+D) Blurring this line,
+K: D
+#24
+P: Space scientist Giovanna Giardino is excited about the potential of the new James Webb Space Telescope (JWST). Unlike its predecessor, the Hubble Telescope, the JWST is primarily an infrared telescope. Most light from distant galaxies is infrared; ______ the JWST can provide Giardino and her team much more information about these galaxies than the Hubble could.
+Q: Which choice completes the text with the most logical transition?
+A) alternatively,
+B) hence,
+C) for instance,
+D) by contrast,
+K: B
+#25
+P: While researching a topic, a student has taken the following notes:
+L: US molecular biologists Jonathan Gewirtzman and Wyatt Arnold conducted a comprehensive survey of microbes living inside trees to understand the diversity and composition of these microbial communities.
+L: Gewirtzman and Arnold analyzed samples from 172 trees across 17 species.
+L: The researchers found that an average tree contains about 1.2 trillion prokaryotic microbes.
+L: The makeup of these microbial communities varied based on tree species and wood type.
+L: This research could lead to new ways to protect trees from pathogens, potentially through the development of probiotics.
+Q: The student wants to summarize the aim of the research study. Which choice most effectively uses information from the notes to accomplish this goal?
+A) By studying the microbes living inside 17 tree species, the researchers sought to understand the diversity and composition of these trees’ microbial communities.
+B) The researchers found that an average tree contains about 1.2 trillion prokaryotic microbes, which varied based on tree species and wood type.
+C) Using a previous survey of trees’ microbial communities, the researchers aimed to explore why the makeup of these communities varied based on tree species and wood type.
+D) By surveying microbes inside trees, the researchers aimed to create probiotics that could protect trees against pathogens.
+K: A
+#26
+P: While researching a topic, a student has taken the following notes:
+L: Cryptocurrency transactions are recorded in public ledgers (blockchains) maintained by users of the system.
+L: Updating a blockchain requires an algorithmic method for users to record and validate changes among themselves.
+L: In the “proof of stake” method, users vote to approve transactions, earning votes in proportion to the amount of the cryptocurrency they entrust to the system.
+L: This method is potentially vulnerable to collusion or other manipulation by those voting but is efficient and scales easily.
+L: In the “proof of work” method, users compete to approve transactions by solving complex puzzles that demand large amounts of energy and computational resources.
+L: This method is cumbersome and difficult to scale but is seen as more secure.
+Q: The student wants to concede a disadvantage of proof of stake. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) Although proof of stake requires users to entrust a portion of their cryptocurrency to the system, it is seen as more secure than proof of work.
+B) Use of an algorithm to record and validate changes is what makes proof of stake susceptible to manipulation.
+C) Proof of stake is a less cumbersome validation method than proof of work, but the former could be vulnerable to collusion.
+D) While proof of stake is efficient and easily scalable, the resources required to approve transactions pose a marked disadvantage.
+K: C
+#27
+P: While researching a topic, a student has taken the following notes:
+L: Circadian clocks are internal biological timing mechanisms that synchronize an organism’s physiological rhythms with daily dark and light cycles.
+L: Before 1985, scientists hypothesized that only eukaryotes had evolved internal circadian clocks.
+L: Prokaryotes: Primitive organisms with cells that lack a nucleus and membrane-bound organelle.
+L: Because prokaryotes’ cells divide so rapidly, scientists concluded they had no need for an internal 24-hour biological clock.
+L: In 1985, multiple research groups observed daily nitrogen fixation rhythms in certain species of prokaryotes, including unicellular cyanobacteria called Synechococcus.
+L: Synechococcus became a model for studying circadian clocks in primitive organisms.
+Q: The student wants to emphasize the significance of the 1985 findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) Contrary to the theory that only eukaryotic organisms have internal circadian clocks, nitrogen fixation rhythms in the multicellular Synechococcus indicate prokaryotes with membrane-bound organelles have the same mechanism.
+B) Scientists had hypothesized that only prokaryotes with cells that have a nucleus can synchronize their physiological rhythms with dark and light cycles, but in 1985, researchers observed this phenomenon in eukaryotic organisms.
+C) Challenging a previous hypothesis, observations of daily nitrogen fixation rhythms in cyanobacteria indicated that certain prokaryotes have circadian clocks.
+D) Though a 1985 study found evidence of a circadian clock in Synechococcus, the study also found that some prokaryotes have cells that divide so rapidly they don’t need an internal clock.
+K: C

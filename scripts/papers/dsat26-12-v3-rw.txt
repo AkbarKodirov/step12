@@ -1,0 +1,486 @@
+!id: dsat26-12-v3-rw
+!name: December 2026 · Version 3 · Reading & Writing
+!type: EBRW
+!year: 2026
+!month: 12
+!region: International
+!form: 3
+=M1
+#1
+P: Economist Lina Serrat cautions against treating household income as a ______ measure of material well-being: three households with identical incomes may face very different housing costs, medical expenses, or access to public services.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) secondary
+B) provisional
+C) insignificant
+D) comprehensive
+K: D
+#2
+P: Although fewer companies trade their stocks on the Ho Chi Minh Stock Exchange in Ho Chi Minh City, Vietnam, than on the stock exchanges in London, Mumbai, or Tokyo, the Ho Chi Minh Stock Exchange has the advantage of focusing on local companies and thus reflecting economic circumstances that are ______ Vietnam. This sensitivity to unique, rapidly evolving local conditions benefits the companies and investors alike.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) unchanging in
+B) unrelated to
+C) distinctive to
+D) prohibitive in
+K: C
+#3
+P: The Last of England, painted in the realist style by Ford Madox Brown, depicts a working-class family immigrating to Australia to start a new life and emphasizes accuracy in its portrayal of the experiences of ordinary working people. This style largely ______ -the conventions of the romantic style evident in many paintings by Franz Xaver Winterhalter, which instead accentuated their subjects’ positive traits by, for example, placing them in staged settings with expensive looking decorations and presenting them with I smooth, unblemished skin.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) imitated
+B) rejected
+C) extended
+D) epitomized
+K: B
+#4
+P: The following text is adapted from John Matheus’s 1925 short story “Fog.”
+P: The fog extended its tentacles over city and river, gradually obliterating traces of familiar landscapes. At five-thirty the old Panhandle bridge, supported by massive sandstone pillars, stalwart, as when erected fifty years before to serve a generation now passed behind the portals of life, had become a spectral outline against the sky.
+Q: As used in the text, what does the word “traces” most nearly mean?
+A) Copies
+B) Indications
+C) Rubble
+D) Mementos
+K: B
+#5
+P: Though John Crowley, author of Four Freedoms, is perhaps not as well known as the most commercially successful American writers of the past fifty years, his work has had several influential champions, including the poet James Merrill and the literary critic Harold Bloom. In his afterword to Crowley’s book Little, Big, <u>Bloom praises how the novel adroitly blends what playwright Friedrich Schiller termed the naive and sentimental modes</u>—while Schiller thought works could be classified as either naive (seeking to describe reality) or sentimental (seeking to develop ideas), Little, Big fuses both modes of writing.
+Q: Which choice best describes the function of the underlined portion in the text as a whole?
+A) It contrasts the opinions of two critics.
+B) It gives a reason why a critic appreciates a certain book.
+C) It helps clarify the distinction between two categories.
+D) It compares the work of a writer with that of a poet who admired him.
+K: B
+#6
+P: Phillip Hayes Dean’s award-winning play The Sty of the Blind Pig was produced in 1972 by the groundbreaking Negro Ensemble Company (NEC). NEC cofounder Douglas Turner Ward, who worked as an actor, director, and playwright, had met actor and producer Robert Hooks while they were performing in a 1961 touring production of Lorraine Hansberry’s play A Raisin in the Sun. Together, they envisioned a theater company that would nurture and showcase the work of Black theater professionals. <u>Since NEC’s founding in 1968, its workshops and performances have given Black playwrights, including Dean, a forum for their compelling stories.</u>
+Q: Which choice best describes the function of the underlined sentence in the text as a whole?
+A) It explains the circumstances that led to the formation of the theater company discussed in the text.
+B) It shows that a play mentioned previously had considerable influence elsewhere.
+C) It emphasizes the ongoing significance of the theater company discussed in the text.
+D) It provides additional information about a person mentioned in the text.
+K: C
+#7
+P: The following text is adapted from Daniel Defoe’s 1704 nonfiction book The Storm.
+P: If I judge right, ‘tis the duty of an historian to set everything in its own light, and to convey matter of fact upon its legitimate authority, and no other: I mean thus, (for I would be as explicit as I can) that where a story is vouched to him with sufficient authority, he ought to give the world the special testimonial of its proper voucher, or else he is not just to the story: and where it comes without such sufficient authority, he ought to say so; otherwise he is not just to himself.
+Q: Which choice best states the main idea of the text?
+A) Historians should clearly indicate the extent to which each of their sources is trustworthy.
+B) The only figures that a historian should quote are those who are widely viewed as credible.
+C) Because historians cannot tell whose memories they should trust, they should avoid relying on eyewitness accounts of events.
+D) Historians rarely have access to all the information relevant to a particular event, so no single work of history should be taken as definitive.
+K: A
+#8
+P: Can carrot plants grow on Mars? Can pea plants? You might think the answer to these questions is obviously no, but researchers at Wageningen University recently showed that many common plant species can thrive in soil designed to simulate Martian conditions, as long as water is supplied. In fact, some species actually did better in Martian soil than in Earth soil: 89 percent of carrot plants grown in simulated Martian soil were alive after 50 days, compared with 71 percent that were when planted in soil from their home planet.
+Q: According to the text, what percentage of carrot plants grown in Martian soil were alive after 50 days?
+A) 100 percent
+B) 5 percent
+C) 89 percent
+D) 18 percent
+K: C
+#9
+P: In a study by Mika R. Moran, Daniel A. Rodriguez, and colleagues, residents of Lima, Peru, and Buenos Aires, Argentina, were surveyed about parks in their cities. Of the 641 respondents from Lima, 74.1% indicated that they use the city’s parks, and of the 709 respondents from Buenos Aires, 71.5% indicated using city parks. Given that the percentage of Lima respondents who reported having access to other desired amenities near parks was much lower than that reported by Buenos Aires respondents, the difference in park use can’t be explained by Lima residents having more access to desired nonpark amenities near parks.
+Q: Which choice best describes the main idea of the text?
+A) Even though the study found that parks in Buenos Aires are more likely to be close to other amenities than parks in Lima are, Lima has more amenities overall than Buenos Aires does.
+B) People in Lima use parks at a higher rate than people in Buenos Aires partly because Lima has more parks.
+C) Although the study found that a greater proportion of residents use parks in Lima than in Buenos Aires, that difference isn’t due to greater access to amenities near parks in Lima.
+D) The study’s findings suggest that an increase in the number of amenities near city parks would likely increase park use in Lima but not in Buenos Aires.
+K: C
+#10
+P: The Clouds is a 423 BCE play by Aristophanes, originally written in ancient Greek. At the time, professional intellectuals called sophists taught paying customers a variety of subjects and sometimes engaged in what would now be described as research. Aristophanes satirizes sophists’ practices and views as foolish, as seen when the character _
+Q: Which choice most effectively uses a quotation from a translation of The Clouds to illustrate the claim?
+A) Strepsiades, after taking lessons from a sophist, says to his son, “Approach, that you may know more; and I will tell you a thing, by learning which you will be a man. But see that you do not teach this to any one.”
+B) Socrates, a sophist, says to a potential customer, “I wish to briefly learn from you if you are possessed of a good memory.”
+C) Strepsiades encourages his son to learn to be a sophist, saying, “If you have any concern for your father’s patrimony, become one of them.”
+D) Socrates, a sophist, explains why he studies astronomy while sitting in a basket hanging a few feet off the ground, saying, “I should not have rightly discovered things celestial if I had not suspended the intellect, and mixed the thought in a subtle form with its kindred air.”
+K: D
+#11
+P: A student is writing a research paper on the history of irrigation in the United States, situating the development of the Rowena Reservoir (created in Los Angeles County, California, in 1903) in a larger historical context. The student claims that California’s climate renders irrigation an essential component of agriculture in some parts of the state but not in others.
+Q: Which quotation from a study of California agriculture best supports the student’s claim?
+A) “The usefulness of irrigation infrastructure in California today cannot be overstated, since it is the most common means of conveying water for agricultural purposes.”
+B) “While the low humidity of Southern California’s desert areas makes irrigation a requirement if agriculture is to be a success there, the relatively high humidity in the northern parts of the state makes such practices less necessary.”
+C) “Sprinkler systems spray water in several directions and can be found throughout California.”
+D) “The irrigation system developed by the Hohokam people in the 8th century CE in what is now Arizona was simple but applied hydraulic engineering design features that are in use today throughout California.”
+K: B
+#12
+P: A team of public transportation experts in Detroit is creating a new streetcar stop for the Woodward Avenue Streetcar system that will service a neighborhood in which a stop does not currently exist. To decide where to place the stop, the team is using a survey from eight years ago that asked how far neighborhood residents would be willing to walk to a streetcar stop. The team also looked at studies showing that people’s willingness to walk to public transit is influenced by factors like weather and the presence of paved sidewalks and available crosswalks. A researcher has argued that the survey does not accurately reflect the feelings of today’s residents of this neighborhood.
+Q: Which finding, if true, would most directly support the researcher’s claim?
+A) The number of sidewalks and crosswalks in the neighborhood that the streetcar stop will service has increased substantially in the last eight years.
+B) Residents of Detroit are much less likely to use public transit on rainy days than on clear days.
+C) There has been a sharp increase in the last eight years in cyclists who use the roads in the neighborhood that the streetcar stop will service.
+D) People who currently ride the Woodward Avenue Streetcar are happy with the number of stops.
+K: A
+#13
+P: Southwestern Kentucky’s Livingston County is among the most rural counties in the United States: the US Census Bureau classified it as 95.4% rural in 2010. Researchers have struggled to recruit residents of counties like Livingston for inclusion in studies. Noting this problem, Melissa Valerio and colleagues tested two recruitment techniques in rural counties: purposive sampling, in which researchers contact many potential participants who have the characteristics desired for a given study, and snowball sampling, in which researchers recruit a few people with the desired characteristics and ask them to recruit additional participants. Valerio and colleagues concluded that the latter approach may be superior.
+Q: Which finding, if true, would most directly support Valerio and colleagues’ conclusion?
+A) Snowball sampling yielded significantly more participants with the desired characteristics than purposive sampling did.
+B) Most participants recruited through snowball sampling had different characteristics than the initial participants who recruited them.
+C) Snowball sampling yielded significantly more participants than would be expected if researchers contacted people without regard to those people’s characteristics.
+D) Participants recruited through snowball sampling were more likely to have taken part in previous studies than were participants recruited through purposive sampling.
+K: A
+#14
+P: Some economists expected remote work to reduce demand for office space uniformly across cities. Yet a survey of firms found that companies in industries requiring frequent in-person collaboration retained substantially more office space per employee than companies whose work is largely individual. The survey also found that within each industry, firms with longer average employee commutes were more likely to allow remote work several days per week. These findings suggest that the effect of remote work on office demand ______
+Q: Which choice most logically completes the text?
+A) depends solely on the length of employees’ commutes.
+B) is uniform across all cities regardless of industry or commute length.
+C) is shaped by both the nature of firms’ work and the commuting burdens faced by employees.
+D) is greatest in industries that require frequent face-to-face collaboration.
+K: C
+#15
+P: Evan MacLean and colleagues evaluated behavioral and genetic data from over 16,000 dogs, representing more than 120 breeds, and found that variations in behavior between breeds can be attributed to genetic variations between those breeds, suggesting a genetic basis for breed differences in behavior. This was the case for both separation problems and energy but was especially pronounced for attachment and attention-seeking, which can be seen when a dog solicits affection or attention. In a different study, researchers found that, with regard to attachment and attention-seeking, the boxer behaves in notably different ways than the cairn terrier. Together, these findings imply that ______
+Q: Which choice most logically completes the text?
+A) boxers and cairn terriers show a greater tendency toward attachment and attention-seeking than most other dog breeds do.
+B) the boxer and the cairn terrier differ with respect to the genetic underpinnings for attachment and attention-seeking.
+C) the two breeds are likely to grow more genetically similar over time.
+D) individual boxers may display higher levels of attachment and attention-seeking than individual cairn terriers.
+K: B
+#16
+P: If you had turned on the radio in the late 1960s, chances are you would have heard the hit ______ “I Need Love” by Barbara Mason. The song spent eight straight weeks on the Billboard Hot 100 chart that year.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) single,
+B) song:
+C) song;
+D) song
+K: D
+#17
+P: The telescope’s primary mirror is composed of many hexagonal segments that function together as a single optical surface. Aligning those segments to within fractions of a wavelength of light ______ engineers can produce images nearly as sharp as those from a comparably sized monolithic mirror.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) have indicated
+B) mean
+C) meaning
+D) means
+K: D
+#18
+P: Funnel-web spiders gather sensory information about their environment by detecting vibrations through the silk strands of their ______ their webs aren’t sticky, these arachnids depend on this information—along with speed and ambush tactics—to locate and catch nearby prey.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) webs because
+B) webs and since
+C) webs, because
+D) webs. Because
+K: D
+#19
+P: In their 2019 study of butterfly diversity at Rupa Lake in Nepal, researcher Bijaya Neupane and his colleagues counted one bluetail jester ______ to the Nymphalidae family, the bluetail jester (Symbrenthia niphanda) is known to be very rare.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) butterfly and belonging
+B) butterfly, belonging
+C) butterfly. Belonging
+D) butterfly belonging
+K: C
+#20
+P: The caesura, which creates a pronounced pause in the middle of a line of poetry, is a feature of Beowulf and other Old English ______ to control the pace of recitation, this break functions as a metrical backbone in otherwise sparsely punctuated blocks of verse.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) verse, used
+B) verse. Used
+C) verse and used
+D) verse used
+K: B
+#21
+P: Engineer Kaori Kuribayashi-Shigetomi’s method of fabricating three-dimensional (3D) cell-based microstructures is based on the paper-folding art of origami. First, cells are stretched across two-dimensional microplates connected by ______ being lifted from a constraining substrate, the plates, now subject to the contractile force of the cells, fold along their hinges to form the desired 3D shape.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) flexible hinges upon
+B) hinges, which upon
+C) hinges. Upon
+D) hinges, upon
+K: C
+#22
+P: Weather scientists use specialized balloons to gather important information about the atmosphere. ______ they fill a large latex balloon with hydrogen or helium gas. Then, they launch the balloon into the atmosphere. As it travels, they monitor the balloon’s path to collect temperature, humidity, and pressure readings at different altitudes.
+Q: Which choice completes the text with the most logical transition?
+A) First,
+B) However,
+C) Yesterday,
+D) Likewise,
+K: A
+#23
+P: Cornelia Konrads is a German sculptor who creates art that seems to be part of its surroundings. Her sculpture entitled knotty stilts is built on the wall of a university building in the United States. ______ appearing as two support beams knotted together against the wall, it is cleverly placed into its environment, serving as an example of Konrads’s approach.
+Q: Which choice completes the text with the most logical transition?
+A) There,
+B) However,
+C) For instance,
+D) Later,
+K: A
+#24
+P: While researching a topic, a student has taken the following notes:
+L: In a 2022 study, researchers showed participants an unaltered image of a popular character or logo alongside two slightly altered versions.
+L: The DreamWorks logo contains a child holding a fishing rod.
+L: In the first alteration, the child held a baseball bat.
+L: In the second alteration, the child held an umbrella.
+L: Participants were asked to identify the correct version.
+L: 90.4% of participants selected the unaltered image, and 9.6% selected an altered version.
+Q: The student wants to emphasize how many participants selected an altered version of the DreamWorks logo. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) When participants were asked to identify the correct version of the DreamWorks logo, 90.4% selected the unaltered image.
+B) A 2022 study showed participants an unaltered image of the DreamWorks logo, which contains a child holding a fishing rod, alongside two altered versions.
+C) The researchers asked participants to identify the original version of the child-with-a-fishing-rod logo.
+D) When shown three versions of the DreamWorks logo and asked to select the correct one, 9.6% of participants chose an altered version.
+K: D
+#25
+P: While researching a topic, a student has taken the following notes:
+L: In 2018, engineers tested a pedestrian bridge deck made partly from recycled glass aggregate.
+L: The recycled-glass deck was 10% lighter than a conventional concrete deck of the same dimensions.
+L: Its measured compressive strength was 5% lower than that of the conventional deck.
+L: Both decks exceeded the minimum compressive-strength requirement for the intended use.
+L: The student wants to emphasize a trade-off without implying that the recycled-glass deck failed to meet requirements.
+Q: The student wants to emphasize a trade-off without implying that the recycled-glass deck failed to meet requirements. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) Although the recycled-glass deck was 10% lighter, its compressive strength was 5% lower than the conventional deck’s; nevertheless, both exceeded the required minimum strength.
+B) The recycled-glass deck was lighter than the conventional deck, and both decks were tested in 2018.
+C) Because the recycled-glass deck contained recycled aggregate, it exceeded the minimum compressive-strength requirement.
+D) The conventional deck was stronger, which proves that recycled-glass aggregate cannot be used in pedestrian bridges.
+K: A
+#26
+P: While researching a topic, a student has taken the following notes:
+L: In a 2025 study, Tsubasa Sato and colleagues examined potential systems for supporting life in space.
+L: The researchers created two self-sustaining ecosystems in sealed glass containers, which they called “Ecospheres.”
+L: The Ecosphere 1 (ES1) design included plant seeds and moistened soil.
+L: None of the ES1 plants survived to the end of the experiment.
+L: The Ecosphere 2 (ES2) design replicated ES1’s but had an additional layer of groundwater beneath the soil.
+L: Some of the ES2 plants survived to the end of the experiment.
+Q: The student wants to present the study and its results. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) The study conducted by Tsubasa Sato and colleagues determined that the Ecosphere 1 design showed greater potential than that of Ecosphere 2 as a system for supporting life in space.
+B) Tsubasa Sato and colleagues’ study of self-sustaining ecosystems to support life in space showed that plants survived only in an Ecosphere design that included a layer of groundwater beneath the soil.
+C) Tsubasa Sato and colleagues found that some plants survived in the Ecosphere design that lacked groundwater beneath the soil, whereas none survived in the design that included a layer of groundwater.
+D) Tsubasa Sato and his colleagues built two ecosystems called Ecosphere 1 and Ecosphere 2 to study how life might be sustained in space.
+K: B
+#27
+P: While researching a topic, a student has taken the following notes:
+L: Documentary TV programs in the slow TV genre consist of uninterrupted broadcasts of ordinary events in real time.
+L: MORA: Zeichner is a German slow TV program.
+L: The 45-minute-long program documented an artist making a pencil drawing during a train journey.
+L: It first aired in 2016.
+L: Slow TV has been called “the world’s most boring television.”
+L: American journalist Nathan Heller praises it, writing that “it affords a visceral kind of armchair tourism.”
+Q: The student wants to use a quotation to refute the claim that slow TV programs are boring. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) MORA: Zeichner can afford a “visceral kind of armchair tourism,” as Heller puts it.
+B) With broadcasts of ordinary events, like artists at work, occurring in real time, slow TV just might be “the world’s most boring television.”
+C) Far from boring, slow TV programs can provide a “visceral kind of armchair tourism,” as Heller puts it, whereby viewers can watch artists at work in real time.
+D) While some have praised slow TV for affording “a visceral kind of armchair tourism,” others have called it “the world’s most boring television.”
+K: C
+=M2
+#1
+P: Wooden furniture pieces will naturally expand and contract with seasonal humidity changes. Furniture makers ______ these shifts by using specific joinery techniques that allow for slight dimensional changes without causing the wood to crack, warp, or pull apart at connection points.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) accommodate
+B) preclude
+C) accelerate
+D) dismiss
+K: A
+#2
+P: In a garden, ______ the spread of unwelcome weeds such as stinging nettle can be difficult because weeds usually spread easily and quickly become unmanageable, making it hard to remove them completely.
+Q: Which choice completes the text with the most logical and precise word or phrase?
+A) halting
+B) saving
+C) pretending
+D) retrieving
+K: A
+#3
+P: The following text is adapted from Jhumpa Lahiri’s 2003 novel The Namesake. Ashima and her husband, Ashoke, are traveling from the United States to India.
+P: Ashoke puts his hand over hers as the plane begins to gather speed. And then Boston tilts away and they ascend effortlessly over a blackened Atlantic. ©2003 by Jhumpa Lahiri
+Q: As used in the text, what does the word “gather” most nearly mean?
+A) Favor
+B) Demand
+C) Doubt
+D) Gain
+K: D
+#4
+P: A study by Mohamed Alburaki, Yanping Chen, and colleagues suggests that overall, US honey bee populations exhibit low genetic diversity. Working with a large sample of honey bee specimens collected from most US states, the researchers determined that there are just three maternal evolutionary lineages in the populations: the North Mediterranean lineage, the West Mediterranean lineage, and the African lineage. They found that of the specimens from North Dakota, 95.5% descended from the North Mediterranean lineage—<u>a finding in keeping with that for the lineage in many of the other states studied</u>.
+Q: Which choice best describes the function of the underlined portion in the text as a whole?
+A) It summarizes the central conclusions of the study that is discussed in the text.
+B) It indicates that a result described earlier in the sentence reflects a widespread trend.
+C) It expands on the claim made earlier in the sentence by providing specific data.
+D) It acknowledges that the results of the study discussed in the text are not entirely consistent with the researchers’ hypothesis.
+K: B
+#5
+P: In the EarthEcho I Water Challenge, volunteers collect samples from nearby waterways and test the water’s clarity and acidity levels. These simple tests reveal important information about water health. Poor clarity often indicates excess sediment or algae growth, while abnormal acidity levels can harm fish and other aquatic organisms. Scientists use this information to identify pollution problems and develop solutions to keep water resources clean.
+Q: According to the text, what are volunteers testing in the water samples?
+A) Temperature and oxygen levels
+B) Bacteria and virus levels
+C) Color and odor levels
+D) Clarity and acidity levels
+K: D
+#6
+P: The following text is from Edith Wharton’s 1917 novel Summer. Eagle County is located in a region where summer weather can be quite cool.
+P: There had never been such a June in Eagle County. Usually it was a month of moods, with abrupt alternations of belated frost and mid-summer heat; this year, day followed day in a sequence of temperate beauty. Every morning a breeze blew steadily from the hills.
+Q: Which choice best states the main idea of the text?
+A) Winters in Eagle County are very cold.
+B) Other counties are more enjoyable to visit than Eagle County is.
+C) Eagle County is experiencing a uniquely pleasant June.
+D) Eagle County is home to many people.
+K: C
+#7
+P: The following text is from Nathaniel Hawthorne’s 1830 short story “Sir William Phips.”
+P: The knowledge, communicated by the historian and biographer, is analogous to that which we acquire of a country by the map,—minute, perhaps, and accurate, and available for all necessary purposes, but cold and naked, and wholly destitute of the mimic charm produced by landscape painting. These defects are partly remediable, and even without an absolute violation of literal truth, although by methods rightfully interdicted to professors of biographical exactness.
+Q: Which choice best states the main idea of the text?
+A) Works of pure fiction can reveal more about the world than works that are strictly factual.
+B) Historians’ fidelity to the truth often results in work that is less engaging than it could be.
+C) Historians do not agree among themselves about the best methods of recording history.
+D) Paintings may be more beautiful than maps, but maps are more useful than paintings.
+K: B
+#8
+P: According to US Census data, between 1910 and 1920, the population increased by 7 percent _ 16 percent in North Carolina, and 11.1 percent in South Carolina.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) in Indiana,
+B) in Indiana
+C) in: Indiana,
+D) in Indiana;
+K: A
+#9
+I: /qimg/26-dec-v3-rw-m2-q9.png
+P: The US Department of Agriculture’s <i>Fruit and Tree Nuts Outlook</i> is a document that covers a variety of subjects, from the increasing availability of fresh fruit to the effect of stinkbug damage on pear crops. A student studying agricultural economics is consulting a table in the document that shows the prices for which several types of nuts have been sold by growers in the United States over four growing seasons from 2016 to 2020. The student wishes to know which of four varieties of nuts sold for the lowest price in the 2016/2017 season. According to the table, the lowest-priced nuts were ______
+Q: Which choice most effectively uses data from the table to complete the statement?
+A) hazelnuts.
+B) pecans.
+C) pistachios.
+D) almonds.
+K: A
+#10
+I: /qimg/26-dec-v3-rw-m2-q10.png
+P: To understand the extent of deforestation in the Chorotega region of Costa Rica, Juan Pablo Arroyo-Mora and colleagues used historical aerial photography and remote sensing data to track changes in the annual mean size of forest patches across different land use capability classes (categories that indicate possible uses of forest land). Due to the Chorotega region’s climate, various types of forested areas were converted to cattle pasture as rising international meat prices drove a cattle ranching boom in the 1960s and 1970s. By 1986, mean forest patch sizes had dropped considerably. In that year, they were between ______
+Q: Which choice most effectively uses data from the graph to complete the assertion?
+A) 200 and 250 hectares.
+B) 0 and 50 hectares.
+C) 125 and 150 hectares.
+D) 100 and 125 hectares.
+K: B
+#11
+I: /qimg/26-dec-v3-rw-m2-q11.png
+P: A marine biologist is researching four scleractinian coral species, which are also called stony corals because of the hard skeletons they develop. Consulting the table, she notes that the two species for which the maximum depths are most similar are ______
+Q: Which choice most effectively uses data from the table to complete the statement?
+A) <i>Acropora anthocercis</i> and <i>Agaricia grahamae</i>.
+B) <i>Acropora echinata</i> and <i>Pocillopora meandrina</i>.
+C) <i>Acropora anthocercis</i> and <i>Acropora echinata</i>.
+D) <i>Pocillopora meandrina</i> and <i>Agaricia grahamae</i>.
+K: B
+#12
+I: /qimg/26-dec-v3-rw-m2-q12.png
+P: Deposits of valuable objects, called hoards, have been unearthed in many different parts of Ireland and Northern Ireland. Technological advancements in the twenty-first century have made it easier to locate hoards, but plenty of hoards were found earlier. For example, ______
+Q: Which choice most effectively uses data from the table to complete the statement?
+A) the Derrynaflan Hoard was found in 1854.
+B) the Coleraine Hoard, Derrynaflan Hoard, and Dooyork Hoard have all been found since 1854.
+C) the Coleraine Hoard and Derrynaflan Hoard were both found before 2000.
+D) the Derrynaflan Hoard and Dooyork Hoard were both discovered in the 1900s.
+K: C
+#13
+P: Like many other fruit-eating birds on the Hawaiian island of Oahu, the red-whiskered bulbul helps forest plants spread by dropping seeds from the plants’ fruits in different spots (a process called seed dispersal). Ecologists have found that fruit-eating birds disperse some seeds from native plants at risk of extinction in the wild, such as the lapalapa tree. However, the birds disperse a higher number of seeds from night-blooming jessamine shrubs and other non-native plants with large populations, likely because there are so many more of those plants for them to choose from. Therefore, it isn’t surprising that —
+Q: Which choice most logically completes the text?
+A) on Oahu, the rate of population increase is higher for non-native plants than it is for vulnerable native forest plants, like lapalapa trees.
+B) night-blooming jessamine shrubs and other non-native forest plants only recently began to outnumber native forest plants in the wild.
+C) the lapalapa tree and the night-blooming jessamine shrub are the plant species most in danger of going extinct in the wild.
+D) on Oahu, native plants, such as the lapalapa tree, are already growing in most of the spots where red-whiskered bulbuls would be likely to drop plant seeds on Oahu.
+K: A
+#14
+P: Japan has classified the Chinese bamboo partridge as an invasive species that could harm some of the country’s native species. But researchers Alejandro Camacho and Jason McLachlan have pointed out that “invasive” and “native” are labels that describe temporary circumstances. Changes in Earth’s climate may force animals from their current ranges. Climate changes may also create good habitats in areas where a species couldn’t live previously. In the case of Japan, these observations suggest that —
+Q: Which choice most logically completes the text?
+A) even if Earth’s climate doesn’t change in the way scientists predict, the Chinese bamboo partridge will likely establish itself in the country.
+B) the country’s designation of the Chinese bamboo partridge as invasive may be appropriate now but not in the future.
+C) it’s useful at present for the country to distinguish between invasive and native species in some instances but not in the case of the Chinese bamboo partridge.
+D) the country was previously home to some Chinese bamboo partridges but they were outcompeted by invading species.
+K: B
+#15
+P: In a study of the effects of music tempo (as measured in beats per minute, or bpm) during exercise, participants rode a bicycle for 30 minutes while listening to Tina Turner’s “I Can’t Stand the Rain” (88 bpm) continuously. Researchers anticipated that when participants performed the same activity the following day while listening to Jimi Hendrix’s “Fire” (172 bpm), they would ride more quickly. Participants’ performance on the second day, however, may have been negatively affected by tiredness from the first day. Thus, —
+Q: Which choice most logically completes the text?
+A) participants demonstrated a preference for one song over the other.
+B) participants’ prior familiarity with the songs may have contributed to differences in performance over the two days.
+C) the results from the second day may lead to an underestimation of the effect of the faster song.
+D) the researchers were unable to accurately measure how quickly participants rode on the second day.
+K: C
+#16
+P: Olga Albizu’s 1967 painting Radiante is a striking and thought-provoking work of art. Fittingly, curator E. Carmen Ramos decided ______ it in a 2013 exhibition at the Smithsonian American Art Museum.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) include
+B) to include
+C) including
+D) included
+K: B
+#17
+P: Epic poetry is a literary genre characterized by lengthy narratives that emphasize the heroic or divine. The Aeneid, an epic poem of Roman origin, dates back to the ______ the poem’s heroic narrative still captivates modern readers.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) 1st century BCE, yet
+B) 1st century BCE
+C) 1st century BCE,
+D) 1st century BCE yet,
+K: A
+#18
+P: On December 6, 2012, the Navajo Times ______ a profile of Casamero Lake Chapter (Tsétah Tó ‘Alk’olí), which is one of the 110 chapters of the Navajo Nation (Naabeehó Binahasdzo). The article was later included in a book series called Exploring the Navajo Nation Chapter by Chapter.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) publishes
+B) Will publish
+C) published
+D) is publishing
+K: C
+#19
+P: While conducting an interview for her book Latina Authors and Their Muses, editor Mayra Calvani asked Julia Amante, author of ______ Amante’s response was A Tale the novel Say You’ll Be Mine, what _ of Two Cities by Charles Dickens.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) was her favorite book?
+B) was her favorite book!
+C) her favorite book was.
+D) her favorite book was?
+K: C
+#20
+P: While we came to see the famous artworks inside the Tokyo National Museum in Japan, it was the building itself that dazzled us the most. The building, we later learned, ______ by Le Corbusier.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) was designed
+B) are designed
+C) have been designed
+D) were designed
+K: A
+#21
+P: It is widely known that New York City’s Museum of Modern Art (MoMA) ______ a vast collection of oil paintings, including Wolfgang Paalen’s Study for Totem Landscape of My Childhood and Le Corbusier’s Still Life.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A) housing
+B) to house
+C) to have housed
+D) houses
+K: D
+#22
+P: The moon Elara orbits Jupiter in the same direction that the planet rotates. ______ Elara’s orbit is described as prograde. Mneme, another of Jupiter’s moons, orbits in the opposite direction, so its orbit is described with the opposite term: retrograde.
+Q: Which choice completes the text with the most logical transition?
+A) In reality,
+B) Nevertheless,
+C) Next,
+D) Hence,
+K: D
+#23
+P: The San Lorenzo archaeological site is located in our home state of ______ an 11.6-ton stone statue of a human head Veracruz, Mexico. _ was left behind by the ancient Olmec civilization. In the nearby state of Tabasco was another stone statue that weighs 12.8
+Q: Which choice completes the text with the most logical transition?
+A) Similarly,
+B) Therefore,
+C) Here,
+D) In other words,
+K: C
+#24
+P: As an anti-federalist, New Jersey landowner and politician John Stevens Jr. objected to the US Constitution’s provisions for a powerful centralized government and opposed the document’s ratification; ______ essays he published in the New York Daily Advertiser in November 1787 under the pseudonym “Americanus” disparaged the arguments of the federalists, who supported the Constitution’s adoption.
+Q: Which choice completes the text with the most logical transition?
+A) fittingly,
+B) by comparison,
+C) nevertheless,
+D) in other words,
+K: A
+#25
+P: While researching a topic, a student has taken the following notes:
+L: Urban natural areas are city spaces that feature elements of nature.
+L: Green verges are urban natural areas defined as shrubby or grassy strips between city roads and sidewalks.
+L: They can benefit cities by increasing the diversity of native vegetation.
+L: Pocket parks are urban natural areas defined as small areas where trees and grasses are planted between city buildings.
+L: They can benefit cities by increasing diversity among bird species.
+Q: The student wants to emphasize a similarity between green verges and pocket parks. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) By increasing the diversity of native vegetation, green verges benefit cities.
+B) Pocket parks, which are small areas where trees and grasses are planted between city buildings, benefit cities by increasing diversity among bird species.
+C) Green verges and pocket parks can both be considered urban natural areas.
+D) Green verges increase the diversity of native vegetation, whereas pocket parks increase diversity among bird species.
+K: C
+#26
+P: While researching a topic, a student has taken the following notes:
+L: The Galápagos Islands are a group of islands that have many different species of birds.
+L: One of these bird species is the wedge-rumped storm petrel.
+L: It can be found on the island of Marchena.
+L: The wedge-rumped storm petrel primarily eats plankton.
+Q: The student wants to identify the island where the wedge-rumped storm petrel can be found. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) The wedge-rumped storm petrel is a bird that primarily eats plankton.
+B) One species of bird found in the Galápagos Islands primarily eats plankton.
+C) The wedge-rumped storm petrel can be found on the island of Marchena.
+D) The Galápagos Islands have many different species of birds.
+K: C
+#27
+P: While researching a topic, a student has taken the following notes:
+L: The Galápagos Islands are a group of islands that have many different species of birds.
+L: One of these bird species is the large ground finch.
+L: It can be found on the island of Genovesa.
+L: The large ground finch primarily eats seeds.
+Q: The student wants to identify the island where the large ground finch can be found. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A) One species of bird found in the Galápagos Islands primarily eats seeds.
+B) The large ground finch is a bird that primarily eats seeds.
+C) The Galápagos Islands have many different species of birds.
+D) The large ground finch can be found on the island of Genovesa.
+K: D
