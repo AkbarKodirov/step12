@@ -20,7 +20,7 @@
   "region": "International",
   "form": "1",
   "modules": 2,
-  "questions": 40,
+  "questions": 44,
   "minutesPerModule": 35
  },
  {
@@ -68,7 +68,7 @@
   "region": "International",
   "form": "3",
   "modules": 2,
-  "questions": 38,
+  "questions": 44,
   "minutesPerModule": 35
  },
  {
