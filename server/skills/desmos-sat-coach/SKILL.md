@@ -334,7 +334,7 @@ Use for: "(x - k)^2 = (k - 5a)(x - k), k > 5a, and the sum of the solutions is 3
 - Put the equation on the list with `~` and keep any given condition in braces: `(x_1 - k)^2 ~ (k - 5a){k > 5a}`.
 - Order of lines in the answer: 1) `(x_1 - k)^2 ~ (k - 5a)(x_1 - k) {k > 5a}`  2) `k = 1`  3) `x_1 = [1, 3k + 32 - 1]`.
 - Result: panel shows a = -6.4 with RMSE = 0. Optionally change k (for example 2) to confirm a stays -6.4 (move 35).
-- Check by hand before showing: with k = 1 and a = -6.4, k - 5a = 33 > 0 and the roots 1 and 33 sum to 34 = 3(1) + 32.
+- Check by hand before showing: with k = 1 and a = -6.4, k - 5a = 33 > 0, the roots are x = k = 1 and x = 2k - 5a = 34, and they sum to 35 = 3(1) + 32.
 
 ### Desmos syntax and gotchas
 - Reserved letters that will not become sliders: x, y, r and θ (polar), e (2.718...), π. Use a, b, c, k, m, s, h instead of r.
