@@ -326,6 +326,16 @@ Use for: the answer must not depend on a constant ("p is an integer", "for any p
 - Put the free constant on a slider at any allowed value, solve with `~`, then move the slider. If the answer does not change, it is the answer; if it does, a condition is missing.
 - Example shape: `0^2 - 4(4/p)((91 - w)/p) ~ 0` gives the same w for every p.
 
+### 36. One root known, sum of roots given: a two-value root list
+Use for: "(x - k)^2 = (k - 5a)(x - k), k > 5a, and the sum of the solutions is 3k + 32. What is a?" (answer a = -6.4). Any equation where x = k is an obvious root and the problem gives the sum (or another total) of all roots.
+- Pull out the known root. Here x = k is one root, the other comes from the sum: (3k + 32) - k.
+- Fix the free constant to a simple value (move 35): `k = 1`.
+- Make x_1 a list of both roots: `x_1 = [1, 3k + 32 - 1]`, written generally `x_1 = [known root, sum - known root]`.
+- Put the equation on the list with `~` and keep any given condition in braces: `(x_1 - k)^2 ~ (k - 5a){k > 5a}`.
+- Order of lines in the answer: 1) `(x_1 - k)^2 ~ (k - 5a)(x_1 - k) {k > 5a}`  2) `k = 1`  3) `x_1 = [1, 3k + 32 - 1]`.
+- Result: panel shows a = -6.4 with RMSE = 0. Optionally change k (for example 2) to confirm a stays -6.4 (move 35).
+- Check by hand before showing: with k = 1 and a = -6.4, k - 5a = 33 > 0 and the roots 1 and 33 sum to 34 = 3(1) + 32.
+
 ### Desmos syntax and gotchas
 - Reserved letters that will not become sliders: x, y, r and θ (polar), e (2.718...), π. Use a, b, c, k, m, s, h instead of r.
 - Implicit multiplication works (`kx`, `2(x + 1)`), but write `a*b^(x_1)` with a star so the exponent is unambiguous.
