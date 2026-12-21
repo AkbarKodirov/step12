@@ -185,7 +185,7 @@ const initial: State = {
   chats: [],
   highlights: {},
   sessions: [],
-  settings: { language: 'en', humoStyle: 'hint', dailyGoal: 20, reminders: true, sounds: false, desmosFirst: true, theme: 'system' },
+  settings: { language: 'en', humoStyle: 'hint', dailyGoal: 20, reminders: true, sounds: false, desmosFirst: true, theme: 'light' },
   desmosLab: {},
   qbank: {},
   notes: {},
