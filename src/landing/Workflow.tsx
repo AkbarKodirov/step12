@@ -33,8 +33,8 @@ const STEPS: { img: string; alt: L3; title: L3; body: L3 }[] = [
     title: { en: 'Practise only those skills', ru: 'Тренируйте именно эти навыки', uz: 'Aynan shu ko‘nikmalarni mashq qiling' },
     body: {
       en: 'Choose a topic and a level from more than 5,200 questions. Check each answer when you are ready and read why it is right or wrong.',
-      ru: 'Выберите тему и уровень из более чем 5 200 вопросов. Проверяйте ответ, когда готовы, и читайте, почему он верный или нет.',
-      uz: '5 200 dan ortiq savoldan mavzu va darajani tanlang. Tayyor bo‘lganda javobni tekshiring va nega to‘g‘ri yoki noto‘g‘ri ekanini o‘qing.',
+      ru: 'Выберите тему и уровень из более чем 5\u00a0200 вопросов. Проверяйте ответ, когда готовы, и читайте, почему он верный или нет.',
+      uz: '5\u00a0200 dan ortiq savoldan mavzu va darajani tanlang. Tayyor bo‘lganda javobni tekshiring va nega to‘g‘ri yoki noto‘g‘ri ekanini o‘qing.',
     },
   },
 ]

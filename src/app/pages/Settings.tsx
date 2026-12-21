@@ -204,7 +204,7 @@ export default function Settings() {
             </div>
           </div>
         </section>
-        <section className="card border-red-200 p-6">
+        <section className="card p-6">
           <h2 className="text-[16px] font-semibold">Account</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             <button

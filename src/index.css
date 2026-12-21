@@ -118,14 +118,14 @@ html.dark-app {
 html.dark-app mark.hl { color: #050e19; }
 html.dark-app .prose-q th, html.dark-app .prose-q td { border-color: #2c3f5e; }
 .theme-light {
-  --color-cream: #f6f7fb;
-  --color-card: #ffffff;
-  --color-soft: #eef1f6;
-  --color-line: #e3e7ee;
-  --color-line-strong: #c9d1dd;
+  --color-cream: #f8f6f1;
+  --color-card: #fffefc;
+  --color-soft: #efece4;
+  --color-line: #e4dfd2;
+  --color-line-strong: #cdc6b5;
   --color-pine: #0b1d36;
   --color-pine-2: #132a4a;
-  --color-moss: #56657a;
+  --color-moss: #566174;
   --color-jg-50: #fdf0f3;
   --color-jg-600: #a80a33;
   --color-jg-700: #85082a;
