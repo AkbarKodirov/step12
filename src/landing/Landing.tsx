@@ -1,100 +1,103 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { CountUp } from '../components/motion'
-import { GoogleButton } from '../auth/GoogleButton'
-import { useAuth } from '../lib/auth'
-import { TryHumo } from './TryHumo'
-import { Features } from './Features'
-import { Proof, Inside, Faq, FinalCta, Footer } from './Sections'
-import { Pricing } from './Pricing'
-import { Results } from './Results'
-import { Roadmap } from './Roadmap'
-import { LANGS, setLang, useLang, type Lang } from './i18n'
+import { Menu, X } from 'lucide-react'
 import { HumoLogo } from '../brand/HumoLogo'
+import { useAuth } from '../lib/auth'
+import { DemoQuestion } from './DemoQuestion'
+import { Closing, Faq, Footer } from './Closing'
+import { LangSwitch } from './LangSwitch'
+import { Plans } from './Plans'
+import { Results } from './results/Results'
+import { RESULTS } from './results/data'
+import { Tutor, Workflow } from './Workflow'
+import { useLang } from './i18n'
 
 const T = {
-  digital: { en: ['Digital', 'SAT'], ru: ['Digital', 'SAT'], uz: ['Digital', 'SAT'] },
-  nav: {
-    en: ['Try Humo', 'Features', 'Results', 'Pricing', 'For schools', 'FAQ'],
-    ru: ['Попробовать', 'Возможности', 'Результаты', 'Цены', 'Для школ', 'FAQ'],
-    uz: ['Sinab ko‘rish', 'Imkoniyatlar', 'Natijalar', 'Narxlar', 'Maktablar uchun', 'FAQ'],
+  en: {
+    how: 'How it works',
+    results: 'Results',
+    pricing: 'Pricing',
+    schools: 'For schools',
+    faq: 'Questions',
+    open: 'Open app',
+    login: 'Log in',
+    start: 'Start free',
+    menu: 'Menu',
+    skip: 'Skip to content',
+    h1: 'Find the exact step that costs you SAT points.',
+    lead: 'Digital SAT practice with Humo, an AI tutor that shows where your thinking went wrong and explains it in Uzbek, Russian or English.',
+    free: 'Free to start. No card needed.',
   },
-  open: { en: 'Open app', ru: 'Открыть', uz: 'Ochish' },
-  login: { en: 'Log in', ru: 'Войти', uz: 'Kirish' },
-  start: { en: 'Start free', ru: 'Начать', uz: 'Boshlash' },
-  badge: { en: 'New', ru: 'Новое', uz: 'Yangi' },
-  meet: { en: 'Meet Humo, your AI SAT tutor', ru: 'Познакомьтесь с Humo, вашим ИИ-репетитором SAT', uz: 'Humo bilan tanishing — AI SAT ustozingiz' },
-  h1: { en: ['Your', 'SAT', 'score,', 'raised', 'by'], ru: ['Ваш', 'балл', 'SAT', 'растёт', 'с'], uz: ['SAT', 'balingni', 'oshiruvchi'] },
-  lead: {
-    en: "Everything you need in one platform: real Digital SAT practice, timed mocks, and Humo — an AI tutor that shows you why you missed a question, in English, O'zbekcha or Русский.",
-    ru: 'Всё нужное в одной платформе: настоящая практика Digital SAT, пробные тесты на время и Humo — ИИ-репетитор, который объясняет, почему вы ошиблись, на английском, русском или узбекском.',
-    uz: "Hammasi bitta platformada: haqiqiy Digital SAT mashqlari, vaqtli mocklar va Humo — nima uchun xato qilganingni ingliz, o'zbek yoki rus tilida tushuntiradigan AI ustoz.",
+  ru: {
+    how: 'Как это работает',
+    results: 'Результаты',
+    pricing: 'Цены',
+    schools: 'Для школ',
+    faq: 'Вопросы',
+    open: 'Открыть',
+    login: 'Войти',
+    start: 'Начать бесплатно',
+    menu: 'Меню',
+    skip: 'К содержанию',
+    h1: 'Найдите шаг, на котором вы теряете баллы SAT.',
+    lead: 'Практика Digital SAT с Humo: ИИ-репетитор показывает, где вы ошиблись, и объясняет это на русском, узбекском или английском.',
+    free: 'Начать можно бесплатно. Карта не нужна.',
   },
-  try: { en: 'Try a question first', ru: 'Сначала попробовать вопрос', uz: 'Avval savolni sinab ko‘r' },
-  free: { en: 'Free to start. No card needed.', ru: 'Начать бесплатно. Карта не нужна.', uz: 'Bepul boshlash. Karta kerak emas.' },
-  stats: {
-    en: ['questions in the question bank', 'real exam papers', 'prediction tests', 'Desmos walkthroughs'],
-    ru: ['вопросов в банке', 'реальных экзаменационных работ', 'прогнозных тестов', 'разборов Desmos'],
-    uz: ['savollar bankida', 'haqiqiy imtihon varaqlari', 'bashorat testlari', 'Desmos tahlillari'],
+  uz: {
+    how: 'Qanday ishlaydi',
+    results: 'Natijalar',
+    pricing: 'Narxlar',
+    schools: 'Maktablar uchun',
+    faq: 'Savollar',
+    open: 'Ochish',
+    login: 'Kirish',
+    start: 'Bepul boshlash',
+    menu: 'Menyu',
+    skip: 'Asosiy qismga o‘tish',
+    h1: 'SAT’da ball yo‘qotayotgan qadamingizni toping.',
+    lead: 'Humo bilan Digital SAT mashqlari: AI ustoz qayerda xato qilganingizni ko‘rsatadi va uni o‘zbek, rus yoki ingliz tilida tushuntiradi.',
+    free: 'Boshlash bepul. Karta kerak emas.',
   },
-  statWords: { en: ['All', 'Video'], ru: ['Все', 'Видео'], uz: ['Barcha', 'Video'] },
-} satisfies Record<string, Record<Lang, unknown>>
-
-function LangSwitch() {
-  const l = useLang()
-  return (
-    <div role="group" aria-label="Language" className="flex rounded-full border border-white/10 p-0.5 text-[12px]">
-      {LANGS.map(({ id, label }) => (
-        <button key={id} onClick={() => setLang(id)} aria-pressed={l === id} className={`rounded-full px-2.5 py-1 font-medium transition ${l === id ? 'bg-white text-ink' : 'text-white/55 hover:text-white'}`}>
-          {label}
-        </button>
-      ))}
-    </div>
-  )
 }
 
-const HumoScene = lazy(() => import('../three/HumoScene'))
-
-export function Logo({ compact = false }: { compact?: boolean }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <HumoLogo className="h-8" />
-      {!compact && (
-        <span className="hidden border-l border-white/15 pl-2.5 text-[11px] font-medium uppercase leading-tight tracking-[0.14em] text-cream/55 sm:block">
-          Digital
-          <br />
-          SAT
-        </span>
-      )}
-    </span>
-  )
+export function Logo() {
+  return <HumoLogo className="h-8" />
 }
 
 function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
   const { user } = useAuth()
-  const l = useLang()
+  const t = T[useLang()]
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24)
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-  const hrefs = ['#try', '#features', '#results', '#pricing', '#pricing', '#faq']
-  const links = T.nav[l].map((label, i) => [label, hrefs[i]])
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+  const links = [
+    ['#how', t.how],
+    ...(RESULTS.length ? [['#results', t.results]] : []),
+    ['#pricing', t.pricing],
+    ['#schools', t.schools],
+    ['#faq', t.faq],
+  ]
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled ? 'border-b border-white/[0.07] bg-ink/75 backdrop-blur-xl' : ''}`}>
-      <motion.div className="absolute inset-x-0 bottom-0 h-px origin-left bg-jg-400" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
-      <div className="page-shell flex h-16 items-center justify-between">
-        <Link to="/" aria-label="Humo AI home">
+    <header className="sticky top-0 z-40 border-b border-line bg-cream">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:bg-card focus:px-3 focus:py-2">
+        {t.skip}
+      </a>
+      <div className="page-shell flex h-16 items-center justify-between gap-3">
+        <Link to="/" className="shrink-0">
           <Logo />
         </Link>
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur lg:flex">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} className="rounded-full px-2.5 py-1.5 text-[13px] text-white/65 xl:px-3.5 transition hover:bg-white/[0.06] hover:text-white">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-[14.5px] lg:flex">
+          {links.map(([href, label]) => (
+            <a key={href} href={href} className="py-2 text-moss hover:text-pine">
               {label}
             </a>
           ))}
@@ -102,112 +105,67 @@ function Nav() {
         <div className="flex items-center gap-2">
           <LangSwitch />
           {user ? (
-            <Link to="/app" className="h-9 rounded-full bg-white px-4 text-[13px] font-medium leading-9 text-ink hover:bg-white">
-              {T.open[l]}
+            <Link to="/app" className="btn btn-dark h-10 px-4 text-[14px]">
+              {t.open}
             </Link>
           ) : (
             <>
-              <Link to="/login" className="hidden h-9 px-3 text-[13px] leading-9 text-white/70 hover:text-white xl:block">
-                {T.login[l]}
+              <Link to="/login" className="btn hidden h-10 px-3 text-[14px] sm:inline-flex">
+                {t.login}
               </Link>
-              <Link to="/signup" className="h-9 rounded-full bg-white px-4 text-[13px] font-medium leading-9 text-ink hover:bg-white">
-                {T.start[l]}
+              <Link to="/signup" className="btn btn-dark hidden h-10 px-4 text-[14px] sm:inline-flex">
+                {t.start}
               </Link>
             </>
           )}
+          <button ref={menuButton} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu" aria-label={t.menu} className="grid size-11 place-items-center rounded-[10px] lg:hidden">
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
       </div>
+      {open && (
+        <nav id="site-menu" aria-label={t.menu} className="absolute inset-x-0 top-full border-b border-line bg-cream lg:hidden">
+          <div className="page-shell pb-5 pt-1">
+            {links.map(([href, label]) => (
+              <a key={href} href={href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-line text-[16px]">
+                {label}
+              </a>
+            ))}
+            {!user && (
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
+                <Link to="/login" className="btn btn-ghost h-12 text-[15px]">
+                  {t.login}
+                </Link>
+                <Link to="/signup" className="btn btn-primary h-12 text-[15px]">
+                  {t.start}
+                </Link>
+              </div>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   )
 }
 
 function Hero() {
-  const l = useLang()
-  const [ready, setReady] = useState(false)
-  const item = {
-    hidden: { opacity: 0, y: 18 },
-    show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: 0.25 + i * 0.09, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } }),
-  }
+  const { user } = useAuth()
+  const t = T[useLang()]
   return (
-    <section className="relative isolate flex min-h-svh items-end overflow-hidden md:items-center">
-      {/* 3D stage */}
-      <div className={`absolute inset-0 -z-10 transition-opacity duration-[1600ms] ${ready ? 'opacity-100' : 'opacity-0'}`}>
-        <Suspense fallback={null}>
-          <SceneReady onReady={() => setReady(true)} />
-        </Suspense>
-      </div>
-      {/* warm glow while WebGL loads, and a floor fade into the page */}
-      <div className="pointer-events-none absolute right-[-10%] top-[10%] -z-20 size-[60vmin] rounded-full bg-jg-500/15 blur-[120px] md:right-[8%]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-ink to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/2 bg-gradient-to-r from-ink/80 to-transparent md:block" />
-
-      <div className="page-shell pb-14 pt-[52vh] md:pb-20 md:pt-32">
-        <div className="max-w-[38rem]">
-          <motion.a
-            href="#try"
-            custom={0}
-            initial="hidden"
-            animate="show"
-            variants={item}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3.5 text-[13px] text-white/70 backdrop-blur hover:border-jg-500/40"
-          >
-            <span className="rounded-full bg-jg-500 px-2 py-0.5 text-[11px] font-semibold text-white">{T.badge[l]}</span>
-            {T.meet[l]}
-          </motion.a>
-
-          <h1 className="display text-[clamp(2.75rem,min(7.2vw,11vh),5.9rem)]" aria-label={`${T.h1[l].join(' ')} Humo.`}>
-            {T.h1[l].map((w, i) => (
-              <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
-                <motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.3 + i * 0.07, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-                  {w}&nbsp;
-                </motion.span>
-              </span>
-            ))}
-            <span className="inline-block overflow-hidden pb-[0.14em] align-bottom" aria-hidden>
-              <motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.3 + T.h1[l].length * 0.07, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-                <span className="brush brush-draw">Humo</span>.
-              </motion.span>
-            </span>
-          </h1>
-
-          <motion.p custom={2} initial="hidden" animate="show" variants={item} className="mt-6 max-w-[31rem] text-[17px] leading-relaxed text-white/60">
-            {T.lead[l]}
-          </motion.p>
-
-          <motion.div custom={3} initial="hidden" animate="show" variants={item} className="mt-9 flex flex-wrap items-center gap-3">
-            <GoogleButton />
-            <a href="#try" className="inline-flex h-13 items-center rounded-full border border-white/15 px-6 text-[15px] text-white/85 transition hover:border-white/30 hover:bg-white/[0.04]">
-              {T.try[l]}
-            </a>
-          </motion.div>
-          <motion.p custom={4} initial="hidden" animate="show" variants={item} className="mt-4 text-[13px] text-white/40">
-            {T.free[l]}
-          </motion.p>
-
-          <motion.dl custom={5} initial="hidden" animate="show" variants={item} className="mt-8 grid max-w-2xl grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:grid-cols-4">
-            {/* numbers count up; words (All, Video) show as they are */}
-            {([4100, T.statWords[l][0], 150, T.statWords[l][1]] as (number | string)[]).map((v, i) => (
-              <div key={i}>
-                <dt className="font-serif text-[28px] tracking-tight">
-                  {typeof v === 'number' ? <CountUp to={v} duration={1.8} format={(n) => `${Math.round(n).toLocaleString('en-US')}+`} /> : v}
-                </dt>
-                <dd className="mt-1 text-[12px] leading-snug text-white/45">{T.stats[l][i]}</dd>
-              </div>
-            ))}
-          </motion.dl>
+    <section className="page-shell grid gap-9 pb-14 pt-9 sm:pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:pt-20">
+      <div className="lg:pt-6">
+        <h1 className="font-serif text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em] text-balance">{t.h1}</h1>
+        <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-moss sm:text-[18px]">{t.lead}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Link to={user ? '/app' : '/signup'} className="btn btn-primary h-13 px-7 text-[16px]">
+            {user ? t.open : t.start}
+          </Link>
+          {!user && <p className="text-[14px] text-moss">{t.free}</p>}
         </div>
       </div>
+      <DemoQuestion />
     </section>
   )
-}
-
-/** Mounts the WebGL scene and reports once its chunk has loaded. */
-function SceneReady({ onReady }: { onReady: () => void }) {
-  useEffect(() => {
-    const t = setTimeout(onReady, 120)
-    return () => clearTimeout(t)
-  }, [onReady])
-  return <HumoScene layout="hero" />
 }
 
 export default function Landing() {
@@ -216,19 +174,16 @@ export default function Landing() {
     document.documentElement.lang = l
   }, [l])
   return (
-    <div className="min-h-svh bg-ink text-white">
+    <div className="paper min-h-svh bg-cream text-pine">
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
-        <Proof />
         <Results />
-        <TryHumo />
-        <Features />
-        <Roadmap />
-        <Inside />
-        <Pricing />
+        <Workflow />
+        <Tutor />
+        <Plans />
         <Faq />
-        <FinalCta />
+        <Closing />
       </main>
       <Footer />
     </div>
