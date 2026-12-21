@@ -44,23 +44,22 @@ export function HumoFab() {
               setAuto('Why is my answer to this question incorrect? Show me where my thinking went wrong.')
               setOpen(true)
             }}
-            className="fixed bottom-[8.5rem] right-4 z-30 max-w-[15rem] rounded-2xl rounded-br-md bg-card px-4 py-3 text-left text-[13px] leading-snug text-pine shadow-[0_14px_40px_-14px_rgb(27_41_37/.55)] ring-1 ring-line md:bottom-[5.25rem] md:right-6"
+            className="fixed bottom-[8.5rem] right-4 z-30 max-w-[15rem] rounded-[12px] bg-card px-4 py-3 text-left text-[13px] leading-snug text-pine border border-line-strong shadow-[0_6px_18px_-8px_rgb(11_29_54/.4)] md:bottom-[5.25rem] md:right-6"
           >
-            <span className="font-semibold">I saw that one 👀</span>
-            <span className="mt-0.5 block text-moss">Tap and I'll show exactly where it went wrong.</span>
+            <span className="font-semibold">That one was wrong</span>
+            <span className="mt-0.5 block text-moss">Ask Humo to show you which step to fix.</span>
           </motion.button>
         )}
       </AnimatePresence>
       <button
         onClick={() => setOpen(true)}
         aria-label="Ask Humo"
-        className="group fixed bottom-24 right-4 z-30 flex animate-breathe items-center gap-2 rounded-full bg-pine p-1.5 text-[14px] font-semibold sm:pr-4 text-cream transition-transform hover:scale-[1.04] md:bottom-6 md:right-6"
+        title="Ask Humo"
+        className="group fixed bottom-24 right-4 z-30 flex items-center gap-2 rounded-full bg-pine p-1 text-[14px] font-semibold text-cream shadow-[0_6px_18px_-8px_rgb(11_29_54/.5)] hover:bg-pine-2 md:bottom-6 md:right-6"
       >
         <span className="relative">
-          <img src="/brand/humo-mark.svg" alt="" className="size-9 rounded-full ring-2 ring-jg-500" />
-          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-jg-400 ring-2 ring-pine" />
+          <img src="/brand/humo-mark.svg" alt="" className="size-9 rounded-full" />
         </span>
-        <span className="hidden sm:inline">Ask Humo</span>
       </button>
       <HumoDrawer key={`${pathname}|${screen?.key ?? ''}`} open={open} onClose={() => { setOpen(false); setAuto(null) }} context={context} autoSend={auto} greeting={screen ? `${hi} I can see your screen — ${screen.title}. Ask me anything about it.` : `${hi} I can see you're on ${page.name.replace('their', 'your')}. What can I help with?`} suggestions={screen ? ['Why is my answer wrong?', 'Give me a hint', 'Explain it step by step', 'Solve it with Desmos'] : page.tips} />
     </>

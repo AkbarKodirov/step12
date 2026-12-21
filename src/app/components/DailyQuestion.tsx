@@ -25,7 +25,7 @@ export function DailyQuestion() {
 
   usePublishScreen(item ? { title: "today's daily question", key: `daily:${day}`, text: describeQuestion(item.q, { chosen: value, checked: value != null, correct: value != null && isCorrect(item.q, value), where: 'Daily question on the dashboard' }), wrong: value != null && !isCorrect(item.q, value) } : null)
   const streakDays = Object.keys(s.planDone).filter((k) => k.startsWith('daily:') && !k.endsWith(':ok')).length
-  if (!item) return <div className="skeleton h-48 rounded-[24px]" />
+  if (!item) return <div className="skeleton h-48 rounded-[14px]" />
   const chosen = value ?? (answered ? (s.planDone[`daily:${day}:ok`] ? String(item.q.correct) : null) : null)
   const done = answered || value != null
 

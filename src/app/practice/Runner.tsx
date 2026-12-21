@@ -254,7 +254,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
         </Link>
         <span className={`rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${answered.length ? (right / answered.length >= 0.7 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600') : 'bg-cream text-moss'}`}>{answered.length ? `${Math.round((right / answered.length) * 100)}% · ${right}/${answered.length}` : 'New session'}</span>
         <div className="flex flex-1 items-center justify-center gap-2">
-          {rush && <Timer className="size-4 text-orange-500" />}
+          {rush && <Timer className="size-4 text-amber-700" />}
           <span className={`font-mono text-[15px] font-semibold tabular-nums ${rush && timeLeft <= 10 ? 'animate-pulse text-red-600' : ''}`}>{rush ? mm(timeLeft) : mm(a.seconds)}</span>
           {!rush && (
             <button aria-label={paused ? 'Resume' : 'Pause'} onClick={() => setPaused((p) => !p)} className="grid size-7 place-items-center rounded-full border border-line hover:bg-cream">
@@ -267,7 +267,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
             <Highlighter className="size-4" />
           </button>
         ) : (
-          <button onClick={() => setCalc((v) => !v)} aria-pressed={calc} title="Desmos calculator" className={`flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold ${calc ? 'border-[#2d70b3] bg-[#2d70b3] text-white' : 'border-line text-moss'}`}>
+          <button onClick={() => setCalc((v) => !v)} aria-pressed={calc} title="Desmos calculator" className={`flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold ${calc ? 'border-pine bg-pine text-white' : 'border-line text-moss'}`}>
             <Calculator className="size-4" /> <span className="hidden sm:inline">Desmos</span>
           </button>
         )}
@@ -301,7 +301,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
                     <StickyNote className="size-4" /> Note
                   </button>
                   <span className="ml-auto hidden text-[11.5px] text-moss sm:inline">
-                    {item.r.topic ?? item.r.skill} · <span className={item.r.difficulty === 'Hard' ? 'text-rose-600' : item.r.difficulty === 'Medium' ? 'text-amber-600' : 'text-jg-700'}>{item.r.difficulty}</span>
+                    {item.r.topic ?? item.r.skill} · <span className={item.r.difficulty === 'Hard' ? 'text-rose-700' : item.r.difficulty === 'Medium' ? 'text-amber-600' : 'text-jg-700'}>{item.r.difficulty}</span>
                   </span>
                 </div>
                 <AnimatePresence>
@@ -340,7 +340,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
                             onClick={() => !a.checked && patch({ value: String(k), struck: a.struck.filter((x) => x !== k) })}
                             className={`relative flex flex-1 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 text-[15px] transition ${showRight ? 'animate-pop border-emerald-500 bg-emerald-50' : showWrong ? 'animate-shake border-red-400 bg-red-50' : picked ? 'border-[#2d70b3] bg-[#2d70b3]/[0.06]' : 'border-line hover:border-line-strong'} ${struck ? 'opacity-45' : ''}`}
                           >
-                            <span className={`grid size-7 shrink-0 place-items-center rounded-full border-2 text-[12px] font-bold ${picked && !a.checked ? 'border-[#2d70b3] bg-[#2d70b3] text-white' : 'border-pine/40'}`}>{L[k]}</span>
+                            <span className={`grid size-7 shrink-0 place-items-center rounded-full border-2 text-[12px] font-bold ${picked && !a.checked ? 'border-pine bg-pine text-white' : 'border-pine/40'}`}>{L[k]}</span>
                             <span className={`prose-q math-q flex-1 ${struck ? 'line-through' : ''}`} dangerouslySetInnerHTML={{ __html: item.r.bank?.optionsHtml?.[k] ?? opt }} />
                             {picked && !a.checked && (
                               <button
@@ -348,7 +348,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
                                   e.stopPropagation()
                                   check()
                                 }}
-                                className="rounded-lg bg-[#2d70b3] px-3.5 py-1.5 text-[13px] font-semibold text-white hover:bg-[#245d96]"
+                                className="btn btn-primary min-h-10 px-4 text-[14px]"
                               >
                                 Check
                               </button>
@@ -375,7 +375,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
                   >
                     <input disabled={a.checked} inputMode="decimal" value={a.value ?? ''} onChange={(e) => patch({ value: e.target.value.replace(/[^0-9./-]/g, '').slice(0, 6) })} placeholder="Answer" className={`w-44 rounded-xl border-2 px-4 py-3 font-mono text-[18px] focus:outline-none ${a.checked ? (a.correct ? 'border-emerald-500 bg-emerald-50' : 'border-red-400 bg-red-50') : 'border-line focus:border-[#2d70b3]'}`} />
                     {!a.checked && (
-                      <button disabled={!a.value} className="h-12 rounded-xl bg-[#2d70b3] px-5 text-[14px] font-semibold text-white disabled:opacity-40">
+                      <button disabled={!a.value} className="btn btn-primary h-12 px-5 text-[15px] disabled:opacity-40">
                         Check
                       </button>
                     )}
@@ -462,7 +462,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
           </AnimatePresence>
         </div>
         <div className="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto">
-          <button onClick={() => setPanel(panel === 'ask' ? null : 'ask')} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0b1d36] to-[#85082a] px-3.5 text-[13px] font-semibold text-cream">
+          <button onClick={() => setPanel(panel === 'ask' ? null : 'ask')} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-line-strong bg-card px-3.5 text-[13px] font-semibold text-pine hover:bg-soft">
             <img src="/brand/humo-mark.svg" alt="" className="size-5 rounded-md" /> Ask Humo
           </button>
           {lessonFor(item.r.skill) && (

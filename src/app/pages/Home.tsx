@@ -1,6 +1,5 @@
 import { KINDS } from '../plan'
 import { hello, timeGreeting } from '../greetings'
-import { UNIVERSITIES, uniLogo } from '../../landing/Sections'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookMarked, CheckCircle2, ChevronRight, NotebookPen, Pencil, Target, Trophy } from 'lucide-react'
@@ -9,7 +8,6 @@ import { useAuth } from '../../lib/auth'
 import { setStore, today, useStore } from '../store'
 import { WORDS } from '../../data/vocab'
 import { DailyQuestion } from '../components/DailyQuestion'
-import { motion } from 'framer-motion'
 import { CountUp } from '../../components/motion'
 
 const HumoScene = lazy(() => import('../../three/HumoScene'))
@@ -99,7 +97,6 @@ export default function Home() {
   const lastM = lastOf('MATH')
   const predicted = lastRW && lastM ? lastRW.scaled + lastM.scaled : null
   const shown = current ?? predicted
-  const progress = shown ? Math.min(100, Math.max(4, ((shown - 400) / (s.profile.target - 400)) * 100)) : 4
 
   const dueWords = WORDS.filter((w) => {
     const p = s.vocab[w.word]
@@ -134,9 +131,9 @@ export default function Home() {
         <div>
           <p className="eyebrow">{greet}</p>
           <h1 className="page-title mt-1.5 max-w-2xl">{greeting}</h1>
-          <p className="page-lead">{s.attempts.length ? "Here's today's plan. Humo has reviewed your last test." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}</p>
+          <p className="page-lead">{s.attempts.length ? "Here is what to do today." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}</p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link to="/app/tests" className="btn btn-green h-11 px-5 text-[14px]">
+            <Link to="/app/tests" className="btn btn-primary h-11 px-5 text-[14px]">
               {s.attempts.length ? 'Start a practice test' : 'Take your first test'}
             </Link>
             <Link to="/app/humo" className="btn btn-ghost h-11 px-5 text-[14px]">
@@ -151,7 +148,7 @@ export default function Home() {
                 <HumoScene layout="compact" bg="#0b1d36" />
               </Suspense>
             </div>
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1d36] to-transparent px-4 pb-3 pt-8 text-[12.5px] text-cream/80">Humo, your tutor</span>
+            <span className="absolute inset-x-0 bottom-0 px-4 pb-3 text-[12.5px] text-cream/80">Humo, your tutor</span>
           </Link>
         )}
       </section>
@@ -160,7 +157,10 @@ export default function Home() {
       <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="card self-start p-5 sm:p-6">
           <div className="flex items-baseline justify-between">
-            <h2 className="section-title">Today's plan</h2>
+            <div>
+              <h2 className="section-title">Today's plan</h2>
+              <p className="mt-0.5 text-[13px] text-moss">{s.plan ? 'From your weekly plan' : s.weakSkills[0] ? 'Based on your last test' : s.attempts.length ? 'Suggested for today' : 'A good first day'}</p>
+            </div>
             <Link to="/app/plan" className="text-[13px] font-medium text-jg-600 hover:text-jg-700">
               Weekly plan
             </Link>
@@ -185,24 +185,17 @@ export default function Home() {
         <div className="card p-5 sm:p-6">
           <h2 className="section-title">Score goal</h2>
           <div className="mt-4 flex flex-wrap items-end gap-x-10 gap-y-4">
-            <EditableScore label={current ? 'Current score' : predicted ? 'Predicted score' : 'Current score'} value={shown} onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, current: n } }))} />
-            <EditableScore label="Target score" value={s.profile.target} accent onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, target: n } }))} />
-          </div>
-          <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-soft">
-            <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-jg-500" />
-          </div>
-          <div className="mt-1.5 flex justify-between text-[11px] text-moss">
-            <span>400</span>
-            <span>{s.profile.target}</span>
+            <EditableScore label={current ? 'Your score, entered by you' : predicted ? 'Estimate from your tests' : 'Your score, not entered yet'} value={shown} onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, current: n } }))} />
+            <EditableScore label="Your target" value={s.profile.target} accent onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, target: n } }))} />
           </div>
           <p className="mt-4 text-[13px] leading-relaxed">
             {predicted ? (
               <>
-                <span className="font-semibold">Predicted SAT: {predicted - 30}–{Math.min(1600, predicted + 30)}</span>
-                <span className="text-moss"> · from your latest R&W ({lastRW!.scaled}) and Math ({lastM!.scaled}) tests</span>
+                <span className="font-semibold">Estimated SAT: {predicted - 30} to {Math.min(1600, predicted + 30)}</span>
+                <span className="text-moss"> from your latest R&W ({lastRW!.scaled}) and Math ({lastM!.scaled}) tests</span>
               </>
             ) : (
-              <span className="text-moss">Finish one Reading & Writing test and one Math test to unlock your predicted SAT score.</span>
+              <span className="text-moss">Finish one Reading & Writing test and one Math test to get an estimated SAT score.</span>
             )}
           </p>
           <div className="mt-5 border-t border-line pt-4">
@@ -276,26 +269,6 @@ export default function Home() {
                 ))}
             </ul>
           )}
-        </div>
-      </section>
-
-      {/* where Humo AI students go: a still strip, kept as existing content */}
-      <section aria-label="Where Humo AI students go">
-        <div className="flex items-baseline justify-between">
-          <h2 className="eyebrow">Where Humo AI students go</h2>
-          <span className="text-[12px] text-moss">Your target: {s.profile.target}</span>
-        </div>
-        <div className="mt-3 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_4%,black_96%,transparent)]">
-          <ul className="flex w-max animate-marquee gap-2.5 hover:[animation-play-state:paused]">
-            {[...UNIVERSITIES, ...UNIVERSITIES].map(([u, d], i) => (
-              <li key={i} aria-hidden={i >= UNIVERSITIES.length} className="flex shrink-0 items-center gap-2.5 rounded-lg border border-line bg-card py-1.5 pl-1.5 pr-3.5">
-                <span className="grid size-8 place-items-center rounded-md bg-white">
-                  <img src={uniLogo(d)} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-6 object-contain" />
-                </span>
-                <span className="whitespace-nowrap text-[13px] font-medium">{u}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </div>

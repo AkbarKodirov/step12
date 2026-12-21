@@ -255,7 +255,7 @@ export default function AppShell() {
   // The test runner is full-screen, like the real exam app.
   if (/\/app\/tests\/[^/]+\/take/.test(pathname) || pathname.startsWith('/app/practice/run'))
     return (
-      <div className="min-h-svh bg-card text-pine">
+      <div className="paper min-h-svh bg-card text-pine">
         <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="tests/:id/take" element={<TestGate><TakeTest /></TestGate>} />
@@ -282,7 +282,7 @@ export default function AppShell() {
     `relative flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14px] transition-colors ${isActive ? 'bg-soft font-semibold text-pine' : 'font-medium text-moss hover:bg-soft hover:text-pine'}`
 
   return (
-    <div className="app-ui min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
+    <div className="paper min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
       {/* Sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-card p-4 md:flex">
         <Link to="/" className="flex items-center gap-2.5 px-2 py-2">
@@ -373,7 +373,7 @@ export default function AppShell() {
         </div>
       </header>
 
-      <main className="page-shell py-7 sm:py-9">
+      <main className="page-shell pb-24 pt-7 sm:pt-9">
         <Suspense fallback={<PageLoading />}>
           <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
           <Routes>
