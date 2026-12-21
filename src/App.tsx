@@ -15,7 +15,7 @@ function Protected({ children }: { children: React.ReactNode }) {
 
 function Loading() {
   return (
-    <div className="grid min-h-svh place-items-center bg-ink">
+    <div className="grid min-h-svh place-items-center">
       <img src="/brand/humo-mark.svg" alt="" className="size-10 animate-pulse" />
     </div>
   )
