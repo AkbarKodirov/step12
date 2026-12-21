@@ -260,19 +260,19 @@ export default function ExamPapers() {
           <div className="card flex items-center gap-5 px-5 py-3">
             <div>
               <p className="text-[11px] text-moss">{t.completed}</p>
-              <p className="font-serif text-[22px] tabular-nums">
+              <p className="font-display font-semibold text-[22px] tabular-nums">
                 {done}/{all.length}
               </p>
             </div>
             <div className="h-8 w-px bg-soft" />
             <div>
               <p className="text-[11px] text-moss">{t.bestRw}</p>
-              <p className="font-serif text-[22px] tabular-nums">{bestOf('EBRW') ?? '–'}</p>
+              <p className="font-display font-semibold text-[22px] tabular-nums">{bestOf('EBRW') ?? '–'}</p>
             </div>
             <div className="h-8 w-px bg-soft" />
             <div>
               <p className="text-[11px] text-moss">{t.bestMath}</p>
-              <p className="font-serif text-[22px] tabular-nums">{bestOf('MATH') ?? '–'}</p>
+              <p className="font-display font-semibold text-[22px] tabular-nums">{bestOf('MATH') ?? '–'}</p>
             </div>
           </div>
         )}
@@ -296,7 +296,7 @@ export default function ExamPapers() {
             return (
               <button key={y} role="tab" aria-selected={on} onClick={() => pick(y)} className={`relative flex items-center justify-between gap-3 rounded-[10px] px-4 py-2.5 text-left transition ${on ? '' : 'hover:bg-cream'}`}>
                 {on && <motion.span layoutId="paper-year" className="absolute inset-0 rounded-[10px] bg-pine" transition={{ type: 'spring', damping: 28, stiffness: 320 }} />}
-                <span className={`relative font-serif text-[24px] leading-none tabular-nums ${on ? 'text-cream' : 'text-pine'}`}>{y}</span>
+                <span className={`relative font-display font-semibold text-[24px] leading-none tabular-nums ${on ? 'text-cream' : 'text-pine'}`}>{y}</span>
                 <span className={`relative rounded-full px-2.5 py-1 text-[11.5px] font-medium ${on ? 'bg-white/15 text-cream' : n ? 'bg-jg-50 text-jg-700' : 'bg-cream text-moss'}`}>{papers ? (n ? `${n} ${t.tests}` : t.soon) : '…'}</span>
               </button>
             )
@@ -363,7 +363,7 @@ export default function ExamPapers() {
               <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
                 <PlayCircle className="size-6" />
               </span>
-              <p className="mt-4 font-serif text-[24px]">{status === 'progress' ? t.emptyProgTitle : t.none}</p>
+              <p className="mt-4 font-display font-semibold text-[24px]">{status === 'progress' ? t.emptyProgTitle : t.none}</p>
               <p className="mt-1.5 max-w-md text-[14px] text-moss">{status === 'progress' ? t.emptyProgSub : t.noneSub}</p>
               <button
                 onClick={() => {
@@ -426,7 +426,7 @@ function EmptyYear({ t, year, next, onPick }: { t: Record<string, string>; year:
       <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
         <CalendarClock className="size-6" />
       </span>
-      <p className="mt-4 font-serif text-[24px]">
+      <p className="mt-4 font-display font-semibold text-[24px]">
         {year} {t.soonTitle}
       </p>
       <p className="mt-1.5 max-w-md text-[14px] text-moss">{t.soonSub}</p>

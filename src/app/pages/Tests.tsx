@@ -245,14 +245,14 @@ export default function Tests() {
           <div className="card flex items-center gap-5 px-5 py-3">
             <div>
               <p className="text-[11px] text-moss">Completed</p>
-              <p className="font-serif text-[22px] tabular-nums">
+              <p className="font-display font-semibold text-[22px] tabular-nums">
                 {done}/{data.length}
               </p>
             </div>
             <div className="h-8 w-px bg-soft" />
             <div>
               <p className="text-[11px] text-moss">Best R&W</p>
-              <p className="font-serif text-[22px] tabular-nums">{Math.max(0, ...[...best.entries()].filter(([id]) => data.find((t) => t.id === id)?.type === 'EBRW').map(([, b]) => b.scaled)) || '–'}</p>
+              <p className="font-display font-semibold text-[22px] tabular-nums">{Math.max(0, ...[...best.entries()].filter(([id]) => data.find((t) => t.id === id)?.type === 'EBRW').map(([, b]) => b.scaled)) || '–'}</p>
             </div>
           </div>
         )}
@@ -338,7 +338,7 @@ export default function Tests() {
               <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
                 <PlayCircle className="size-6" />
               </span>
-              <p className="mt-4 font-serif text-[24px]">Nothing in progress</p>
+              <p className="mt-4 font-display font-semibold text-[24px]">Nothing in progress</p>
               <p className="mt-1.5 max-w-md text-[14px] text-moss">Start a test and choose Quit and resume later from the Exit button. It waits here, with your answers and your timer, until you come back.</p>
               <button onClick={() => setFilter('full')} className="btn btn-dark mt-5 h-11 px-5 text-[14px]">
                 Start a full test <ArrowRight className="size-4" />

@@ -197,7 +197,7 @@ export default function Settings() {
                 ['Words mastered', Object.values(s.vocab).filter((v) => v.reps >= 3).length],
               ].map(([l, v]) => (
                 <div key={l as string} className="rounded-2xl border border-line p-3.5">
-                  <p className="font-serif text-[24px] leading-none tabular-nums">{v}</p>
+                  <p className="font-display font-semibold text-[24px] leading-none tabular-nums">{v}</p>
                   <p className="mt-1 text-[11.5px] text-moss">{l}</p>
                 </div>
               ))}

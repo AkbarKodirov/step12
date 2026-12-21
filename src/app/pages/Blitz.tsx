@@ -40,7 +40,7 @@ function Leaderboard({ rows, me }: { rows: Row[] | null; me?: string }) {
               <span className={`w-6 text-center tabular-nums ${i < 3 ? 'text-orange-500' : 'text-moss'}`}>{i + 1}</span>
               {r.picture ? <img src={r.picture} alt="" referrerPolicy="no-referrer" className="size-7 rounded-full" /> : <span className="grid size-7 place-items-center rounded-full bg-cream text-[12px] font-semibold">{r.name[0]}</span>}
               <span className="flex-1 truncate">{r.name}</span>
-              <span className="font-serif text-[18px] tabular-nums">{r.score}</span>
+              <span className="font-display font-semibold text-[18px] tabular-nums">{r.score}</span>
             </li>
           ))}
         </ol>
@@ -215,7 +215,7 @@ export default function Blitz() {
             <Flame className="size-4 text-orange-500" /> {streak}
           </span>
         </span>
-        <span className="font-serif text-[26px] tabular-nums">{score}</span>
+        <span className="font-display font-semibold text-[26px] tabular-nums">{score}</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-soft">
         <div className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${left <= 10 ? 'bg-red-500' : 'bg-jg-500'}`} style={{ width: `${(left / SECONDS) * 100}%` }} />

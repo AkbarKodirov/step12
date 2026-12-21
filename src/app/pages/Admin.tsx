@@ -827,39 +827,40 @@ export default function AdminApp() {
   }
   return (
     <AdminCtx.Provider value={ctx}>
-      <div className="paper min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
-        <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-card p-4 md:flex">
+      <div className="paper min-h-svh bg-cream text-pine md:bg-[#0b1d36] md:py-2 md:pl-64 md:pr-2">
+        <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-[#0b1d36] p-3 text-white md:flex">
           <div className="flex items-center gap-2.5 px-2 py-2">
             <HumoLogo className="h-8" />
-            <span className="rounded-md bg-soft px-1.5 py-0.5 text-[11px] font-semibold text-moss">Admin</span>
+            <span className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
           </div>
           <nav className="mt-6 flex-1 space-y-0.5">
             {NAV.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors ${isActive ? 'font-semibold text-pine' : 'text-moss hover:bg-soft hover:text-pine'}`}>
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors ${isActive ? 'font-semibold text-white' : 'text-white/72 hover:bg-white/8 hover:text-white'}`}>
                 {({ isActive }) => (
                   <>
-                    {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 rounded-xl bg-soft" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                    <Icon className="relative size-[18px]" />
+                    {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 rounded-[12px] bg-white/16" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                    <Icon className="duo relative size-[19px]" />
                     <span className="relative">{label}</span>
                   </>
                 )}
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center gap-3 border-t border-line px-1 pt-3">
-            <span className="grid size-8 place-items-center rounded-full bg-navy text-[13px] font-semibold text-white">
+          <div className="flex items-center gap-3 px-1 pt-3">
+            <span className="grid size-8 place-items-center rounded-full bg-[#c8103f] text-[13px] font-semibold text-white">
               <ShieldCheck className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium">Admin</p>
-              <p className="truncate text-[12px] text-moss">{user?.email}</p>
+              <p className="truncate text-[12px] text-white/65">{user?.email}</p>
             </div>
-            <button aria-label="Log out" onClick={logout} className="rounded-lg p-1.5 text-moss hover:bg-soft hover:text-pine">
+            <button aria-label="Log out" onClick={logout} className="rounded-lg p-1.5 text-white/72 hover:bg-white/10 hover:text-white">
               <LogOut className="size-4" />
             </button>
           </div>
         </aside>
 
+        <div className="min-h-svh bg-cream pb-20 md:min-h-[calc(100svh-1rem)] md:overflow-clip md:rounded-[20px] md:pb-0">
         <header className="sticky top-0 z-30 border-b border-line bg-cream md:hidden">
           <div className="flex h-16 items-center justify-between px-4">
             <span className="flex items-center gap-2">
@@ -891,6 +892,7 @@ export default function AdminApp() {
             </motion.div>
           )}
         </main>
+        </div>
 
         <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
           {NAV.map(({ to, short, icon: Icon, end }) => (

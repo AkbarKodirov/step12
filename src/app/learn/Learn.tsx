@@ -139,7 +139,7 @@ export function CoursePage() {
             {c.title}
             {p.videos > 0 && (
               <>
-                , <em className="font-serif font-normal italic text-[#ff8aa6]">taught on screen.</em>
+                , <em className="font-display text-[#ff8aa6]">taught on screen.</em>
               </>
             )}
           </h1>

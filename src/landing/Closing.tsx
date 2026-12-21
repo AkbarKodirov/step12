@@ -94,9 +94,9 @@ export function Closing() {
     <section ref={ref} className="bg-pine text-white">
       <div className="page-shell grid items-center lg:grid-cols-2">
         <div className="py-16 sm:py-24">
-          <h2 className="font-serif text-[clamp(2.2rem,4.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.03em] text-balance">{t.title}</h2>
+          <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-balance">{t.title}</h2>
           <p className="mt-4 text-[17px] text-white/75">{t.sub}</p>
-          <Link to={user ? '/app' : '/signup'} className="btn mt-7 h-13 bg-white px-7 text-[16px] text-pine hover:bg-cream">
+          <Link to={user ? '/app' : '/signup'} className="btn btn-white mt-7 h-14 px-7 text-[17px]">
             {user ? t.open : t.start}
           </Link>
         </div>

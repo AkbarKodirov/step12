@@ -74,7 +74,7 @@ export function QBankHome() {
               <span className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-3">
                   <Icon className="size-5 text-jg-600" />
-                  <span className="font-serif text-[22px] font-medium leading-tight">{name}</span>
+                  <span className="font-display text-[22px] font-semibold leading-tight">{name}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-jg-600">
                   Open <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -100,7 +100,7 @@ export function QBankHome() {
         ].map(([l, v]) => (
           <div key={l as string} className="px-5 py-3.5">
             <p className="text-[12.5px] text-moss">{l as string}</p>
-            <p className="mt-0.5 font-serif text-[24px] leading-tight tabular-nums">{v as string}</p>
+            <p className="mt-0.5 font-display font-semibold text-[24px] leading-tight tabular-nums">{v as string}</p>
           </div>
         ))}
       </div>

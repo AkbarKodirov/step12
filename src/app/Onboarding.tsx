@@ -183,7 +183,7 @@ export default function Onboarding() {
                     <div className="mt-7 rounded-2xl border border-line-strong bg-soft p-5">
                       <div className="flex items-baseline justify-between">
                         <p className="text-[13.5px] text-moss">Target score</p>
-                        <motion.p key={p.target} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-serif text-[40px] leading-none tabular-nums text-jg-600">
+                        <motion.p key={p.target} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-display font-semibold text-[40px] leading-none tabular-nums text-jg-600">
                           {p.target}
                         </motion.p>
                       </div>
@@ -253,7 +253,7 @@ export default function Onboarding() {
                               <div key={k} className="rounded-2xl border border-line-strong bg-soft p-4">
                                 <div className="flex items-baseline justify-between">
                                   <p className="text-[13px] text-moss">{label}</p>
-                                  <p className="font-serif text-[26px] tabular-nums">{p[k] ?? 570}</p>
+                                  <p className="font-display font-semibold text-[26px] tabular-nums">{p[k] ?? 570}</p>
                                 </div>
                                 <input
                                   type="range"
@@ -376,7 +376,7 @@ export default function Onboarding() {
                               [gap != null ? `+${gap}` : `${p.target}`, gap != null ? 'points to gain' : 'target'],
                             ].map(([v, l], i) => (
                               <motion.div key={l} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.1, type: 'spring', stiffness: 300, damping: 18 }}>
-                                <p className="font-serif text-[30px] leading-none text-jg-600">{v}</p>
+                                <p className="font-display font-semibold text-[30px] leading-none text-jg-600">{v}</p>
                                 <p className="mt-1 text-[11.5px] text-moss">{l}</p>
                               </motion.div>
                             ))}

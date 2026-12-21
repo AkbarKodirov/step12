@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
+import { Mascot } from '../../brand/Mascot'
 import { useLang, type Lang } from '../i18n'
 import { RESULTS, type StudentResult as Student } from './data'
 
@@ -66,6 +67,9 @@ function day([y, m, d]: [number, number, number], l: Lang) {
   return new Intl.DateTimeFormat(l === 'ru' ? 'ru-RU' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d))
 }
 
+/** Colours from the night scene. */
+const GROUNDS = ['bg-[#1a7285]', 'bg-[#4a3a72]', 'bg-[#c9946a]']
+
 type Proven = Student & { report: NonNullable<Student['report']> }
 const proven = RESULTS.filter((s): s is Proven => !!s.report)
 const others = RESULTS.filter((s) => !s.report)
@@ -75,11 +79,11 @@ function Section({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-[14px] text-moss">{label}</dt>
+        <dt className="text-[14px] text-white/85">{label}</dt>
         <dd className="text-[17px] font-semibold tabular-nums">{value}</dd>
       </div>
-      <div className="mt-1.5 h-1 bg-soft" aria-hidden>
-        <div className="h-full bg-pine" style={{ width: `${((value - 200) / 600) * 100}%` }} />
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/20" aria-hidden>
+        <div className="h-full rounded-full bg-[#f6c677]" style={{ width: `${((value - 200) / 600) * 100}%` }} />
       </div>
     </div>
   )
@@ -89,7 +93,7 @@ function Section({ label, value }: { label: string; value: number }) {
 function Words({ student, className }: { student: Student; className: string }) {
   const l = useLang()
   const quote = student.quote && (student.quote[l] ?? student.quote.original)
-  if (quote) return <q className={`block font-serif ${className}`}>{quote}</q>
+  if (quote) return <q className={`block font-display font-semibold ${className}`}>{quote}</q>
   return student.line ? <span className={`block font-medium ${className}`}>{student.line[l]}</span> : null
 }
 
@@ -141,33 +145,34 @@ export function Results() {
   if (!proven.length) return null
   const [top, ...rest] = proven
   return (
-    <section id="results" className="scroll-mt-16 border-t border-line bg-card">
+    <section id="results" className="scroll-mt-16 bg-card">
       <div className="page-shell py-14 sm:py-20">
         <div className="max-w-2xl">
           <h2 className="headline">{t.title}</h2>
           <p className="mt-3 text-[16.5px] leading-relaxed text-moss">{t.lead}</p>
         </div>
 
-        <article className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <article className="mt-10 grid gap-8 rounded-[20px] bg-[#8f0b2e] p-5 text-white sm:p-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:p-12">
           <div className="flex flex-col">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between gap-4">
               {top.portrait && <img src={top.portrait.src} width={top.portrait.width} height={top.portrait.height} alt={top.name} className="size-20 rounded-[14px] object-cover" />}
               <div>
-                <h3 className="text-[20px] font-semibold">{top.name}</h3>
+                <h3 className="text-[22px] font-semibold">{top.name}</h3>
                 {top.date && (
-                  <p className="text-[14px] text-moss">
+                  <p className="text-[14px] text-white/80">
                     {t.tested}: {day(top.date, l)}
                   </p>
                 )}
               </div>
+              <Mascot pose="celebrate" className="size-20 shrink-0 sm:size-28" />
             </div>
-            <p className="mt-5 font-serif text-[clamp(5.5rem,13vw,9rem)] font-medium leading-[0.86] tracking-[-0.045em] tabular-nums">
+            <p className="mt-5 font-display text-[clamp(5.5rem,13vw,9rem)] font-semibold leading-[0.86] tracking-[-0.045em] tabular-nums">
               <span className="sr-only">{t.total}: </span>
               {top.total}
             </p>
             {top.start && (
-              <p className="mt-4 text-[14.5px] text-moss">
-                {t.before}: <span className="font-semibold text-pine">{top.start.total}</span>, {day(top.start.date, l)}
+              <p className="mt-4 text-[14.5px] text-white/85">
+                {t.before}: <span className="font-semibold text-white">{top.start.total}</span>, {day(top.start.date, l)}
               </p>
             )}
             <dl className="mt-7 max-w-md space-y-4">
@@ -177,13 +182,13 @@ export function Results() {
           </div>
 
           <figure>
-            <button type="button" onClick={() => setOpen(top)} aria-label={t.openFor(top.name)} className="group block w-full overflow-hidden rounded-[14px] border border-line-strong bg-white text-left">
+            <button type="button" onClick={() => setOpen(top)} aria-label={t.openFor(top.name)} className="group block w-full overflow-hidden rounded-[14px] bg-white text-left text-pine shadow-[0_20px_44px_-12px_rgb(40_0_12/0.6)]">
               <img src={top.report.src} width={top.report.width} height={top.report.height} alt={t.alt(top)} loading="lazy" decoding="async" className="h-auto w-full" />
               <span className="flex min-h-11 items-center border-t border-line bg-card px-4 text-[14px] font-semibold text-jg-600 group-hover:underline">{t.open}</span>
             </button>
             <figcaption>
               <Words student={top} className="mt-4 text-[19px] leading-snug" />
-              <p className="mt-2 text-[13px] text-moss">{t.edited}</p>
+              <p className="mt-2 text-[13px] text-white/80">{t.edited}</p>
             </figcaption>
           </figure>
         </article>
@@ -191,22 +196,27 @@ export function Results() {
         {rest.length > 0 && (
           <>
             <h3 className="mt-14 text-[17px] font-semibold">{t.more}</h3>
-            <ul className="mt-4 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-              {rest.map((s) => (
-                <li key={s.id} className="border-b border-line">
-                  <button type="button" onClick={() => setOpen(s)} aria-label={`${s.name}, ${s.total}. ${t.openFor(s.name)}`} className="group flex w-full items-start gap-4 py-4 text-left">
-                    <span className="w-[5.6rem] shrink-0 font-serif text-[36px] font-medium leading-none tracking-[-0.03em] tabular-nums">{s.total}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15.5px] font-semibold">{s.name}</span>
-                      <span className="block text-[13px] tabular-nums text-moss">
-                        {s.rw} R&amp;W, {s.math} Math
-                      </span>
-                      <Words student={s} className="mt-1 text-[14px] leading-snug" />
-                      {s.date && <span className="block text-[13px] text-moss">{day(s.date, l)}</span>}
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((s, i) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => setOpen(s)} aria-label={`${s.name}, ${s.total}. ${t.openFor(s.name)}`} className="group flex h-full w-full flex-col overflow-hidden rounded-[16px] border border-line bg-card text-left transition-shadow hover:shadow-[0_14px_34px_-14px_rgb(11_29_54/0.4)]">
+                    {/* the top of the report on a coloured ground, like a certificate pinned to a wall */}
+                    <span className={`block h-32 w-full overflow-hidden px-6 pt-5 ${GROUNDS[i % GROUNDS.length]}`} aria-hidden>
+                      <img src={s.report.src} width={s.report.width} height={s.report.height} alt="" loading="lazy" decoding="async" className="h-auto w-full rounded-t-[6px] transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none" />
                     </span>
-                    {/* top-left part of the report, as a small paper corner */}
-                    <span className="h-[62px] w-[78px] shrink-0 overflow-hidden rounded-[6px] border border-line-strong bg-white group-hover:border-pine" aria-hidden>
-                      <img src={s.report.src} width={s.report.width} height={s.report.height} alt="" loading="lazy" decoding="async" className="h-auto w-[150px] max-w-none" />
+                    <span className="flex w-full flex-1 flex-col p-5">
+                      <span className="flex items-end justify-between gap-3">
+                        <span className="font-display text-[46px] font-semibold leading-none tracking-[-0.035em] tabular-nums">{s.total}</span>
+                        <span className="text-right text-[13px] leading-snug tabular-nums text-moss">
+                          {s.rw} R&amp;W
+                          <br />
+                          {s.math} Math
+                        </span>
+                      </span>
+                      <span className="mt-3 block text-[16.5px] font-semibold">{s.name}</span>
+                      {s.date && <span className="block text-[13px] text-moss">{day(s.date, l)}</span>}
+                      <Words student={s} className="mt-2 text-[14.5px] leading-snug" />
+                      <span className="mt-auto pt-4 text-[14px] font-semibold text-jg-600 group-hover:underline">{t.open}</span>
                     </span>
                   </button>
                 </li>
@@ -221,7 +231,7 @@ export function Results() {
             <ul className="mt-4 grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
               {others.map((s) => (
                 <li key={s.id} className="flex items-baseline gap-4 border-b border-line py-3">
-                  <span className="w-[3.4rem] shrink-0 font-serif text-[22px] font-medium tabular-nums">{s.total}</span>
+                  <span className="w-[3.4rem] shrink-0 font-display text-[22px] font-semibold tabular-nums">{s.total}</span>
                   <span className="min-w-0">
                     <span className="block text-[15px] font-medium">{s.name}</span>
                     <span className="block text-[13px] tabular-nums text-moss">

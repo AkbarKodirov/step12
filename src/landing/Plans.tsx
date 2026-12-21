@@ -167,13 +167,13 @@ export function Plans() {
               </th>
               <th scope="col" className="px-2 pb-4 sm:px-6">
                 <span className="block text-[15px] font-semibold">{t.free}</span>
-                <span className="mt-1 block font-serif text-[clamp(1.5rem,5.4vw,2.5rem)] font-medium leading-none tracking-[-0.03em]">0</span>
+                <span className="mt-1 block font-display text-[clamp(1.2rem,4.9vw,2.5rem)] font-semibold leading-none tracking-[-0.03em]">0</span>
                 <span className="mt-1.5 block text-[12.5px] font-normal text-moss sm:text-[14px]">{t.som}</span>
               </th>
-              <th scope="col" className="rounded-t-[14px] bg-card px-2 pb-4 pt-4 sm:px-6">
-                <span className="block text-[15px] font-semibold text-crimson">{t.pro}</span>
-                <span className="mt-1 block whitespace-nowrap font-serif text-[clamp(1.5rem,5.4vw,2.5rem)] font-medium leading-none tracking-[-0.03em] tabular-nums">{formatUzs()}</span>
-                <span className="mt-1.5 block text-[12.5px] font-normal text-moss sm:text-[14px]">
+              <th scope="col" className="rounded-t-[16px] bg-navy px-2 pb-4 pt-5 text-white sm:px-6">
+                <span className="block text-[15px] font-semibold text-[#f6c677]">{t.pro}</span>
+                <span className="mt-1 block whitespace-nowrap font-display text-[clamp(1.2rem,4.9vw,2.5rem)] font-semibold leading-none tracking-[-0.03em] tabular-nums">{formatUzs()}</span>
+                <span className="mt-1.5 block text-[12.5px] font-normal text-white/80 sm:text-[14px]">
                   {t.som} {t.days}, ≈ ${PRICE_USD}
                 </span>
               </th>

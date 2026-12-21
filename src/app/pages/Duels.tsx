@@ -362,7 +362,7 @@ export default function Duels() {
                 [hist.draws, t.d, 'text-moss'],
               ].map(([n, l, c]) => (
                 <div key={l as string} className="rounded-2xl bg-cream p-3">
-                  <p className={`font-serif text-[26px] tabular-nums ${c}`}>{n as number}</p>
+                  <p className={`font-display font-semibold text-[26px] tabular-nums ${c}`}>{n as number}</p>
                   <p className="text-[12px] text-moss">{l as string}</p>
                 </div>
               ))}
@@ -399,7 +399,7 @@ export default function Duels() {
                   <span className={`w-6 text-center tabular-nums ${i < 3 ? 'text-orange-500' : 'text-moss'}`}>{i + 1}</span>
                   {r.picture ? <img src={r.picture} alt="" referrerPolicy="no-referrer" className="size-7 rounded-full" /> : <span className="grid size-7 place-items-center rounded-full bg-cream text-[12px] font-semibold">{r.name[0]}</span>}
                   <span className="flex-1 truncate">{r.name}</span>
-                  <span className="font-serif text-[18px] tabular-nums">{r.wins}</span>
+                  <span className="font-display font-semibold text-[18px] tabular-nums">{r.wins}</span>
                   <span className="text-[12px] text-moss">{t.wins}</span>
                 </li>
               ))}
@@ -524,19 +524,19 @@ export default function Duels() {
             <Face p={me} size="size-9" />
             <div className="min-w-0 leading-tight">
               <p className="truncate text-[12.5px] text-white/70">{t.you}</p>
-              <p className="font-serif text-[22px] tabular-nums">{duel.scores[me?.id ?? ''] ?? 0}</p>
+              <p className="font-display font-semibold text-[22px] tabular-nums">{duel.scores[me?.id ?? ''] ?? 0}</p>
             </div>
           </div>
           <div className="text-center">
             <p className="text-[11px] uppercase tracking-wider text-white/50">
               {t.round} {duel.round + 1}/{duel.total}
             </p>
-            <p className={`font-serif text-[26px] tabular-nums ${secs <= 10 && !revealed ? 'text-red-400' : 'text-white'}`}>{revealed ? '·' : secs}</p>
+            <p className={`font-display font-semibold text-[26px] tabular-nums ${secs <= 10 && !revealed ? 'text-red-400' : 'text-white'}`}>{revealed ? '·' : secs}</p>
           </div>
           <div className="flex min-w-0 items-center justify-end gap-2">
             <div className="min-w-0 text-right leading-tight">
               <p className="truncate text-[12.5px] text-white/70">{opp?.name}</p>
-              <p className="font-serif text-[22px] tabular-nums">{duel.scores[opp?.id ?? ''] ?? 0}</p>
+              <p className="font-display font-semibold text-[22px] tabular-nums">{duel.scores[opp?.id ?? ''] ?? 0}</p>
             </div>
             <Face p={opp} size="size-9" />
           </div>
@@ -611,7 +611,7 @@ export default function Duels() {
                 <Face p={p as Person | null} size="size-12" />
               </div>
               <p className="mt-2 truncate text-[13.5px]">{(p as Person | null)?.name}</p>
-              <p className="font-serif text-[34px] tabular-nums">{res?.scores[id as string] ?? 0}</p>
+              <p className="font-display font-semibold text-[34px] tabular-nums">{res?.scores[id as string] ?? 0}</p>
               <p className="text-[12px] text-white/55">
                 {t.score} · {res?.correct[id as string] ?? 0}/{duel.total} {t.right}
               </p>

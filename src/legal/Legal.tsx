@@ -142,7 +142,7 @@ export default function Legal({ page }: { page: 'privacy' | 'terms' }) {
         <div className="mt-12 space-y-10">
           {sections.map((s) => (
             <section key={s.h}>
-              <h2 className="font-serif text-[22px] tracking-tight">{s.h}</h2>
+              <h2 className="font-display font-semibold text-[22px] tracking-tight">{s.h}</h2>
               <div className="mt-3 space-y-3">
                 {s.p.map((t, i) => (
                   <p key={i} className="text-[16px] leading-[1.7]">

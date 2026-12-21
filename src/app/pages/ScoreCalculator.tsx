@@ -13,7 +13,7 @@ function Slider({ label, value, max, onChange }: { label: string; value: number;
         </span>
       </div>
       <input id={label} type="range" min={0} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-3 w-full accent-[#c8103f]" />
-      <p className="mt-2 font-serif text-[34px] tabular-nums">{scaleSection(value, max)}</p>
+      <p className="mt-2 font-display font-semibold text-[34px] tabular-nums">{scaleSection(value, max)}</p>
     </div>
   )
 }
@@ -35,7 +35,7 @@ export default function ScoreCalculator() {
         </section>
         <section className="card flex flex-col justify-center p-6">
           <p className="text-[13px] text-moss">Estimated SAT total</p>
-          <p className="mt-1 font-serif text-[56px] font-medium tracking-[-0.03em] leading-none tabular-nums">{total}</p>
+          <p className="mt-1 font-display text-[56px] font-semibold tracking-[-0.03em] leading-none tabular-nums">{total}</p>
           <p className="mt-3 text-[12.5px] text-moss">
             Likely range {Math.max(400, total - 40)}–{Math.min(1600, total + 40)}
           </p>

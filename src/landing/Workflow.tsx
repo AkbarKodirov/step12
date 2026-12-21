@@ -5,6 +5,13 @@ type L3 = Record<Lang, string>
 
 const TITLE: L3 = { en: 'One loop, repeated until test day.', ru: 'Один цикл, который повторяется до экзамена.', uz: 'Imtihon kunigacha takrorlanadigan bitta sikl.' }
 
+/** Ground colour behind each screen, and the bird beside it. */
+const TILES = [
+  { bg: 'bg-[#1a7285]', pose: 'cheer' },
+  { bg: 'bg-[#4a3a72]', pose: 'thinking' },
+  { bg: 'bg-[#d9a878]', pose: 'reading' },
+] as const
+
 /** Real screens of the app, taken with a made-up test account. */
 const STEPS: { img: string; alt: L3; title: L3; body: L3 }[] = [
   {
@@ -49,16 +56,19 @@ export function Workflow() {
           {STEPS.map((s, i) => (
             <li key={s.img} className={`grid items-center gap-5 lg:gap-14 ${i % 2 ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'}`}>
               <div className={i % 2 ? 'lg:order-2' : ''}>
-                <h3 className="font-serif text-[24px] font-medium leading-tight tracking-[-0.015em] sm:text-[28px]">
-                  <span className="mr-2.5 tabular-nums text-crimson">{i + 1}</span>
+                <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.015em] sm:text-[34px]">
+                  <span className="mb-4 grid size-11 place-items-center rounded-full bg-crimson font-sans text-[18px] font-semibold tabular-nums text-white">{i + 1}</span>
                   {s.title[l]}
                 </h3>
                 <p className="mt-3 max-w-[32rem] text-[16.5px] leading-relaxed text-moss">{s.body[l]}</p>
               </div>
-              <picture className="block overflow-hidden rounded-[14px] border border-line-strong bg-card">
+              <div className={`relative overflow-hidden rounded-[20px] pl-5 pt-20 sm:pl-10 sm:pt-24 ${TILES[i].bg}`}>
+              <Mascot pose={TILES[i].pose} className="absolute right-6 top-1 size-24 sm:right-10 sm:size-28" />
+              <picture className="relative block overflow-hidden rounded-tl-[14px] bg-card shadow-[0_18px_44px_-10px_rgb(3_10_24/0.5)]">
                 <source media="(max-width: 639px)" srcSet={`/landing/${s.img}-phone.webp`} width={780} height={900} />
                 <img src={`/landing/${s.img}.webp`} width={1800} height={1140} alt={s.alt[l]} loading="lazy" decoding="async" className="h-auto w-full" />
               </picture>
+              </div>
             </li>
           ))}
         </ol>
@@ -67,8 +77,16 @@ export function Workflow() {
   )
 }
 
+/** The same hint for 3(x − 2) = 2x + 5, the question at the top of the page. */
+const HINTS = [
+  ['uz', '3 ni −2 ga ham ko‘paytirdingizmi?'],
+  ['ru', 'Вы умножили 3 и на −2?'],
+  ['en', 'Did you multiply 3 by −2 too?'],
+]
+
 const TUTOR = {
   en: {
+    sample: 'Sample hint for the question at the top of this page.',
     title: 'Stuck? Ask Humo in the language you think in.',
     items: [
       ['A hint before the answer', 'While you practise, Humo is set to give a hint first. Ask for the full solution when you want it.'],
@@ -77,6 +95,7 @@ const TUTOR = {
     ],
   },
   ru: {
+    sample: 'Пример подсказки к вопросу в начале страницы.',
     title: 'Застряли? Спросите Humo на языке, на котором думаете.',
     items: [
       ['Сначала подсказка, потом ответ', 'Во время практики Humo сначала даёт подсказку. Полное решение можно попросить в любой момент.'],
@@ -85,6 +104,7 @@ const TUTOR = {
     ],
   },
   uz: {
+    sample: 'Sahifa boshidagi savolga namunaviy ishora.',
     title: 'Qiynaldingizmi? Humo’dan o‘zingiz o‘ylaydigan tilda so‘rang.',
     items: [
       ['Avval ishora, keyin javob', 'Mashq paytida Humo avval ishora beradi. To‘liq yechimni xohlagan paytda so‘rashingiz mumkin.'],
@@ -97,17 +117,28 @@ const TUTOR = {
 export function Tutor() {
   const t = TUTOR[useLang()]
   return (
-    <section className="border-t border-line bg-card">
+    <section className="bg-[#12353b] text-white">
       <div className="page-shell grid items-center gap-8 py-14 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-        <div className="flex items-center gap-5 lg:block">
-          <Mascot pose="explain" className="size-28 shrink-0 sm:size-40" />
-          <h2 className="headline lg:mt-4">{t.title}</h2>
+        <div>
+          <h2 className="headline">{t.title}</h2>
+          {/* one hint in the three languages Humo speaks */}
+          <div className="mt-7 flex items-end gap-3">
+            <Mascot pose="explain" className="size-28 shrink-0 sm:size-36" />
+            <ul className="space-y-2 text-[14.5px] leading-snug text-pine">
+              {HINTS.map(([lang, text]) => (
+                <li key={lang} lang={lang} className="w-fit rounded-[14px] rounded-bl-[4px] bg-card px-3.5 py-2.5">
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-3 text-[13px] text-white/75">{t.sample}</p>
         </div>
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="divide-y divide-white/20 border-y border-white/20">
           {t.items.map(([h, b]) => (
             <div key={h} className="py-5">
               <dt className="text-[17px] font-semibold">{h}</dt>
-              <dd className="mt-1 max-w-[38rem] text-[15.5px] leading-relaxed text-moss">{b}</dd>
+              <dd className="mt-1 max-w-[38rem] text-[15.5px] leading-relaxed text-white/80">{b}</dd>
             </div>
           ))}
         </dl>

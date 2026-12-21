@@ -171,7 +171,7 @@ function Quiz({ words, types, onExit, title }: { words: AnyWord[]; types: QType[
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
                 placeholder={`${q.answer[0]}${'_ '.repeat(q.answer.length - 1)}`}
-                className={`h-12 flex-1 rounded-xl border-2 px-4 font-serif text-[20px] focus:outline-none ${picked ? (picked === q.answer ? 'border-emerald-500 bg-emerald-50 animate-pop' : 'border-red-400 bg-red-50 animate-shake') : 'border-line focus:border-pine'}`}
+                className={`h-12 flex-1 rounded-xl border-2 px-4 font-display font-semibold text-[20px] focus:outline-none ${picked ? (picked === q.answer ? 'border-emerald-500 bg-emerald-50 animate-pop' : 'border-red-400 bg-red-50 animate-shake') : 'border-line focus:border-pine'}`}
                 aria-label="Type the word"
               />
               {!picked && <button className="btn btn-dark h-12 px-5 text-[14px]">Check</button>}
@@ -199,7 +199,7 @@ function Quiz({ words, types, onExit, title }: { words: AnyWord[]; types: QType[
               <p className="text-[14px]">
                 <span className="font-semibold">{q.word.word}</span> <span className="text-moss">({q.word.pos})</span> — {q.word.def}
               </p>
-              <p className="mt-1.5 font-serif text-[14.5px] italic text-pine/75">"{q.word.ex}"</p>
+              <p className="mt-1.5 font-display font-semibold text-[14.5px] italic text-pine/75">"{q.word.ex}"</p>
               {q.word.syn.length > 0 && <p className="mt-1.5 text-[12.5px] text-moss">Synonyms: {q.word.syn.join(', ')}</p>}
               <button onClick={next} className="btn btn-dark mt-4 h-10 px-5 text-[13px]">
                 {i + 1 < items.length ? 'Next' : 'See results'}
@@ -263,7 +263,7 @@ function Flashcards({ words, onExit }: { words: AnyWord[]; onExit: () => void })
           <div className="absolute inset-0 grid place-items-center rounded-[14px] bg-pine p-8 text-cream [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="text-center">
               <p className="text-[19px] font-medium leading-snug">{card.def}</p>
-              <p className="mt-4 font-serif text-[15.5px] italic text-cream/75">"{card.ex}"</p>
+              <p className="mt-4 font-display font-semibold text-[15.5px] italic text-cream/75">"{card.ex}"</p>
               {card.syn.length > 0 && <p className="mt-4 text-[12.5px] text-cream/55">Synonyms: {card.syn.join(', ')}</p>}
             </div>
           </div>
@@ -390,7 +390,7 @@ export default function Vocabulary() {
         ].map(([l, v, c]) => (
           <div key={l as string} className="card p-4">
             <p className="text-[12px] text-moss">{l}</p>
-            <p className={`font-serif text-[26px] tabular-nums ${c}`}>{v}</p>
+            <p className={`font-display font-semibold text-[26px] tabular-nums ${c}`}>{v}</p>
           </div>
         ))}
       </section>

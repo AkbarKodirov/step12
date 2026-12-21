@@ -282,7 +282,7 @@ export default function Analytics() {
             <div className={`flex items-center gap-2 text-[12px] text-moss`}>
               <k.icon className="size-4" /> {k.label}
             </div>
-            <p className={`mt-2 font-serif text-[30px] leading-none tabular-nums font-medium`}>
+            <p className={`mt-2 font-display text-[30px] leading-none tabular-nums font-semibold`}>
               {k.value == null ? '–' : <CountUp to={k.value} />}
               {k.value != null && k.suffix && <span className="font-sans text-[14px]">{k.suffix}</span>}
             </p>
@@ -368,7 +368,7 @@ export default function Analytics() {
                     </div>
                     <p className="mt-2 text-[14px] font-semibold leading-snug">{k.skill}</p>
                     <div className="mt-3 flex items-end justify-between">
-                      <span className={`font-serif text-[28px] leading-none ${a < 60 ? 'text-rose-600' : a < 85 ? 'text-amber-600' : 'text-jg-700'}`}>{a}%</span>
+                      <span className={`font-display font-semibold text-[28px] leading-none ${a < 60 ? 'text-rose-600' : a < 85 ? 'text-amber-600' : 'text-jg-700'}`}>{a}%</span>
                       {gain > 0 && <span className="rounded-full bg-jg-50 px-2 py-0.5 text-[11px] font-semibold text-jg-700">≈ +{Math.round(gain / 10) * 10} pts</span>}
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
@@ -551,7 +551,7 @@ export default function Analytics() {
               ['Mistakes fixed', s.mistakes.filter((m) => m.cleared).length + (s.mistakesFixed ?? 0), '/app/mistakes'],
             ].map(([l, v, to]) => (
               <Link key={l as string} to={to as string} className="card-hover rounded-2xl bg-cream p-4">
-                <p className="font-serif text-[26px] tabular-nums">{v}</p>
+                <p className="font-display font-semibold text-[26px] tabular-nums">{v}</p>
                 <p className="text-[11.5px] text-moss">{l}</p>
               </Link>
             ))}

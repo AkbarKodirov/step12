@@ -55,7 +55,7 @@ export default function ResultsList() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-serif text-[28px] leading-none tabular-nums">{a.scaled}</p>
+                  <p className="font-display font-semibold text-[28px] leading-none tabular-nums">{a.scaled}</p>
                   <p className="mt-1 text-[12px] text-moss">
                     {a.raw}/{a.total} correct
                   </p>

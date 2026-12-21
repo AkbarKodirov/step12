@@ -45,7 +45,7 @@ export function TestCard({ subject, title, sub, meta, status, score, scoreOf, lo
         </div>
         {score != null && (
           <p className="shrink-0 text-right leading-none">
-            <span className="font-serif text-[24px] font-medium tabular-nums">{score}</span>
+            <span className="font-display text-[24px] font-semibold tabular-nums">{score}</span>
             <span className="mt-1 block text-[12px] text-moss">of {scoreOf}</span>
           </p>
         )}

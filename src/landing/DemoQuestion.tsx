@@ -72,7 +72,7 @@ export function DemoQuestion() {
   const l = own ?? page
 
   return (
-    <section id="try" aria-label={t.label} className="scroll-mt-24 self-start rounded-[16px] border border-line-strong bg-card">
+    <section id="try" aria-label={t.label} className="relative scroll-mt-24 rounded-[16px] bg-card shadow-[0_24px_60px_-12px_rgb(3_10_24/0.55)]">
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 text-[13px] sm:px-7">
         <span className="font-semibold">{t.label}</span>
         <span className="text-moss">{t.meta}</span>

@@ -118,7 +118,7 @@ function FullTotal({ attempt, all }: { attempt: Attempt; all: Attempt[] }) {
     <section className="card mt-5 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
       <div>
         <p className="eyebrow">Full practice test</p>
-        <p className="mt-1 font-serif text-[34px] leading-none tabular-nums">
+        <p className="mt-1 font-display font-semibold text-[34px] leading-none tabular-nums">
           {total} <span className="text-[14px] text-moss">of 1600</span>
         </p>
         <p className="mt-1.5 text-[12.5px] text-moss">Estimated total: Reading &amp; Writing + Math</p>
@@ -127,7 +127,7 @@ function FullTotal({ attempt, all }: { attempt: Attempt; all: Attempt[] }) {
         {pair.map((a) => (
           <Link key={a.id} to={`/app/results/${a.id}`} replace className={`rounded-2xl px-4 py-3 text-center ${a.id === attempt.id ? 'bg-pine text-cream' : 'bg-cream hover:ring-1 hover:ring-line-strong'}`}>
             <p className={`text-[11px] ${a.id === attempt.id ? 'opacity-75' : 'text-moss'}`}>{a.type === 'MATH' ? 'Math' : 'Reading & Writing'}</p>
-            <p className="font-serif text-[22px] tabular-nums">{a.scaled}</p>
+            <p className="font-display font-semibold text-[22px] tabular-nums">{a.scaled}</p>
           </Link>
         ))}
       </div>
@@ -192,7 +192,7 @@ export default function Results() {
           <div className="flex items-center gap-6">
             <ScoreRing value={attempt.scaled - 200} max={600} color="#b80f3a" track="var(--color-soft)">
               <div className="text-center">
-                <CountUp to={attempt.scaled} className="block font-serif text-[44px] font-medium tracking-[-0.03em] leading-none" />
+                <CountUp to={attempt.scaled} className="block font-display text-[44px] font-semibold tracking-[-0.03em] leading-none" />
                 <span className="mt-1 block text-[12.5px] text-moss">of 800</span>
               </div>
             </ScoreRing>
@@ -213,7 +213,7 @@ export default function Results() {
               ] as const
             ).map(([v, f, l]) => (
               <div key={l}>
-                <CountUp to={v} format={f} className="font-serif text-[26px]" />
+                <CountUp to={v} format={f} className="font-display font-semibold text-[26px]" />
                 <p className="text-[12px] text-moss">{l}</p>
               </div>
             ))}

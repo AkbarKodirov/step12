@@ -43,7 +43,7 @@ export function ResumeCard({ run, title, subtitle, delay = 0 }: { run: SavedRun;
             <Icon className="size-5" />
           </span>
           <div className="min-w-0">
-            <h3 className="font-serif text-[21px] leading-tight">{title ?? run.name}</h3>
+            <h3 className="font-display font-semibold text-[21px] leading-tight">{title ?? run.name}</h3>
             <p className="mt-0.5 text-[12.5px] text-moss">
               {subtitle ?? kind} · {MODE_NAME[run.mode]}
             </p>

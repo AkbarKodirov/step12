@@ -2,12 +2,14 @@ import { KINDS } from '../plan'
 import { hello, timeGreeting } from '../greetings'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookMarked, CheckCircle2, ChevronRight, NotebookPen, Pencil, Target, Trophy } from 'lucide-react'
+import { BookMarked, CheckCircle2, ChevronRight, NotebookPen, Pencil, Play, Target, Trophy } from 'lucide-react'
 import { BlitzIcon, DesmosIcon } from '../icons'
 import { useAuth } from '../../lib/auth'
 import { setStore, today, useStore } from '../store'
 import { WORDS } from '../../data/vocab'
 import { DailyQuestion } from '../components/DailyQuestion'
+import { Stars } from '../../auth/NightScene'
+import { Mascot } from '../../brand/Mascot'
 import { CountUp } from '../../components/motion'
 
 const HumoScene = lazy(() => import('../../three/HumoScene'))
@@ -36,14 +38,14 @@ function Countdown({ date }: { date: string | null }) {
   const h = Math.floor((diff % 86400000) / 3600000)
   const m = Math.floor((diff % 3600000) / 60000)
   return (
-    <div className="flex gap-6">
+    <div className="grid grid-cols-3 gap-2">
       {[
         [d, 'days'],
         [h, 'hours'],
         [m, 'mins'],
       ].map(([v, l]) => (
-        <div key={l as string}>
-          <p className="font-serif text-[26px] leading-none tabular-nums">{String(v).padStart(2, '0')}</p>
+        <div key={l as string} className="rounded-[14px] bg-soft py-3 text-center">
+          <p className="font-display font-semibold text-[26px] leading-none tabular-nums">{String(v).padStart(2, '0')}</p>
           <p className="mt-1.5 text-[11.5px] text-moss">{l}</p>
         </div>
       ))}
@@ -65,11 +67,11 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
             setEdit(false)
           }}
         >
-          <input autoFocus type="number" min={400} max={1600} step={10} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => setEdit(false)} className="w-28 rounded-xl border border-line px-3 py-1.5 font-serif text-[30px] focus:border-jg-500 focus:outline-none" />
+          <input autoFocus type="number" min={400} max={1600} step={10} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => setEdit(false)} className="w-28 rounded-xl border border-line px-3 py-1.5 font-display font-semibold text-[30px] focus:border-jg-500 focus:outline-none" />
         </form>
       ) : (
         <button onClick={() => setEdit(true)} className="group flex items-center gap-2">
-          <span className={`font-serif text-[36px] leading-none tabular-nums ${accent ? 'text-jg-600' : ''}`}>{value ?? '—'}</span>
+          <span className={`font-display font-semibold text-[36px] leading-none tabular-nums ${accent ? 'text-jg-600' : ''}`}>{value ?? '—'}</span>
           <Pencil className="size-3.5 text-moss opacity-50 group-hover:opacity-100" />
         </button>
       )}
@@ -77,6 +79,9 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
     </div>
   )
 }
+
+/** Icon colours for the plan list, from the night scene. */
+const PLAN_TONES = ['bg-[#c8103f] text-white', 'bg-[#1a7285] text-white', 'bg-[#4a3a72] text-white']
 
 export default function Home() {
   const { user } = useAuth()
@@ -127,22 +132,25 @@ export default function Home() {
   return (
     <div className="space-y-8">
       {/* Header: today's main action, with Humo as a compact tutor card beside it */}
-      <section className="grid items-stretch gap-6 lg:grid-cols-[1fr_20rem]">
-        <div>
-          <p className="eyebrow">{greet}</p>
-          <h1 className="page-title mt-1.5 max-w-2xl">{greeting}</h1>
-          <p className="page-lead">{s.attempts.length ? "Here is what to do today." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}</p>
+      <section className="relative grid items-stretch overflow-hidden rounded-[18px] bg-[#0b1d36] text-white lg:grid-cols-[1fr_21rem]">
+        <Stars />
+        <div className="relative p-6 pr-28 sm:p-8 sm:pr-40 lg:pr-8">
+          {!wide && <Mascot pose="hello" className="absolute bottom-3 right-3 size-24 sm:size-32" />}
+          <p className="text-[13px] font-medium text-white/75">{greet}</p>
+          <h1 className="page-title mt-1.5 max-w-2xl !text-white">{greeting}</h1>
+          <p className="page-lead !text-white/80">{s.attempts.length ? "Here is what to do today." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}</p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link to="/app/tests" className="btn btn-primary h-11 px-5 text-[14px]">
+            <Link to="/app/tests" className="btn btn-primary h-12 px-5 text-[15px]">
+              <Play className="size-4 fill-current" />
               {s.attempts.length ? 'Start a practice test' : 'Take your first test'}
             </Link>
-            <Link to="/app/humo" className="btn btn-ghost h-11 px-5 text-[14px]">
+            <Link to="/app/humo" className="btn h-12 bg-white/12 px-5 text-[15px] text-white hover:bg-white/20">
               Ask Humo
             </Link>
           </div>
         </div>
         {wide && (
-          <Link to="/app/humo" aria-label="Ask Humo" className="theme-light relative block h-44 overflow-hidden rounded-xl bg-[#0b1d36] text-cream lg:h-auto lg:min-h-[10.5rem]">
+          <Link to="/app/humo" aria-label="Ask Humo" className="theme-light relative block h-44 overflow-hidden bg-[#0b1d36] text-cream lg:h-auto lg:min-h-[10.5rem]">
             <div className="pointer-events-none absolute inset-0">
               <Suspense fallback={null}>
                 <HumoScene layout="compact" bg="#0b1d36" />
@@ -170,7 +178,7 @@ export default function Home() {
             {plan.map(({ icon: Icon, title, sub, to, done }, i) => (
               <li key={title}>
                 <Link to={to} className="group flex items-center gap-3.5 py-3.5">
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${done ? 'bg-soft text-moss' : 'bg-soft text-pine'}`}>{done ? <CheckCircle2 className="size-[18px]" /> : <Icon className="size-[18px]" />}</span>
+                  <span className={`grid size-10 shrink-0 place-items-center rounded-[12px] ${done ? 'bg-soft text-moss' : PLAN_TONES[i % PLAN_TONES.length]}`}>{done ? <CheckCircle2 className="size-[18px]" /> : <Icon className="size-[18px]" />}</span>
                   <span className="min-w-0 flex-1">
                     <span className={`block text-[14.5px] font-medium ${done ? 'text-moss line-through' : ''}`}>{title}</span>
                     <span className="block text-[12.5px] text-moss">{sub}</span>
@@ -228,7 +236,7 @@ export default function Home() {
         ].map(({ label, value }) => (
           <div key={label} className="px-5 py-4">
             <p className="text-[12.5px] text-moss">{label}</p>
-            <p className="mt-0.5 font-serif text-[24px] leading-tight tabular-nums">{value}</p>
+            <p className="mt-0.5 font-display font-semibold text-[24px] leading-tight tabular-nums">{value}</p>
           </div>
         ))}
       </section>
@@ -259,7 +267,7 @@ export default function Home() {
                         </span>
                       </span>
                       <span className="text-right">
-                        <span className="block font-serif text-[20px] tabular-nums">{a.scaled}</span>
+                        <span className="block font-display font-semibold text-[20px] tabular-nums">{a.scaled}</span>
                         <span className="text-[11px] text-moss">
                           {a.raw}/{a.total}
                         </span>
