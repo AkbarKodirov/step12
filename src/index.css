@@ -266,3 +266,34 @@ html, body { overflow-x: clip; }
   .max-h-\[92svh\] { max-height: 92vh; }
   .max-h-\[90svh\] { max-height: 90vh; }
 }
+
+/* ---------- Student app: the "paper" system ----------
+   Scoped to .app-ui (the student shell only) so the landing page, sign-in, admin and
+   the full-screen runners keep their current look until their own redesign stage.
+   Light: warm paper page, white surfaces, hairline borders, navy ink. Dark keeps the
+   html.dark-app tokens above. Crimson is reserved for the primary action and active states. */
+html:not(.dark-app) .app-ui {
+  --color-cream: #f8f6f1;
+  --color-card: #fffefc;
+  --color-soft: #efece4;
+  --color-line: #e4dfd2;
+  --color-line-strong: #cdc6b5;
+  --color-moss: #566174;
+}
+.app-ui {
+  /* calmer corners than the old 24–28px cards */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1rem;
+}
+@layer components {
+  .app-ui .card { border-radius: 14px; }
+  .app-ui .card-hover:hover { transform: none; box-shadow: none; border-color: var(--color-line-strong); }
+  .app-ui .btn { border-radius: 10px; }
+  /* type scale */
+  .page-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.65rem, 3.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .section-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-moss); }
+  .page-lead { max-width: 42rem; margin-top: 0.5rem; font-size: 15px; line-height: 1.6; color: var(--color-moss); }
+}

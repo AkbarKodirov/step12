@@ -6,7 +6,7 @@ import { openUpgrade, priceLabel, resetIn, useAccount, type Feature } from '../a
 
 /** Small gold "Pro" tag. */
 export function ProTag({ className = '' }: { className?: string }) {
-  return <span className={`inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-amber-300 to-amber-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#3a2400] ${className}`}>
+  return <span className={`inline-flex items-center gap-1 rounded bg-jg-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-jg-700 ${className}`}>
     <Crown className="size-3" /> Pro
   </span>
 }

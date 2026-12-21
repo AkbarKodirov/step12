@@ -161,7 +161,7 @@ function InstallButton() {
 export function Avatar({ size = 'size-8' }: { size?: string }) {
   const { user } = useAuth()
   if (user?.picture) return <img src={user.picture} alt="" referrerPolicy="no-referrer" className={`${size} rounded-full`} />
-  return <span className={`${size} grid place-items-center rounded-full bg-jg-500 text-[13px] font-semibold text-white`}>{user?.name?.[0]?.toUpperCase() ?? 'J'}</span>
+  return <span className={`${size} grid place-items-center rounded-full bg-navy text-[13px] font-semibold text-white`}>{user?.name?.[0]?.toUpperCase() ?? 'J'}</span>
 }
 
 function PageLoading() {
@@ -278,41 +278,36 @@ export default function AppShell() {
       </Suspense>
     )
 
+  const navLink = ({ isActive }: { isActive: boolean }) =>
+    `relative flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] transition-colors ${isActive ? 'bg-soft font-semibold text-pine' : 'font-medium text-moss hover:bg-soft hover:text-pine'}`
+
   return (
-    <div className="min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
+    <div className="app-ui min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
       {/* Sidebar */}
-      <aside className="theme-light fixed inset-y-0 left-0 hidden w-64 flex-col bg-pine p-4 text-cream md:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-card p-4 md:flex">
         <Link to="/" className="flex items-center gap-2.5 px-2 py-2">
           <HumoLogo className="h-8" />
-          <span className="border-l border-white/15 pl-2.5 text-[10.5px] font-medium uppercase leading-tight tracking-[0.14em] text-cream/55">
+          <span className="border-l border-line pl-2.5 text-[10.5px] font-medium uppercase leading-tight tracking-[0.14em] text-moss">
             Digital
             <br />
             SAT
           </span>
         </Link>
-        <nav className="mt-5 flex-1 space-y-4 overflow-y-auto pr-1">
+        <nav className="mt-5 flex-1 space-y-5 overflow-y-auto pr-1">
           {GROUPS.map((g, i) => (
             <div key={i}>
-              {g.label && <p className="mb-1.5 px-3 text-[11px] font-semibold text-cream/35">{g.label}</p>}
+              {g.label && <p className="eyebrow mb-1 px-3">{g.label}</p>}
               <div className="space-y-0.5">
                 {g.items.map(({ to, label, icon: Icon, end, badge }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    end={end}
-                    className={({ isActive }) =>
-                      `relative flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium transition-colors ${isActive ? 'text-cream' : 'text-cream/60 hover:bg-white/[0.05] hover:text-cream'}`
-                    }
-                  >
+                  <NavLink key={to} to={to} end={end} className={navLink}>
                     {({ isActive }) => (
                       <>
-                        {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-xl bg-white/[0.1]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                        {isActive && <motion.span layoutId="nav-bar" className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-jg-400" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                        <Icon className="relative size-[18px]" />
-                        <span className="relative">{label}</span>
-                        {to === '/app/humo' && <img src="/brand/humo-mark.svg" alt="" className="relative ml-auto size-5 rounded-md" />}
-                        {!acc.pro && proOnly(to) && <Lock className="relative ml-auto size-3.5 text-cream/35" />}
-                        {badge && <span className="relative ml-auto rounded-md bg-gradient-to-br from-[#f7da85] to-[#d79a22] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#4a3207]">{badge}</span>}
+                        {isActive && <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-jg-500" />}
+                        <Icon className={`size-[18px] ${isActive ? 'text-jg-600' : ''}`} />
+                        <span>{label}</span>
+                        {to === '/app/humo' && <img src="/brand/humo-mark.svg" alt="" className="ml-auto size-5 rounded-md" />}
+                        {!acc.pro && proOnly(to) && <Lock className="ml-auto size-3.5 text-moss/60" />}
+                        {badge && <span className="ml-auto text-[11px] font-semibold text-jg-600">{badge}</span>}
                       </>
                     )}
                   </NavLink>
@@ -322,23 +317,23 @@ export default function AppShell() {
           ))}
         </nav>
         {acc.loaded && !acc.pro && (
-          <button onClick={() => openUpgrade()} className="mt-3 block w-full rounded-2xl bg-gradient-to-br text-left from-[#bb0937] to-[#6d0520] p-3.5 text-white">
-            <span className="flex items-center gap-2 text-[13.5px] font-semibold">
-              <Crown className="size-4 text-amber-300" /> Upgrade to Pro
+          <button onClick={() => openUpgrade()} className="mt-3 block w-full rounded-xl border border-line bg-cream p-3.5 text-left transition-colors hover:border-line-strong">
+            <span className="flex items-center gap-2 text-[13.5px] font-semibold text-pine">
+              <Crown className="size-4 text-jg-600" /> Upgrade to Pro
             </span>
-            <span className="mt-1 block text-[11.5px] leading-snug text-white/75">Unlimited Humo, every test and lesson. 149 000 so'm a month.</span>
+            <span className="mt-1 block text-[12px] leading-snug text-moss">Unlimited Humo, every test and lesson. 149 000 so'm a month.</span>
           </button>
         )}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white/[0.06] p-2.5">
+        <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
           <Avatar />
           <Link to="/app/settings" className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 truncate text-[13px] font-medium">
               <span className="truncate">{user?.name}</span>
               {acc.pro && <ProTag className="shrink-0" />}
             </p>
-            <p className="truncate text-[11px] text-cream/40">{user?.email}</p>
+            <p className="truncate text-[11px] text-moss">{user?.email}</p>
           </Link>
-          <Link to="/app/settings" aria-label="Settings" className="rounded-lg p-1.5 text-cream/45 hover:bg-white/[0.08] hover:text-cream">
+          <Link to="/app/settings" aria-label="Settings" className="rounded-lg p-1.5 text-moss hover:bg-soft hover:text-pine">
             <SettingsIcon className="size-4" />
           </Link>
           <button
@@ -347,7 +342,7 @@ export default function AppShell() {
               signOut()
               nav('/')
             }}
-            className="rounded-lg p-1.5 text-cream/45 hover:bg-white/[0.08] hover:text-cream"
+            className="rounded-lg p-1.5 text-moss hover:bg-soft hover:text-pine"
           >
             <LogOut className="size-4" />
           </button>
@@ -355,21 +350,21 @@ export default function AppShell() {
       </aside>
 
       {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-line bg-cream/85 backdrop-blur-xl">
-        <div className="page-shell flex h-16 items-center justify-between">
+      <header className="sticky top-0 z-30 border-b border-line bg-cream">
+        <div className="page-shell flex h-14 items-center justify-between">
           <Link to="/" className="flex items-center gap-2 md:hidden">
             <HumoLogo className="h-7" />
           </Link>
           <span className="hidden md:block" />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <InstallButton />
             {acc.loaded && !acc.pro && (
-              <button onClick={() => openUpgrade()} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-3.5 text-[13px] font-bold text-[#3a2400]">
-                <Crown className="size-4" /> Go Pro
+              <button onClick={() => openUpgrade()} className="btn btn-ghost h-9 px-3 text-[13px]">
+                <Crown className="size-4 text-jg-600" /> Go Pro
               </button>
             )}
-            <span title="Daily streak" className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold ${days ? 'bg-orange-500 text-white' : 'bg-card text-moss ring-1 ring-line'}`}>
-              <Flame className={`size-4 ${days ? 'animate-flicker' : ''}`} /> {days}
+            <span title="Daily streak" className={`inline-flex h-9 items-center gap-1.5 text-[14px] font-semibold tabular-nums ${days ? 'text-pine' : 'text-moss'}`}>
+              <Flame className={`size-[18px] ${days ? 'fill-jg-500 text-jg-600' : ''}`} /> {days}
             </span>
             <Link to="/app/settings" aria-label="Settings" className="md:hidden">
               <Avatar />
@@ -378,7 +373,7 @@ export default function AppShell() {
         </div>
       </header>
 
-      <main className="page-shell py-8">
+      <main className="page-shell py-7 sm:py-9">
         <Suspense fallback={<PageLoading />}>
           <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
           <Routes>
@@ -414,33 +409,37 @@ export default function AppShell() {
       <UpgradeModal />
 
       {/* Mobile bottom nav */}
-      <nav className="theme-light fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-pine pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
         {MOBILE.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} onClick={() => setMore(false)} className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] ${isActive && !more ? 'text-jg-400' : 'text-cream/50'}`}>
+          <NavLink key={to} to={to} end={end} onClick={() => setMore(false)} className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] ${isActive && !more ? 'font-semibold text-jg-600' : 'text-moss'}`}>
             <span className="relative">
               <Icon className="size-5" />
-              {!acc.pro && acc.loaded && proOnly(to) && <Lock className="absolute -right-2 -top-1 size-3 text-cream/50" />}
+              {!acc.pro && acc.loaded && proOnly(to) && <Lock className="absolute -right-2 -top-1 size-3 text-moss/70" />}
             </span>
             {label}
           </NavLink>
         ))}
-        <button onClick={() => setMore((m) => !m)} aria-expanded={more} className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${more ? 'text-jg-400' : 'text-cream/50'}`}>
+        <button onClick={() => setMore((m) => !m)} aria-expanded={more} className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${more ? 'font-semibold text-jg-600' : 'text-moss'}`}>
           {more ? <XIcon className="size-5" /> : <Menu className="size-5" />}
           More
         </button>
       </nav>
       {more && (
-        <div className="fixed inset-0 z-30 bg-pine/40 md:hidden" onClick={() => setMore(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[70svh] overflow-y-auto rounded-t-[28px] bg-pine p-5 text-cream theme-light">
+        <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setMore(false)}>
+          <div onClick={(e) => e.stopPropagation()} className="absolute inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] max-h-[70svh] overflow-y-auto rounded-t-2xl border-t border-line bg-card p-5 text-pine">
             {GROUPS.map((g, i) => (
               <div key={i} className="mb-4">
-                {g.label && <p className="mb-1.5 px-1 text-[11px] font-semibold text-cream/40">{g.label}</p>}
+                {g.label && <p className="eyebrow mb-1.5 px-1">{g.label}</p>}
                 <div className="grid grid-cols-2 gap-1.5">
                   {g.items.map(({ to, label, icon: Icon, end, badge }) => (
-                    <NavLink key={to} to={to} end={end} onClick={() => setMore(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] ${isActive ? 'bg-white/[0.12]' : 'bg-white/[0.04]'}`}>
-                      <Icon className="size-4 shrink-0" /> <span className="min-w-0 flex-1 truncate">{label}</span>
-                      {badge && <span className="rounded-md bg-gradient-to-br from-[#f7da85] to-[#d79a22] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#4a3207]">{badge}</span>}
-                      {!acc.pro && proOnly(to) && <Lock className="size-3 shrink-0 text-cream/35" />}
+                    <NavLink key={to} to={to} end={end} onClick={() => setMore(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13.5px] ${isActive ? 'bg-soft font-semibold' : 'text-moss'}`}>
+                      {({ isActive }) => (
+                        <>
+                          <Icon className={`size-4 shrink-0 ${isActive ? 'text-jg-600' : ''}`} /> <span className="min-w-0 flex-1 truncate">{label}</span>
+                          {badge && <span className="text-[11px] font-semibold text-jg-600">{badge}</span>}
+                          {!acc.pro && proOnly(to) && <Lock className="size-3 shrink-0 text-moss/60" />}
+                        </>
+                      )}
                     </NavLink>
                   ))}
                 </div>
@@ -451,7 +450,7 @@ export default function AppShell() {
                 signOut()
                 nav('/')
               }}
-              className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.04] py-2.5 text-[13px] text-cream/70"
+              className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg border border-line py-2.5 text-[13px] text-moss"
             >
               <LogOut className="size-4" /> Log out
             </button>
