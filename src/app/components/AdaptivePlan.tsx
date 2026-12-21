@@ -25,7 +25,6 @@ export function AdaptivePlan({ plan, weekDates, onApplied }: { plan: WeekPlan; w
 
   return (
     <div className="card relative overflow-hidden p-5">
-      <div className="pointer-events-none absolute -left-16 -top-16 size-48 rounded-full bg-jg-400/15 blur-3xl" />
       <div className="relative flex items-center gap-3">
         <img src="/brand/humo-mark.svg" alt="" className="size-10 rounded-xl" />
         <p className="text-[15px] font-semibold">{t.title}</p>

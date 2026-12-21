@@ -163,12 +163,11 @@ export default function Blitz() {
   if (phase === 'idle' || phase === 'over')
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="relative overflow-hidden rounded-[28px] bg-pine p-8 text-center text-cream sm:p-10">
-          <div className="pointer-events-none absolute left-1/2 top-0 size-72 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[14px] bg-navy p-8 text-center text-white sm:p-10">
           <Confetti fire={phase === 'over' && score > 0 && score >= s.blitzBest} />
           <BlitzIcon className="relative mx-auto size-10" />
-          <h1 className="display relative mt-4 text-[44px]">{phase === 'over' ? `${score} points` : <>Blitz <span className="ml-1 rounded-md bg-gradient-to-br from-[#f7da85] to-[#d79a22] px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wide text-[#4a3207]">New</span></>}</h1>
-          <p className="relative mt-2 text-[15px] text-cream/65">{phase === 'over' ? `${answered} questions answered. Best: ${Math.max(s.blitzBest, score)}` : 'Answer fast. Keep the streak. Three lives.'}</p>
+          <h1 className="display relative mt-4 text-[44px]">{phase === 'over' ? `${score} points` : <>Blitz <span className="ml-1 rounded-md bg-white/15 px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wide text-white">New</span></>}</h1>
+          <p className="relative mt-2 text-[15px] text-white/65">{phase === 'over' ? `${answered} questions answered. Best: ${Math.max(s.blitzBest, score)}` : 'Answer fast. Keep the streak. Three lives.'}</p>
           <div className="relative mt-8 grid grid-cols-3 gap-3 text-[12.5px]">
             {[
               [Heart, '3 lives', 'A wrong answer or timeout costs one'],
@@ -178,19 +177,19 @@ export default function Blitz() {
               const I = Icon as typeof Heart
               return (
                 <div key={t as string} className="rounded-2xl bg-white/[0.06] p-3.5">
-                  <I className="mx-auto size-5 text-orange-300" />
+                  <I className="mx-auto size-5 text-jg-300" />
                   <p className="mt-2 font-semibold">{t as string}</p>
-                  <p className="mt-0.5 text-cream/50">{d as string}</p>
+                  <p className="mt-0.5 text-white/50">{d as string}</p>
                 </div>
               )
             })}
           </div>
-          <button disabled={!pool || starting} onClick={tryStart} className="btn relative mt-8 h-12 bg-orange-500 px-8 text-[15px] text-white hover:bg-orange-400 disabled:opacity-50">
+          <button disabled={!pool || starting} onClick={tryStart} className="btn relative mt-8 h-12 bg-jg-500 px-8 text-[15px] text-white hover:bg-[#a80a33] disabled:opacity-50">
             {!pool ? 'Loading questions…' : !acc.pro && acc.loaded && runsLeft <= 0 ? 'Unlimited runs with Pro' : phase === 'over' ? 'Play again' : 'Start run'}
           </button>
-          <p className="relative mt-3 text-[12.5px] text-cream/60">Free plan: one Blitz run a day. Pro: unlimited runs.</p>
+          <p className="relative mt-3 text-[12.5px] text-white/60">Free plan: one Blitz run a day. Pro: unlimited runs.</p>
           {acc.loaded && !acc.pro && (
-            <p className="relative mt-3 text-[12.5px] text-cream/60">{runsLeft > 0 ? `${runsLeft} free run left today` : 'Your free run for today is used. Come back tomorrow or go Pro.'}</p>
+            <p className="relative mt-3 text-[12.5px] text-white/60">{runsLeft > 0 ? `${runsLeft} free run left today` : 'Your free run for today is used. Come back tomorrow or go Pro.'}</p>
           )}
         </div>
         <Leaderboard rows={board} me={user?.name} />
@@ -208,7 +207,7 @@ export default function Blitz() {
         </span>
         <span className="flex items-center gap-2">
           {mult(streak) > 1 && (
-            <motion.span key={mult(streak)} initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="rounded-full bg-orange-500 px-3 py-1 text-[13px] font-bold text-white">
+            <motion.span key={mult(streak)} initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="rounded-full bg-jg-500 px-3 py-1 text-[13px] font-bold text-white">
               {mult(streak)}×
             </motion.span>
           )}
@@ -219,7 +218,7 @@ export default function Blitz() {
         <span className="font-serif text-[26px] tabular-nums">{score}</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-soft">
-        <div className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${left <= 10 ? 'bg-red-500' : 'bg-orange-500'}`} style={{ width: `${(left / SECONDS) * 100}%` }} />
+        <div className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${left <= 10 ? 'bg-red-500' : 'bg-jg-500'}`} style={{ width: `${(left / SECONDS) * 100}%` }} />
       </div>
 
       <AnimatePresence mode="wait">

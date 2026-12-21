@@ -158,7 +158,7 @@ export default function Mistakes() {
 
   return (
     <div>
-      <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Saved & mistakes</h1>
+      <h1 className="page-title">Saved & mistakes</h1>
       <div className="mt-5 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map(([k, l]) => (
           <button key={k} onClick={() => setParams({ tab: k })} className={`relative shrink-0 px-4 pb-3 pt-1 text-[14px] font-medium ${tab === k ? 'text-pine' : 'text-moss hover:text-pine'}`}>
@@ -247,7 +247,7 @@ export default function Mistakes() {
             </div>
           )}
           {!rows ? (
-            <div className="skeleton mt-4 h-60 rounded-[24px]" />
+            <div className="skeleton mt-4 h-60 rounded-[14px]" />
           ) : shown.length === 0 ? (
             <div className="mt-5">
               <EmptyState

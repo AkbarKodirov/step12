@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, Check, ChevronRight, Copy, CreditCard, Crown, Loader2, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Copy, CreditCard, Loader2, Send, ShieldCheck, X } from 'lucide-react'
 import { PRO_FEATURES } from '../../../shared/plans.js'
 import { useAuth } from '../../lib/auth'
 import { closeUpgrade, priceLabel, refreshAccount, useAccount, useUpgradeWindow } from '../account'
@@ -77,7 +77,7 @@ export function UpgradeModal() {
     <AnimatePresence>
       {win.open && (
         <motion.div key="upgrade" className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-[#020a14]/70 backdrop-blur-sm" onClick={closeUpgrade} />
+          <div className="absolute inset-0 bg-ink/55" onClick={closeUpgrade} />
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -86,34 +86,32 @@ export function UpgradeModal() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 30, opacity: 0, scale: 0.98 }}
             transition={{ type: 'spring', damping: 30, stiffness: 340 }}
-            className="relative max-h-[92svh] w-full overflow-y-auto rounded-t-[28px] bg-card text-pine shadow-2xl sm:max-w-[440px] sm:rounded-[28px]"
+            className="relative max-h-[92svh] w-full overflow-y-auto rounded-t-[16px] bg-card text-pine shadow-2xl sm:max-w-[440px] sm:rounded-[14px]"
           >
             {/* top bar: back on the left, X on the right */}
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3">
+            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-2">
               {step === 'pay' || step === 'telegram' ? (
-                <button onClick={() => (setNote(null), setStep(step === 'telegram' ? 'pay' : 'plan'))} aria-label="Back" className="grid size-9 place-items-center rounded-full bg-black/25 text-white backdrop-blur hover:bg-black/35">
+                <button onClick={() => (setNote(null), setStep(step === 'telegram' ? 'pay' : 'plan'))} aria-label="Back" className="grid size-11 place-items-center rounded-[10px] text-moss hover:bg-soft hover:text-pine">
                   <ArrowLeft className="size-4" />
                 </button>
               ) : (
                 <span />
               )}
-              <button onClick={closeUpgrade} aria-label="Close" className="grid size-9 place-items-center rounded-full bg-black/25 text-white backdrop-blur hover:bg-black/35">
+              <button onClick={closeUpgrade} aria-label="Close" className="grid size-11 place-items-center rounded-[10px] text-moss hover:bg-soft hover:text-pine">
                 <X className="size-4" />
               </button>
             </div>
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
-                {/* navy header shared by every card */}
-                <div className="relative overflow-hidden bg-[#03244a] px-6 pb-6 pt-14 text-white">
-                  <div className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-[#bb0937]/45 blur-3xl" />
-                  <div className="pointer-events-none absolute -bottom-20 -left-10 size-44 rounded-full bg-amber-400/20 blur-3xl" />
+                {/* header shared by every step */}
+                <div className="border-b border-line px-6 pb-5 pt-14">
                   <div className="relative">
-                    <p className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-amber-300">
-                      <Sparkles className="size-3.5" /> Humo Pro
+                    <p className="flex items-center gap-1.5 text-[14px] font-semibold text-jg-600">
+                      Humo Pro
                     </p>
-                    <h2 className="display mt-2 text-[28px] leading-[1.08]">
-                      {step === 'plan' && 'Everything. Unlimited.'}
+                    <h2 className="page-title mt-1">
+                      {step === 'plan' && 'Every test. Unlimited Humo.'}
                       {step === 'pay' && 'How would you like to pay?'}
                       {step === 'telegram' && 'Pay with Click, Payme, Uzcard or Humo'}
                       {step === 'done' && (busy ? 'Checking your payment…' : 'You are Pro')}
@@ -121,7 +119,7 @@ export function UpgradeModal() {
                     {step !== 'done' && (
                       <p className="mt-3 flex items-baseline gap-1.5">
                         <span className="text-[30px] font-semibold tabular-nums">{priceLabel(a).replace(" so'm", '')}</span>
-                        <span className="text-[13px] text-white/60">so'm / month · about ${a.billing.priceUsd}</span>
+                        <span className="text-[13px] text-moss">so'm for {a.billing.days} days, about ${a.billing.priceUsd}</span>
                       </p>
                     )}
                   </div>
@@ -135,23 +133,23 @@ export function UpgradeModal() {
                       <ul className="space-y-3">
                         {PRO_FEATURES.map((f) => (
                           <li key={f} className="flex gap-3 text-[14px]">
-                            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700">
+                            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700">
                               <Check className="size-3" strokeWidth={3} />
                             </span>
                             {f}
                           </li>
                         ))}
                       </ul>
-                      <button onClick={() => (setNote(null), setStep('pay'))} className="btn mt-6 h-12 w-full bg-gradient-to-r from-amber-300 to-amber-500 text-[15px] text-[#3a2400] shadow-lg shadow-amber-500/25 hover:brightness-105">
-                        <Crown className="size-4" /> Get Pro
+                      <button onClick={() => (setNote(null), setStep('pay'))} className="btn btn-primary mt-6 h-12 w-full text-[15px]">
+                        Get Pro
                       </button>
-                      <p className="mt-3 text-center text-[12px] text-moss">One payment = {a.billing.days} days. Nothing renews by itself.</p>
+                      <p className="mt-3 text-center text-[13px] text-moss">One payment = {a.billing.days} days. Nothing renews by itself.</p>
                     </>
                   )}
 
                   {step === 'pay' && (
                     <div className="space-y-3">
-                      <button onClick={payCard} disabled={busy} className="group flex w-full items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:-translate-y-0.5 hover:border-[#1a1f71] hover:shadow-[0_10px_30px_-18px_rgb(26_31_113/.6)] disabled:opacity-60">
+                      <button onClick={payCard} disabled={busy} className="group flex w-full items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-[#1a1f71] disabled:opacity-60">
                         <span className="grid h-11 w-14 shrink-0 place-items-center rounded-xl bg-[#1a1f71] text-[13px] font-black italic tracking-tight text-white">VISA</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[15px] font-semibold">Visa card</span>
@@ -159,7 +157,7 @@ export function UpgradeModal() {
                         </span>
                         {busy ? <Loader2 className="size-5 animate-spin text-moss" /> : <ChevronRight className="size-5 text-moss transition group-hover:translate-x-0.5" />}
                       </button>
-                      <button onClick={() => (setNote(null), setStep('telegram'))} className="group flex w-full items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:-translate-y-0.5 hover:border-[#229ED9] hover:shadow-[0_10px_30px_-18px_rgb(34_158_217/.7)]">
+                      <button onClick={() => (setNote(null), setStep('telegram'))} className="group flex w-full items-center gap-4 rounded-2xl border border-line p-4 text-left transition hover:border-[#229ED9]">
                         <span className="grid h-11 w-14 shrink-0 place-items-center rounded-xl bg-[#229ED9] text-white">
                           <Send className="size-5" />
                         </span>
@@ -206,7 +204,7 @@ export function UpgradeModal() {
                         </button>
                       </div>
                       {tgHref ? (
-                        <a href={tgHref} target="_blank" rel="noreferrer" className="btn mt-5 h-12 w-full bg-[#229ED9] text-[15px] text-white hover:brightness-105">
+                        <a href={tgHref} target="_blank" rel="noreferrer" className="btn mt-5 h-12 w-full bg-[#229ED9] text-[15px] text-white">
                           <Send className="size-4" /> Open Telegram
                         </a>
                       ) : (

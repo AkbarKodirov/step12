@@ -260,7 +260,7 @@ function Flashcards({ words, onExit }: { words: AnyWord[]; onExit: () => void })
               <p className="mt-2 text-[13px] text-moss">{card.pos} · tap to flip</p>
             </div>
           </div>
-          <div className="absolute inset-0 grid place-items-center rounded-[24px] bg-pine p-8 text-cream [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <div className="absolute inset-0 grid place-items-center rounded-[14px] bg-pine p-8 text-cream [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="text-center">
               <p className="text-[19px] font-medium leading-snug">{card.def}</p>
               <p className="mt-4 font-serif text-[15.5px] italic text-cream/75">"{card.ex}"</p>
@@ -322,7 +322,7 @@ export default function Vocabulary() {
 
   return (
     <div>
-      <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Vocabulary</h1>
+      <h1 className="page-title">Vocabulary</h1>
       <p className="mt-2 text-[15px] text-moss">{ALL.length} words ({s.customWords.length} of your own) with spaced repetition — words you miss come back sooner, words you know fade out.</p>
       <div className="mt-5 flex gap-1 border-b border-line">
         {VTABS.map(([k, l]) => (
@@ -348,7 +348,7 @@ export default function Vocabulary() {
       {tab === 'practice' && (
       <>
       {/* Daily */}
-      <section className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-jg-500/30 bg-gradient-to-br from-jg-50 to-card p-6">
+      <section className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-jg-500/30 bg-card p-6">
         <div>
           <p className="text-[13px] font-semibold text-jg-700">Daily 20</p>
           <p className="mt-1 text-[18px] font-medium">
@@ -364,18 +364,18 @@ export default function Vocabulary() {
       {/* Modes */}
       <section className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { icon: ListChecks, color: 'bg-emerald-50 text-emerald-700', name: 'Quiz', line: 'Four question types, 15 words, combo streaks.', run: () => setSession({ kind: 'quiz', words: pick(15), types: ['meaning', 'word', 'context', 'spell', 'synonym'], title: 'Quiz' }) },
-          { icon: Layers, color: 'bg-orange-50 text-orange-700', name: 'Flashcards', line: 'Flip, then rate how well you knew it.', run: () => setSession({ kind: 'cards', words: due.length ? due.slice(0, 20) : pick(20), types: [], title: 'Flashcards' }) },
-          { icon: Brain, color: 'bg-sky-50 text-sky-700', name: 'In context', line: 'SAT-style: fill the blank in a real sentence.', run: () => setSession({ kind: 'quiz', words: pick(15), types: ['context'], title: 'In context' }) },
-          { icon: PenLine, color: 'bg-fuchsia-50 text-fuchsia-700', name: 'Spell it', line: 'See the meaning, type the word. Hardest mode.', run: () => setSession({ kind: 'quiz', words: pick(12), types: ['spell'], title: 'Spell it' }) },
+          { icon: ListChecks, color: 'bg-soft text-pine', name: 'Quiz', line: 'Four question types, 15 words, combo streaks.', run: () => setSession({ kind: 'quiz', words: pick(15), types: ['meaning', 'word', 'context', 'spell', 'synonym'], title: 'Quiz' }) },
+          { icon: Layers, color: 'bg-soft text-pine', name: 'Flashcards', line: 'Flip, then rate how well you knew it.', run: () => setSession({ kind: 'cards', words: due.length ? due.slice(0, 20) : pick(20), types: [], title: 'Flashcards' }) },
+          { icon: Brain, color: 'bg-soft text-pine', name: 'In context', line: 'SAT-style: fill the blank in a real sentence.', run: () => setSession({ kind: 'quiz', words: pick(15), types: ['context'], title: 'In context' }) },
+          { icon: PenLine, color: 'bg-soft text-pine', name: 'Spell it', line: 'See the meaning, type the word. Hardest mode.', run: () => setSession({ kind: 'quiz', words: pick(12), types: ['spell'], title: 'Spell it' }) },
         ].map(({ icon: Icon, color, name, line, run }) => (
-          <button key={name} onClick={run} className="card card-hover p-5 text-left">
+          <button key={name} onClick={run} className="card card-hover flex flex-col items-start p-5 text-left">
             <span className={`grid size-10 place-items-center rounded-xl ${color}`}>
               <Icon className="size-5" />
             </span>
             <p className="mt-4 text-[16px] font-semibold">{name}</p>
             <p className="mt-1 text-[13px] text-moss">{line}</p>
-            <span className="mt-4 inline-flex rounded-full bg-pine px-3.5 py-1.5 text-[12px] font-semibold text-cream">Start</span>
+            <span className="mt-auto pt-4 text-[14px] font-semibold text-jg-600">Start</span>
           </button>
         ))}
       </section>

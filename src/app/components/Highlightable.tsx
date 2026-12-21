@@ -187,7 +187,7 @@ export function Highlightable({ html, text, storeKey, enabled = true, className 
             </motion.div>
           )}
           {note && (
-            <motion.div data-hl-tool className="fixed inset-0 z-[85] grid place-items-center bg-pine/30 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setNote(null)}>
+            <motion.div data-hl-tool className="fixed inset-0 z-[85] grid place-items-center bg-ink/55 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setNote(null)}>
               <motion.div initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-2xl bg-card p-4 shadow-xl">
                 <div className="flex items-center justify-between">
                   <p className="text-[14px] font-semibold">Note</p>

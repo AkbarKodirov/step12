@@ -309,25 +309,24 @@ export default function Duels() {
   if (mode === 'lobby')
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="relative overflow-hidden rounded-[28px] bg-pine p-6 text-center text-cream sm:p-10">
-          <div className="pointer-events-none absolute left-1/2 top-0 size-72 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[14px] bg-navy p-6 text-center text-white sm:p-10">
           <img src="/brand/humo-mark.svg" alt="" className="relative mx-auto size-14 rounded-2xl" />
           <h1 className="display relative mt-4 flex items-center justify-center gap-3 text-[40px] sm:text-[44px]">
             <GoldSwords className="size-9" /> {t.title}
           </h1>
-          <p className="relative mx-auto mt-2 max-w-md text-[14.5px] text-cream/65">{t.sub}</p>
+          <p className="relative mx-auto mt-2 max-w-md text-[14.5px] text-white/65">{t.sub}</p>
           <div className="relative mt-7 grid gap-3 sm:grid-cols-2">
-            <button disabled={busy} onClick={findOpponent} className="btn h-auto flex-col gap-0.5 bg-orange-500 px-5 py-4 text-white hover:bg-orange-400 disabled:opacity-50">
+            <button disabled={busy} onClick={findOpponent} className="btn h-auto flex-col gap-0.5 bg-jg-500 px-5 py-4 text-white hover:bg-[#a80a33] disabled:opacity-50">
               <span className="flex items-center gap-2 text-[15px] font-semibold">
                 <Users className="size-5" /> {limited ? t.pro : t.find}
               </span>
-              <span className="text-[12px] font-normal text-white/80">{t.findSub}</span>
+              <span className="text-[12px] font-normal text-white">{t.findSub}</span>
             </button>
-            <button disabled={busy} onClick={createInvite} className="btn h-auto flex-col gap-0.5 bg-white/10 px-5 py-4 text-cream hover:bg-white/15 disabled:opacity-50">
+            <button disabled={busy} onClick={createInvite} className="btn h-auto flex-col gap-0.5 bg-white/10 px-5 py-4 text-white hover:bg-white/15 disabled:opacity-50">
               <span className="flex items-center gap-2 text-[15px] font-semibold">
                 <Link2 className="size-5" /> {t.invite}
               </span>
-              <span className="text-[12px] font-normal text-cream/60">{t.inviteSub}</span>
+              <span className="text-[12px] font-normal text-white/60">{t.inviteSub}</span>
             </button>
           </div>
           <form
@@ -337,14 +336,14 @@ export default function Duels() {
               joinCode(code)
             }}
           >
-            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder={`${t.haveCode} ${t.codePh}`} aria-label={t.codePh} className="h-11 min-w-0 flex-1 rounded-full bg-white/10 px-4 text-center text-[14px] uppercase tracking-widest text-cream placeholder:normal-case placeholder:tracking-normal placeholder:text-cream/45 focus:outline-none focus:ring-2 focus:ring-orange-400" />
-            <button disabled={busy || !code.trim()} className="btn h-11 bg-cream px-5 text-[14px] text-pine disabled:opacity-40">
+            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder={`${t.haveCode} ${t.codePh}`} aria-label={t.codePh} className="h-11 min-w-0 flex-1 rounded-full bg-white/10 px-4 text-center text-[14px] uppercase tracking-widest text-white placeholder:normal-case placeholder:tracking-normal placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-jg-400" />
+            <button disabled={busy || !code.trim()} className="btn h-11 bg-white px-5 text-[14px] text-navy disabled:opacity-40">
               {t.join}
             </button>
           </form>
-          {acc.loaded && !acc.pro && <p className="relative mt-4 text-[12.5px] text-cream/60">{left > 0 ? `${left} ${t.left}` : t.none}<br />{t.daily}</p>}
-          {msg && <p className="relative mt-3 text-[13px] text-orange-300">{msg}</p>}
-          <div className="relative mt-6 grid gap-2 text-left text-[12.5px] text-cream/70 sm:grid-cols-3">
+          {acc.loaded && !acc.pro && <p className="relative mt-4 text-[12.5px] text-white/60">{left > 0 ? `${left} ${t.left}` : t.none}<br />{t.daily}</p>}
+          {msg && <p className="relative mt-3 text-[13px] text-jg-300">{msg}</p>}
+          <div className="relative mt-6 grid gap-2 text-left text-[12.5px] text-white/70 sm:grid-cols-3">
             {[t.how1, t.how2, t.how3].map((x) => (
               <p key={x} className="rounded-2xl bg-white/[0.06] p-3">
                 {x}
@@ -414,32 +413,31 @@ export default function Duels() {
   if (mode === 'searching' || mode === 'timeout')
     return (
       <div className="mx-auto max-w-md">
-        <div className="relative overflow-hidden rounded-[28px] bg-pine p-8 text-center text-cream">
-          <div className="pointer-events-none absolute left-1/2 top-0 size-64 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[14px] bg-navy p-8 text-center text-white">
           <img src="/brand/humo-mark.svg" alt="" className={`relative mx-auto size-16 rounded-2xl ${mode === 'searching' ? 'animate-pulse' : ''}`} />
           <h1 className="display relative mt-5 text-[28px]">{mode === 'searching' ? t.searching : t.timeout}</h1>
-          <p className="relative mt-2 text-[14px] text-cream/65">{mode === 'searching' ? t.searchingSub : t.timeoutSub}</p>
+          <p className="relative mt-2 text-[14px] text-white/65">{mode === 'searching' ? t.searchingSub : t.timeoutSub}</p>
           {mode === 'searching' ? (
             <>
               <div className="relative mx-auto mt-6 h-2 max-w-[240px] overflow-hidden rounded-full bg-white/10">
-                <div className="h-full rounded-full bg-orange-500 transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (searchInfo.waited / 45000) * 100)}%` }} />
+                <div className="h-full rounded-full bg-jg-500 transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (searchInfo.waited / 45000) * 100)}%` }} />
               </div>
-              <p className="relative mt-3 text-[12.5px] text-cream/55">
+              <p className="relative mt-3 text-[12.5px] text-white/55">
                 {searchInfo.searching} {t.online}
               </p>
-              <button onClick={cancelSearch} className="btn relative mt-6 h-11 bg-white/10 px-6 text-cream hover:bg-white/15">
+              <button onClick={cancelSearch} className="btn relative mt-6 h-11 bg-white/10 px-6 text-white hover:bg-white/15">
                 {t.cancel}
               </button>
             </>
           ) : (
             <div className="relative mt-6 flex flex-col gap-2">
-              <button onClick={findOpponent} disabled={busy} className="btn h-11 bg-orange-500 px-6 text-white hover:bg-orange-400">
+              <button onClick={findOpponent} disabled={busy} className="btn h-11 bg-jg-500 px-6 text-white hover:bg-[#a80a33]">
                 {t.again}
               </button>
-              <button onClick={createInvite} disabled={busy} className="btn h-11 bg-white/10 px-6 text-cream hover:bg-white/15">
+              <button onClick={createInvite} disabled={busy} className="btn h-11 bg-white/10 px-6 text-white hover:bg-white/15">
                 {t.invite}
               </button>
-              <button onClick={() => toLobby()} className="mt-1 text-[13px] text-cream/60 underline">
+              <button onClick={() => toLobby()} className="mt-1 text-[13px] text-white/60 underline">
                 {t.rematch}
               </button>
             </div>
@@ -463,24 +461,23 @@ export default function Duels() {
   if (duel.status === 'waiting')
     return (
       <div className="mx-auto max-w-md">
-        <div className="relative overflow-hidden rounded-[28px] bg-pine p-7 text-center text-cream">
-          <div className="pointer-events-none absolute left-1/2 top-0 size-64 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[14px] bg-navy p-7 text-center text-white">
           <img src="/brand/humo-mark.svg" alt="" className="relative mx-auto size-14 animate-pulse rounded-2xl" />
           <h1 className="display relative mt-4 text-[26px]">{t.waiting}</h1>
-          <p className="relative mt-1 text-[13.5px] text-cream/65">{t.share}</p>
+          <p className="relative mt-1 text-[13.5px] text-white/65">{t.share}</p>
           <div className="relative mt-5 rounded-2xl bg-white/10 p-4">
-            <p className="text-[12px] uppercase tracking-widest text-cream/50">{t.code}</p>
+            <p className="text-[12px] uppercase tracking-widest text-white/50">{t.code}</p>
             <p className="mt-1 font-mono text-[34px] font-bold tracking-[0.25em]">{duel.code}</p>
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-2">
-            <button onClick={copy} className="btn h-11 bg-white/10 text-cream hover:bg-white/15">
+            <button onClick={copy} className="btn h-11 bg-white/10 text-white hover:bg-white/15">
               {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? t.copied : t.copy}
             </button>
-            <button onClick={shareLink} className="btn h-11 bg-orange-500 text-white hover:bg-orange-400">
+            <button onClick={shareLink} className="btn h-11 bg-jg-500 text-white hover:bg-[#a80a33]">
               <Share2 className="size-4" /> {t.shareBtn}
             </button>
           </div>
-          <button onClick={leave} className="relative mt-5 text-[13px] text-cream/60 underline">
+          <button onClick={leave} className="relative mt-5 text-[13px] text-white/60 underline">
             {t.cancelInvite}
           </button>
         </div>
@@ -493,7 +490,7 @@ export default function Duels() {
   if (duel.status === 'live' && countdown)
     return (
       <div className="mx-auto max-w-md">
-        <div className="rounded-[28px] bg-pine p-8 text-center text-cream">
+        <div className="rounded-[14px] bg-navy p-8 text-center text-white">
           <div className="flex items-center justify-center gap-5">
             <div className="text-center">
               <Face p={me} size="size-16" />
@@ -505,8 +502,8 @@ export default function Duels() {
               <p className="mt-2 max-w-[110px] truncate text-[13px]">{opp?.name}</p>
             </div>
           </div>
-          <p className="mt-6 text-[13px] text-cream/60">{t.ready}</p>
-          <motion.p key={Math.ceil((duel.roundStart - clock) / 1000)} initial={{ scale: 1.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="display mt-1 text-[72px] leading-none text-orange-400">
+          <p className="mt-6 text-[13px] text-white/60">{t.ready}</p>
+          <motion.p key={Math.ceil((duel.roundStart - clock) / 1000)} initial={{ scale: 1.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="display mt-1 text-[72px] leading-none text-jg-300">
             {Math.max(1, Math.ceil((duel.roundStart - clock) / 1000))}
           </motion.p>
         </div>
@@ -522,30 +519,30 @@ export default function Duels() {
     return (
       <div className="mx-auto max-w-3xl">
         {offline && <p className="mb-2 rounded-xl bg-amber-100 px-3 py-2 text-center text-[12.5px] text-amber-900">{t.conn}</p>}
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-pine p-3 text-cream">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-navy p-3 text-white">
           <div className="flex min-w-0 items-center gap-2">
             <Face p={me} size="size-9" />
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[12.5px] text-cream/70">{t.you}</p>
+              <p className="truncate text-[12.5px] text-white/70">{t.you}</p>
               <p className="font-serif text-[22px] tabular-nums">{duel.scores[me?.id ?? ''] ?? 0}</p>
             </div>
           </div>
           <div className="text-center">
-            <p className="text-[11px] uppercase tracking-wider text-cream/50">
+            <p className="text-[11px] uppercase tracking-wider text-white/50">
               {t.round} {duel.round + 1}/{duel.total}
             </p>
-            <p className={`font-serif text-[26px] tabular-nums ${secs <= 10 && !revealed ? 'text-red-400' : 'text-cream'}`}>{revealed ? '·' : secs}</p>
+            <p className={`font-serif text-[26px] tabular-nums ${secs <= 10 && !revealed ? 'text-red-400' : 'text-white'}`}>{revealed ? '·' : secs}</p>
           </div>
           <div className="flex min-w-0 items-center justify-end gap-2">
             <div className="min-w-0 text-right leading-tight">
-              <p className="truncate text-[12.5px] text-cream/70">{opp?.name}</p>
+              <p className="truncate text-[12.5px] text-white/70">{opp?.name}</p>
               <p className="font-serif text-[22px] tabular-nums">{duel.scores[opp?.id ?? ''] ?? 0}</p>
             </div>
             <Face p={opp} size="size-9" />
           </div>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-soft">
-          <div className={`h-full rounded-full transition-[width] duration-300 ease-linear ${secs <= 10 ? 'bg-red-500' : 'bg-orange-500'}`} style={{ width: `${revealed ? 0 : (secs / total) * 100}%` }} />
+          <div className={`h-full rounded-full transition-[width] duration-300 ease-linear ${secs <= 10 ? 'bg-red-500' : 'bg-jg-500'}`} style={{ width: `${revealed ? 0 : (secs / total) * 100}%` }} />
         </div>
 
         <AnimatePresence mode="wait">
@@ -562,7 +559,7 @@ export default function Duels() {
                 const wrong = revealed && mineChoice === k && r.correct !== k
                 const mineSel = mineChoice === k
                 return (
-                  <button key={k} disabled={answeredByMe || revealed} onClick={() => answer(k)} className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-[14.5px] ${right ? 'border-emerald-500 bg-emerald-50' : wrong ? 'border-red-400 bg-red-50' : mineSel ? 'border-orange-500 bg-orange-50' : 'border-line hover:border-line-strong'}`}>
+                  <button key={k} disabled={answeredByMe || revealed} onClick={() => answer(k)} className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-[14.5px] ${right ? 'border-emerald-500 bg-emerald-50' : wrong ? 'border-red-400 bg-red-50' : mineSel ? 'border-jg-500 bg-orange-50' : 'border-line hover:border-line-strong'}`}>
                     <span className="grid size-6 shrink-0 place-items-center rounded-full border border-pine/30 text-[11px] font-bold">{'ABCD'[k]}</span>
                     <span className="prose-q flex-1" dangerouslySetInnerHTML={{ __html: o }} />
                     {right && <Check className="size-5 text-emerald-600" />}
@@ -599,30 +596,29 @@ export default function Duels() {
   const outcome = !res || res.winner == null ? 'draw' : res.winner === mine ? 'win' : 'loss'
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="relative overflow-hidden rounded-[28px] bg-pine p-6 text-center text-cream sm:p-9">
-        <div className="pointer-events-none absolute left-1/2 top-0 size-72 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[14px] bg-navy p-6 text-center text-white sm:p-9">
         <Confetti fire={outcome === 'win'} />
         {outcome === 'win' ? <Crown className="relative mx-auto size-10 text-amber-300" /> : <GoldSwords className="relative mx-auto size-10" />}
         <h1 className="display relative mt-3 text-[38px]">{outcome === 'win' ? t.win : outcome === 'loss' ? t.loss : t.draw}</h1>
-        {res?.reason === 'left' && <p className="relative mt-1 text-[13.5px] text-cream/65">{outcome === 'win' ? t.leftWin : t.leftLoss}</p>}
+        {res?.reason === 'left' && <p className="relative mt-1 text-[13.5px] text-white/65">{outcome === 'win' ? t.leftWin : t.leftLoss}</p>}
         <div className="relative mt-6 grid grid-cols-2 gap-3">
           {[
             [duel.me, mine],
             [duel.opp, theirId],
           ].map(([p, id], i) => (
-            <div key={i} className={`rounded-2xl p-4 ${res?.winner === id ? 'bg-orange-500/25 ring-2 ring-orange-400' : 'bg-white/[0.07]'}`}>
+            <div key={i} className={`rounded-2xl p-4 ${res?.winner === id ? 'bg-jg-500/25 ring-2 ring-jg-400' : 'bg-white/[0.07]'}`}>
               <div className="flex justify-center">
                 <Face p={p as Person | null} size="size-12" />
               </div>
               <p className="mt-2 truncate text-[13.5px]">{(p as Person | null)?.name}</p>
               <p className="font-serif text-[34px] tabular-nums">{res?.scores[id as string] ?? 0}</p>
-              <p className="text-[12px] text-cream/55">
+              <p className="text-[12px] text-white/55">
                 {t.score} · {res?.correct[id as string] ?? 0}/{duel.total} {t.right}
               </p>
             </div>
           ))}
         </div>
-        <button onClick={() => toLobby()} className="btn relative mt-7 h-12 bg-orange-500 px-8 text-[15px] text-white hover:bg-orange-400">
+        <button onClick={() => toLobby()} className="btn relative mt-7 h-12 bg-jg-500 px-8 text-[15px] text-white hover:bg-[#a80a33]">
           {t.rematch}
         </button>
       </div>

@@ -24,7 +24,7 @@ export default function ScoreCalculator() {
   const total = scaleSection(rw, 54) + scaleSection(m, 44)
   return (
     <div>
-      <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Score calculator</h1>
+      <h1 className="page-title">Score calculator</h1>
       <p className="mt-2 max-w-2xl text-[15px] text-moss">Move the sliders to see roughly what a raw score converts to. The real SAT is adaptive, so the exact score also depends on which questions you got right — treat this as an estimate.</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr_0.8fr]">
         <section className="card p-6">
@@ -33,10 +33,10 @@ export default function ScoreCalculator() {
         <section className="card p-6">
           <Slider label="Math" value={m} max={44} onChange={setM} />
         </section>
-        <section className="flex flex-col justify-center rounded-[24px] bg-pine p-6 text-cream">
-          <p className="text-[13px] text-cream/55">Estimated SAT total</p>
-          <p className="display mt-1 text-[64px] leading-none tabular-nums">{total}</p>
-          <p className="mt-3 text-[12.5px] text-cream/55">
+        <section className="card flex flex-col justify-center p-6">
+          <p className="text-[13px] text-moss">Estimated SAT total</p>
+          <p className="mt-1 font-serif text-[56px] font-medium tracking-[-0.03em] leading-none tabular-nums">{total}</p>
+          <p className="mt-3 text-[12.5px] text-moss">
             Likely range {Math.max(400, total - 40)}–{Math.min(1600, total + 40)}
           </p>
         </section>

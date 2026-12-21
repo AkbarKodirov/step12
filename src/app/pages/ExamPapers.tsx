@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Calculator, CalendarClock, Clock, Layers, Lock, PlayCircle } from 'lucide-react'
+import { ArrowRight, CalendarClock, PlayCircle } from 'lucide-react'
 import { useStore, type SavedRun, type TestMeta } from '../store'
-import { ScoreRing, Tilt } from '../../components/motion'
+import { TestCard } from '../components/TestCard'
 import { FullSheet, ModeSheet } from './Tests'
 import { openUpgrade, useAccount } from '../account'
 import { isFreeTest } from '../../../shared/plans.js'
@@ -253,7 +253,7 @@ export default function ExamPapers() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">{t.title}</h1>
+          <h1 className="page-title">{t.title}</h1>
           <p className="mt-2 text-[15px] text-moss">{t.sub}</p>
         </div>
         {papers && all.length > 0 && (
@@ -279,28 +279,23 @@ export default function ExamPapers() {
       </div>
 
       {acc.loaded && locked && papers && all.length > 0 && (
-        <div className="relative mt-6 overflow-hidden rounded-[24px] bg-[#03244a] p-5 text-white sm:p-6">
-          <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#bb0937]/35 blur-3xl" />
-          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-start gap-2 text-[15px] font-medium leading-snug sm:max-w-xl">
-              <Lock className="mt-0.5 size-4 shrink-0 text-amber-300" /> {t.proNote}
-            </p>
-            <button onClick={() => openUpgrade()} className="btn h-11 shrink-0 bg-gradient-to-r from-amber-300 to-amber-500 px-6 text-[14px] text-[#3a2400] shadow-lg shadow-amber-500/20 hover:brightness-105">
-              <Lock className="size-4" /> {t.unlockAll}
-            </button>
-          </div>
+        <div className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[15px] leading-snug sm:max-w-xl">{t.proNote}</p>
+          <button onClick={() => openUpgrade()} className="btn btn-dark h-11 shrink-0 px-5 text-[14px]">
+            {t.unlockAll}
+          </button>
         </div>
       )}
 
       <div className="mt-7 grid items-start gap-6 lg:grid-cols-[210px_minmax(0,1fr)]">
         {/* year switch: a vertical list, kept in view beside the cards on wide screens */}
-        <div role="tablist" aria-label={t.year} aria-orientation="vertical" className="grid gap-1.5 rounded-[22px] bg-card p-1.5 ring-1 ring-line lg:sticky lg:top-6">
+        <div role="tablist" aria-label={t.year} aria-orientation="vertical" className="grid gap-1.5 rounded-[14px] bg-card p-1.5 ring-1 ring-line lg:sticky lg:top-6">
           {years.map((y) => {
             const on = y === year
             const n = count(y)
             return (
-              <button key={y} role="tab" aria-selected={on} onClick={() => pick(y)} className={`relative flex items-center justify-between gap-3 rounded-[16px] px-4 py-3 text-left transition ${on ? '' : 'hover:bg-cream'}`}>
-                {on && <motion.span layoutId="paper-year" className="absolute inset-0 rounded-[16px] bg-pine shadow-lg shadow-pine/20" transition={{ type: 'spring', damping: 28, stiffness: 320 }} />}
+              <button key={y} role="tab" aria-selected={on} onClick={() => pick(y)} className={`relative flex items-center justify-between gap-3 rounded-[10px] px-4 py-2.5 text-left transition ${on ? '' : 'hover:bg-cream'}`}>
+                {on && <motion.span layoutId="paper-year" className="absolute inset-0 rounded-[10px] bg-pine" transition={{ type: 'spring', damping: 28, stiffness: 320 }} />}
                 <span className={`relative font-serif text-[24px] leading-none tabular-nums ${on ? 'text-cream' : 'text-pine'}`}>{y}</span>
                 <span className={`relative rounded-full px-2.5 py-1 text-[11.5px] font-medium ${on ? 'bg-white/15 text-cream' : n ? 'bg-jg-50 text-jg-700' : 'bg-cream text-moss'}`}>{papers ? (n ? `${n} ${t.tests}` : t.soon) : '…'}</span>
               </button>
@@ -342,7 +337,7 @@ export default function ExamPapers() {
                       if (params.has('view')) setParams((p) => (p.delete('view'), p), { replace: true })
                     }}
                     aria-pressed={status === k}
-                    className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${status === k ? 'bg-jg-500 text-white' : 'bg-cream text-pine hover:bg-jg-50'}`}
+                    className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${status === k ? 'bg-pine text-cream' : 'text-moss hover:text-pine'}`}
                   >
                     {l}
                     {papers && <span className="ml-1.5 opacity-70">{n}</span>}
@@ -354,9 +349,9 @@ export default function ExamPapers() {
 
           {failed && <p className="mt-8 text-[14px] text-red-600">{t.fail}</p>}
           {!papers && (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="skeleton h-52 rounded-[24px]" />
+                <div key={i} className="skeleton h-44 rounded-[14px]" />
               ))}
             </div>
           )}
@@ -364,7 +359,7 @@ export default function ExamPapers() {
           {papers && !failed && yearEmpty && <EmptyYear t={t} year={year} next={fallback !== year && count(fallback) ? fallback : null} onPick={pick} />}
 
           {papers && !failed && !yearEmpty && list.length === 0 && (
-            <div className="mt-6 flex flex-col items-center rounded-[28px] border-2 border-dashed border-line px-6 py-12 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-[14px] border-2 border-dashed border-line px-6 py-12 text-center">
               <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
                 <PlayCircle className="size-6" />
               </span>
@@ -382,9 +377,9 @@ export default function ExamPapers() {
             </div>
           )}
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {list.map((it, i) => (
-              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked && !isFreeTest(it.rw.id)} best={best} run={s.runs?.[it.key]} delay={Math.min(i * 0.04, 0.35)} onStart={() => startItem(it)} />
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {list.map((it) => (
+              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked && !isFreeTest(it.rw.id)} best={best} run={s.runs?.[it.key]} onStart={() => startItem(it)} />
             ))}
           </div>
         </div>
@@ -400,94 +395,34 @@ export default function ExamPapers() {
 
 type Best = Map<string, { scaled: number; id: string; n: number }>
 
-function PaperCard({ it, t, lang, locked, best, run, delay, onStart }: { it: Item; t: Record<string, string>; lang: Lang; locked: boolean; best: Best; run?: SavedRun; delay: number; onStart: () => void }) {
+function PaperCard({ it, t, lang, locked, best, run, onStart }: { it: Item; t: Record<string, string>; lang: Lang; locked: boolean; best: Best; run?: SavedRun; onStart: () => void }) {
   const full = it.full
-  const math = it.type === 'MATH'
-  const Icon = full ? Layers : math ? Calculator : BookOpen
   const br = best.get(it.rw.id)
   const bm = it.math ? best.get(it.math.id) : undefined
   const b = full ? (br && bm ? { scaled: br.scaled + bm.scaled, id: br.id, n: Math.min(br.n, bm.n) } : undefined) : br
-  const reviewId = br?.id
   const mins = it.rw.minutesPerModule * it.rw.modules + (it.math ? it.math.minutesPerModule * it.math.modules + 10 : 0)
   const questions = it.rw.questions + (it.math?.questions ?? 0)
-  const label = full ? t.fullTest : math ? t.math : t.rw
-  const tone = full ? 'from-jg-50 via-white to-sky-100/70' : math ? 'from-sky-50 to-sky-100/70' : 'from-jg-50 to-jg-200/40'
-  const mode = run?.mode ?? 'exam'
   return (
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ease: [0.22, 1, 0.36, 1] }}>
-      <Tilt className="h-full">
-        <article className="card card-hover flex h-full flex-col overflow-hidden">
-          <div className={`relative h-20 overflow-hidden bg-gradient-to-br px-5 pt-4 ${tone}`}>
-            <Icon className={`absolute -bottom-5 -right-3 size-24 rotate-[-12deg] ${math ? 'text-sky-200' : 'text-jg-200'}`} strokeWidth={1.2} />
-            <div className="relative flex items-center justify-between gap-2">
-              <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11.5px] font-semibold backdrop-blur ${math ? 'text-sky-700' : 'text-jg-700'}`}>
-                <Icon className="size-3.5" /> {label}
-              </span>
-              {locked ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-2.5 py-1 text-[11px] font-bold text-[#3a2400]">
-                  <Lock className="size-3" /> {t.pro}
-                </span>
-              ) : run ? (
-                <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-white">{t.progress}</span>
-              ) : null}
-            </div>
-          </div>
-          <div className="flex flex-1 flex-col p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="font-serif text-[22px] leading-tight">
-                  {monthName(it.month, lang)} {it.year}
-                </h3>
-                {(it.ver || full) && <p className="mt-0.5 text-[13px] text-moss">{[it.ver, full ? t.rwMath : ''].filter(Boolean).join(' · ')}</p>}
-              </div>
-              {b &&
-                (full ? (
-                  <span className="rounded-full bg-jg-50 px-3 py-1.5 font-serif text-[16px] font-semibold tabular-nums text-jg-700">{b.scaled}</span>
-                ) : (
-                  <ScoreRing value={b.scaled - 200} max={600} size={48} stroke={5} color={math ? '#38bdf8' : '#c8103f'} track="#e9edf3">
-                    <span className="text-[12px] font-semibold tabular-nums">{b.scaled}</span>
-                  </ScoreRing>
-                ))}
-            </div>
-            <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-moss">
-              <Clock className="size-3.5" /> {mins} {t.min} · {questions} {t.questions}
-              {b ? ` · ${t.taken} ${b.n}×` : ''}
-            </p>
-            <div className="mt-auto flex gap-2 pt-4">
-              {locked ? (
-                <button onClick={() => openUpgrade()} className="btn h-11 flex-1 bg-gradient-to-r from-amber-300 to-amber-500 text-[14px] text-[#3a2400] hover:brightness-105">
-                  <Lock className="size-4" /> {t.unlock}
-                </button>
-              ) : run ? (
-                <>
-                  <Link to={`/app/tests/${it.key}/take?mode=${mode}&resume=1`} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                    {t.resume} <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                  </Link>
-                  <button onClick={onStart} className="btn btn-ghost h-11 px-4 text-[13px]">
-                    {t.restart}
-                  </button>
-                </>
-              ) : (
-                <button onClick={onStart} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                  {b ? (full ? t.retakeFull : t.retake) : full ? t.startFull : t.start} <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                </button>
-              )}
-              {!locked && b && reviewId && (
-                <Link to={`/app/results/${reviewId}`} className="btn btn-ghost h-11 px-4 text-[13px]">
-                  {t.review}
-                </Link>
-              )}
-            </div>
-          </div>
-        </article>
-      </Tilt>
-    </motion.div>
+    <TestCard
+      subject={full ? t.fullTest : it.type === 'MATH' ? t.math : t.rw}
+      title={`${monthName(it.month, lang)} ${it.year}`}
+      sub={[it.ver, full ? t.rwMath : ''].filter(Boolean).join(', ') || undefined}
+      meta={`${mins} ${t.min}, ${questions} ${t.questions}${b ? `, ${t.taken} ${b.n}×` : ''}`}
+      status={locked ? { text: t.pro, tone: 'pro' } : run ? { text: t.progress, tone: 'progress' } : undefined}
+      score={b?.scaled}
+      scoreOf={full ? 1600 : 800}
+      locked={locked}
+      resumeTo={run && `/app/tests/${it.key}/take?mode=${run.mode ?? 'exam'}&resume=1`}
+      reviewTo={b && br ? `/app/results/${br.id}` : undefined}
+      onStart={onStart}
+      labels={{ unlock: t.unlock, resume: t.resume, restart: t.restart, review: t.review, start: b ? (full ? t.retakeFull : t.retake) : full ? t.startFull : t.start }}
+    />
   )
 }
 
 function EmptyYear({ t, year, next, onPick }: { t: Record<string, string>; year: number; next: number | null; onPick: (y: number) => void }) {
   return (
-    <div className="mt-8 flex flex-col items-center rounded-[28px] border-2 border-dashed border-line px-6 py-12 text-center">
+    <div className="mt-8 flex flex-col items-center rounded-[14px] border-2 border-dashed border-line px-6 py-12 text-center">
       <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
         <CalendarClock className="size-6" />
       </span>

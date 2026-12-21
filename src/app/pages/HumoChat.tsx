@@ -23,7 +23,7 @@ const COPY: Record<Space, { greeting: string; title: string; sub: string; placeh
   desmos: {
     greeting: 'Send me a photo or screenshot of any SAT Math question. I read it, type it into Desmos, check every number, and show you the Desmos screen step by step.',
     title: 'Desmos Lab',
-    sub: 'Upload a question photo · Humo solves it on a real Desmos screen · only in Uzbekistan',
+    sub: 'Upload a question photo · Humo solves it on a real Desmos screen',
     placeholder: 'Add a photo, paste a screenshot, or type the question…',
   },
 }
@@ -266,7 +266,7 @@ function ChatPane({ id, initial, space }: { id: string; initial?: ChatMsg[]; spa
       </div>
       <AnimatePresence>
         {drag && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[24px] border-2 border-dashed border-[#2d70b3] bg-[#2d70b3]/10 text-[15px] font-semibold text-[#2d70b3]">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[14px] border-2 border-dashed border-[#2d70b3] bg-[#2d70b3]/10 text-[15px] font-semibold text-[#2d70b3]">
             Drop the question photo
           </motion.div>
         )}
@@ -378,7 +378,7 @@ export default function HumoChat({ space = 'humo' }: { space?: Space }) {
         <div className="flex items-center gap-3 pb-4">
           {space === 'desmos' ? <span className="grid size-11 place-items-center rounded-2xl bg-pine text-cream"><DesmosIcon className="size-6" /></span> : <img src="/brand/humo-mark.svg" alt="" className="size-11 rounded-2xl" />}
           <div className="min-w-0 flex-1">
-            <h1 className="display truncate text-[26px] leading-none">{chat?.title ?? c.title}{space === 'desmos' && <span className="ml-2 rounded-md bg-gradient-to-br from-[#f7da85] to-[#d79a22] px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wide text-[#4a3207]">New</span>}</h1>
+            <h1 className="display truncate text-[26px] leading-none">{chat?.title ?? c.title}{space === 'desmos' && <span className="ml-2 rounded-md bg-soft px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wide text-moss">New</span>}</h1>
             <p className="mt-1 hidden text-[12.5px] text-moss sm:block">{c.sub}</p>
           </div>
           <button onClick={() => setDrawer(true)} className="btn btn-ghost h-10 px-3 text-[13px] lg:hidden">
@@ -393,7 +393,7 @@ export default function HumoChat({ space = 'humo' }: { space?: Space }) {
       <AnimatePresence>
         {drawer && (
           <>
-            <motion.div className="fixed inset-0 z-40 bg-pine/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
+            <motion.div className="fixed inset-0 z-40 bg-ink/55 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
             <motion.aside initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }} className="fixed inset-y-0 left-0 z-50 w-[82%] max-w-xs bg-cream p-4 lg:hidden">
               <button onClick={() => setDrawer(false)} aria-label="Close" className="absolute right-3 top-3 rounded-full p-1.5 text-moss">
                 <X className="size-5" />

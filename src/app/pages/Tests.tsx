@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Calculator, CheckCircle2, Clock, Coffee, Crown, GraduationCap, Layers, ListChecks, Lock, PlayCircle, Timer, X, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, CheckCircle2, Coffee, GraduationCap, ListChecks, PlayCircle, Timer, X, Zap } from 'lucide-react'
 import { clearRun, isPaperRun, loadIndex, useAsync, useStore, type Mode, type SavedRun, type TestMeta } from '../store'
 import { ResumeCard, ago, answeredIn, whereIn } from '../components/ResumeCard'
-import { ScoreRing, Tilt } from '../../components/motion'
+import { TestCard } from '../components/TestCard'
 import { openUpgrade, useAccount } from '../account'
 import { isFreeTest } from '../../../shared/plans.js'
 
@@ -38,7 +38,7 @@ export function ModeSheet({ test, onClose }: { test: TestMeta; onClose: () => vo
   const run = useStore().runs?.[test.id]
   const minutes = test.minutesPerModule * test.modules
   return (
-    <motion.div className="fixed inset-0 z-50 grid place-items-end bg-pine/50 backdrop-blur-sm sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-50 grid place-items-end bg-ink/55 sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div
         role="dialog"
         aria-label={`Start ${test.name}`}
@@ -47,7 +47,7 @@ export function ModeSheet({ test, onClose }: { test: TestMeta; onClose: () => vo
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 40, opacity: 0 }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="max-h-[92svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[28px] bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-[28px] sm:p-8"
+        className="max-h-[92svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[16px] bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-[14px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -137,7 +137,7 @@ export function FullSheet({ full, onClose }: { full: FullMeta; onClose: () => vo
     { icon: Calculator, title: 'Math', line: `2 modules, ${mathMin} min each, ${full.math.questions} questions, Desmos included` },
   ]
   return (
-    <motion.div className="fixed inset-0 z-50 grid place-items-end bg-pine/50 backdrop-blur-sm sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-50 grid place-items-end bg-ink/55 sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div
         role="dialog"
         aria-label={`Start full ${full.name}`}
@@ -146,7 +146,7 @@ export function FullSheet({ full, onClose }: { full: FullMeta; onClose: () => vo
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 40, opacity: 0 }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="max-h-[92svh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] bg-card p-6 sm:rounded-[28px] sm:p-8"
+        className="max-h-[92svh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[16px] bg-card p-6 sm:rounded-[14px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -238,7 +238,7 @@ export default function Tests() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Practice tests</h1>
+          <h1 className="page-title">Practice tests</h1>
           <p className="mt-2 text-[15px] text-moss">Full Digital SAT tests built from real exam questions, collected and put together by Humo Academy teachers. Pick a test, then pick a mode.</p>
         </div>
         {data && (
@@ -259,20 +259,14 @@ export default function Tests() {
       </div>
 
       {acc.loaded && !acc.pro && data && (
-        <div className="relative mt-6 overflow-hidden rounded-[24px] bg-[#03244a] p-5 text-white sm:p-6">
-          <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#bb0937]/35 blur-3xl" />
-          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-amber-300">
-                <Crown className="size-3.5" /> Free plan
-              </p>
-              <p className="mt-1.5 text-[18px] font-semibold leading-snug">Practice Tests 1, 2 and 3 are free. Take one and get your real score.</p>
-              <p className="mt-1 text-[13.5px] text-white/70">Pro unlocks all {data.length} full-length tests, plus Humo reviewing every mistake with you.</p>
-            </div>
-            <button onClick={() => openUpgrade()} className="btn h-11 shrink-0 bg-gradient-to-r from-amber-300 to-amber-500 px-6 text-[14px] text-[#3a2400] shadow-lg shadow-amber-500/20 hover:brightness-105">
-              <Crown className="size-4" /> Unlock all tests
-            </button>
+        <div className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[16px] font-semibold">Free plan: Reading & Writing tests 1, 2 and 3</p>
+            <p className="mt-1 text-[14px] text-moss">Pro opens all {data.length} tests and lets you review every mistake with Humo.</p>
           </div>
+          <button onClick={() => openUpgrade()} className="btn btn-dark h-11 shrink-0 px-5 text-[14px]">
+            See Pro
+          </button>
         </div>
       )}
 
@@ -296,9 +290,9 @@ export default function Tests() {
 
       {error && <p className="mt-8 text-[14px] text-red-600">Couldn't load tests: {error}</p>}
       {!data && !error && (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="skeleton h-56 rounded-[24px]" />
+            <div key={i} className="skeleton h-44 rounded-[14px]" />
           ))}
         </div>
       )}
@@ -308,8 +302,8 @@ export default function Tests() {
           <p className="text-[14px] text-moss">
             The whole test in one go: Reading & Writing, a 10-minute break, then Math, like test day. {fullDone}/{fulls.length} completed.
           </p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {fulls.map((f, i) => {
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {fulls.map((f) => {
               const br = best.get(f.rw.id)
               const bm = best.get(f.math.id)
               const both = br && bm
@@ -317,75 +311,20 @@ export default function Tests() {
               const run = s.runs?.[f.id]
               const mins = f.rw.minutesPerModule * f.rw.modules + f.math.minutesPerModule * f.math.modules + BREAK_MIN
               return (
-                <motion.div key={f.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.04, 0.35), ease: [0.22, 1, 0.36, 1] }}>
-                  <article className="card card-hover flex h-full flex-col overflow-hidden">
-                    <div className="relative h-24 overflow-hidden bg-gradient-to-br from-jg-50 via-white to-sky-100/70 px-5 pt-4">
-                      <Layers className="absolute -bottom-5 -right-3 size-28 rotate-[-12deg] text-jg-200" strokeWidth={1.2} />
-                      <div className="relative flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11.5px] font-semibold text-pine backdrop-blur">
-                          <Layers className="size-3.5" /> Full test
-                        </span>
-                        {lock ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-2.5 py-1 text-[11px] font-bold text-[#3a2400]">
-                            <Lock className="size-3" /> Pro
-                          </span>
-                        ) : run ? (
-                          <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-white">In progress</span>
-                        ) : !acc.pro && isFree(f.rw) ? (
-                          <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">Free</span>
-                        ) : (
-                          !both && <span className="rounded-full bg-pine px-2.5 py-1 text-[11px] font-semibold text-cream">New</span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-serif text-[22px] leading-tight">{f.name}</h3>
-                          <p className="mt-0.5 text-[12.5px] text-moss">Reading & Writing + Math</p>
-                        </div>
-                        {both && <span className="rounded-full bg-jg-50 px-3 py-1.5 font-serif text-[16px] font-semibold tabular-nums text-jg-700">{br.scaled + bm.scaled}</span>}
-                      </div>
-                      <div className="mt-4 grid grid-cols-2 gap-2">
-                        <div className="rounded-xl bg-cream px-3 py-2.5">
-                          <p className="flex items-center gap-1 text-[11px] text-moss">
-                            <Clock className="size-3" /> Duration
-                          </p>
-                          <p className="text-[15px] font-semibold tabular-nums">{mins} min</p>
-                        </div>
-                        <div className="rounded-xl bg-cream px-3 py-2.5">
-                          <p className="text-[11px] text-moss">Questions</p>
-                          <p className="text-[15px] font-semibold tabular-nums">{f.rw.questions + f.math.questions}</p>
-                        </div>
-                      </div>
-                      <div className="mt-auto flex gap-2 pt-5">
-                        {lock ? (
-                          <button onClick={() => openUpgrade()} className="btn h-11 flex-1 bg-gradient-to-r from-amber-300 to-amber-500 text-[14px] text-[#3a2400] hover:brightness-105">
-                            <Lock className="size-4" /> Unlock with Pro
-                          </button>
-                        ) : run ? (
-                          <>
-                            <Link to={`/app/tests/${f.id}/take?mode=exam&resume=1`} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                              Resume <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                            </Link>
-                            <button onClick={() => setOpenFull(f)} className="btn btn-ghost h-11 px-4 text-[13px]">
-                              Restart
-                            </button>
-                          </>
-                        ) : (
-                          <button onClick={() => setOpenFull(f)} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                            {both ? 'Retake full test' : 'Start full test'} <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                          </button>
-                        )}
-                        {br && (
-                          <Link to={`/app/results/${br.id}`} className="btn btn-ghost h-11 px-4 text-[13px]">
-                            Review
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </motion.div>
+                <TestCard
+                  key={f.id}
+                  subject="Reading & Writing + Math"
+                  title={f.name}
+                  meta={`${mins} min, ${f.rw.questions + f.math.questions} questions`}
+                  status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(f.rw) ? { text: 'Free', tone: 'free' } : undefined}
+                  score={both ? br.scaled + bm.scaled : undefined}
+                  scoreOf={1600}
+                  locked={lock}
+                  resumeTo={run && `/app/tests/${f.id}/take?mode=exam&resume=1`}
+                  reviewTo={br && `/app/results/${br.id}`}
+                  onStart={() => setOpenFull(f)}
+                  labels={{ unlock: 'Unlock with Pro', resume: 'Resume', restart: 'Restart', review: 'Review', start: both ? 'Retake' : 'Start full test' }}
+                />
               )
             })}
           </div>
@@ -395,7 +334,7 @@ export default function Tests() {
       {filter === 'progress' && data && (
         <div className="mt-6">
           {runs.length === 0 ? (
-            <div className="flex flex-col items-center rounded-[28px] border-2 border-dashed border-line px-6 py-12 text-center">
+            <div className="flex flex-col items-center rounded-[14px] border-2 border-dashed border-line px-6 py-12 text-center">
               <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
                 <PlayCircle className="size-6" />
               </span>
@@ -406,7 +345,7 @@ export default function Tests() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {runs.map((r, i) => (
                 <ResumeCard key={r.testId} run={r} delay={Math.min(i * 0.04, 0.35)} subtitle={r.type === 'FULL' ? 'Full test' : undefined} />
               ))}
@@ -415,84 +354,26 @@ export default function Tests() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((t, i) => {
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((t) => {
           const b = best.get(t.id)
-          const Icon = t.type === 'MATH' ? Calculator : BookOpen
-          const mins = t.minutesPerModule * t.modules
+          const run = s.runs?.[t.id]
           const lock = locked(t)
           return (
-            <motion.div key={t.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.04, 0.35), ease: [0.22, 1, 0.36, 1] }}>
-              <Tilt className="h-full">
-                <article className="card card-hover flex h-full flex-col overflow-hidden">
-                  <div className={`relative h-24 overflow-hidden px-5 pt-4 ${t.type === 'MATH' ? 'bg-gradient-to-br from-sky-50 to-sky-100/70' : 'bg-gradient-to-br from-jg-50 to-jg-200/40'}`}>
-                    <Icon className={`absolute -bottom-5 -right-3 size-28 rotate-[-12deg] ${t.type === 'MATH' ? 'text-sky-200' : 'text-jg-200'}`} strokeWidth={1.2} />
-                    <div className="relative flex items-center justify-between">
-                      <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11.5px] font-semibold backdrop-blur ${t.type === 'MATH' ? 'text-sky-700' : 'text-jg-700'}`}>
-                        <Icon className="size-3.5" /> {t.type === 'MATH' ? 'Math' : 'Reading & Writing'}
-                        {t.modules > 1 && <span className="opacity-70">· Full</span>}
-                      </span>
-                      {lock ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-2.5 py-1 text-[11px] font-bold text-[#3a2400]">
-                          <Lock className="size-3" /> Pro
-                        </span>
-                      ) : !acc.pro && isFree(t) ? (
-                        <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">Free</span>
-                      ) : (
-                        !b && <span className="rounded-full bg-pine px-2.5 py-1 text-[11px] font-semibold text-cream">New</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-serif text-[22px] leading-tight">{t.name}</h3>
-                      {b && (
-                        <ScoreRing value={b.scaled - 200} max={600} size={52} stroke={5} color={t.type === 'MATH' ? '#38bdf8' : '#c8103f'} track="#e9edf3">
-                          <span className="text-[12px] font-semibold tabular-nums">{b.scaled}</span>
-                        </ScoreRing>
-                      )}
-                    </div>
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-cream px-3 py-2.5">
-                        <p className="flex items-center gap-1 text-[11px] text-moss">
-                          <Clock className="size-3" /> Duration
-                        </p>
-                        <p className="text-[15px] font-semibold tabular-nums">{mins} min</p>
-                      </div>
-                      <div className="rounded-xl bg-cream px-3 py-2.5">
-                        <p className="text-[11px] text-moss">{b ? `Taken ${b.n}×` : 'Questions'}</p>
-                        <p className="text-[15px] font-semibold tabular-nums">{t.questions}</p>
-                      </div>
-                    </div>
-                    <div className="mt-auto flex gap-2 pt-5">
-                      {lock ? (
-                        <button onClick={() => openUpgrade()} className="btn group/btn h-11 flex-1 bg-gradient-to-r from-amber-300 to-amber-500 text-[14px] text-[#3a2400] hover:brightness-105">
-                          <Lock className="size-4" /> Unlock with Pro
-                        </button>
-                      ) : s.runs?.[t.id] ? (
-                        <>
-                          <Link to={`/app/tests/${t.id}/take?mode=${s.runs[t.id].mode}&resume=1`} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                            Resume <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                          </Link>
-                          <button onClick={() => setOpen(t)} className="btn btn-ghost h-11 px-4 text-[13px]">
-                            Restart
-                          </button>
-                        </>
-                      ) : (
-                        <button onClick={() => setOpen(t)} className="btn btn-dark group/btn h-11 flex-1 text-[14px]">
-                          {b ? 'Retake' : "Let's start"} <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" />
-                        </button>
-                      )}
-                      {b && (
-                        <Link to={`/app/results/${b.id}`} className="btn btn-ghost h-11 px-4 text-[13px]">
-                          Review
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </Tilt>
-            </motion.div>
+            <TestCard
+              key={t.id}
+              subject={t.type === 'MATH' ? 'Math' : 'Reading & Writing'}
+              title={t.name}
+              meta={`${t.minutesPerModule * t.modules} min, ${t.questions} questions${b ? `, taken ${b.n}×` : ''}`}
+              status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(t) ? { text: 'Free', tone: 'free' } : undefined}
+              score={b?.scaled}
+              scoreOf={800}
+              locked={lock}
+              resumeTo={run && `/app/tests/${t.id}/take?mode=${run.mode}&resume=1`}
+              reviewTo={b && `/app/results/${b.id}`}
+              onStart={() => setOpen(t)}
+              labels={{ unlock: 'Unlock with Pro', resume: 'Resume', restart: 'Restart', review: 'Review', start: b ? 'Retake' : 'Start' }}
+            />
           )
         })}
       </div>

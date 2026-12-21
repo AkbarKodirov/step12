@@ -115,7 +115,7 @@ export function VideoPlayer({ video, startAt = 0, apiRef, onTime, onEnded }: { v
       tabIndex={0}
       onKeyDown={onKey}
       onPointerMove={poke}
-      className={`group relative aspect-video w-full overflow-hidden bg-black outline-none focus-visible:ring-4 focus-visible:ring-jg-400/50 ${full ? '' : 'rounded-[22px] shadow-[0_30px_60px_-30px_rgba(3,36,74,.6)]'} ${controlsOn ? '' : 'cursor-none'}`}
+      className={`group relative aspect-video w-full overflow-hidden bg-black outline-none focus-visible:ring-4 focus-visible:ring-jg-400/50 ${full ? '' : 'rounded-[14px] shadow-[0_30px_60px_-30px_rgba(3,36,74,.6)]'} ${controlsOn ? '' : 'cursor-none'}`}
     >
       <video
         ref={v}

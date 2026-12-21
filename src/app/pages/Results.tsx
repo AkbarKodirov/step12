@@ -59,7 +59,7 @@ function ReviewItem({ test, attempt, m, i, n, onAsk }: { test: Test; attempt: At
         {analyze ? (
           <HumoExplain testId={test.id} qKey={`${m}:${i}`} q={q} math={test.type === 'MATH'} onAsk={() => onAsk(`About question ${n}: `)} />
         ) : (
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-jg-500/20 bg-gradient-to-r from-jg-50 to-card p-3">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-cream p-3">
             <img src="/brand/humo-mark.svg" alt="" className="size-9 rounded-xl" />
             <p className="min-w-0 flex-1 text-[13px] text-moss">{ok ? 'Got it right — want the fastest method anyway?' : blank ? 'Skipped — see how to solve it.' : 'Humo can show exactly where this one went wrong.'}</p>
             <button onClick={() => setAnalyze(true)} className="inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-2 text-[13px] font-semibold text-cream hover:bg-pine-2">
@@ -91,7 +91,7 @@ function ReviewItem({ test, attempt, m, i, n, onAsk }: { test: Test; attempt: At
               const mine = a.value === String(oi)
               return (
                 <div key={oi} className={`flex items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-[14.5px] ${right ? 'border-emerald-500 bg-emerald-50' : mine ? 'border-red-400 bg-red-50' : 'border-line'}`}>
-                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${right ? 'bg-emerald-500 text-white' : mine ? 'bg-red-500 text-white' : 'border border-pine/30'}`}>{L[oi]}</span>
+                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${right ? 'bg-emerald-700 text-card' : mine ? 'bg-red-700 text-card' : 'border border-pine/30'}`}>{L[oi]}</span>
                   <span className="prose-q math-q flex-1" dangerouslySetInnerHTML={{ __html: opt }} />
                   {mine && <span className="text-[11px] font-semibold text-moss">Your answer</span>}
                   {right && !mine && <span className="text-[11px] font-semibold text-emerald-700">Correct</span>}
@@ -117,7 +117,7 @@ function FullTotal({ attempt, all }: { attempt: Attempt; all: Attempt[] }) {
   return (
     <section className="card mt-5 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
       <div>
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-moss">Full practice test</p>
+        <p className="eyebrow">Full practice test</p>
         <p className="mt-1 font-serif text-[34px] leading-none tabular-nums">
           {total} <span className="text-[14px] text-moss">of 1600</span>
         </p>
@@ -126,7 +126,7 @@ function FullTotal({ attempt, all }: { attempt: Attempt; all: Attempt[] }) {
       <div className="flex gap-2">
         {pair.map((a) => (
           <Link key={a.id} to={`/app/results/${a.id}`} replace className={`rounded-2xl px-4 py-3 text-center ${a.id === attempt.id ? 'bg-pine text-cream' : 'bg-cream hover:ring-1 hover:ring-line-strong'}`}>
-            <p className={`text-[11px] ${a.id === attempt.id ? 'text-cream/60' : 'text-moss'}`}>{a.type === 'MATH' ? 'Math' : 'Reading & Writing'}</p>
+            <p className={`text-[11px] ${a.id === attempt.id ? 'opacity-75' : 'text-moss'}`}>{a.type === 'MATH' ? 'Math' : 'Reading & Writing'}</p>
             <p className="font-serif text-[22px] tabular-nums">{a.scaled}</p>
           </Link>
         ))}
@@ -186,23 +186,22 @@ export default function Results() {
   return (
     <div>
       {/* Score header */}
-      <section className="relative overflow-hidden rounded-[28px] bg-pine p-7 text-cream sm:p-9">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-jg-500/20 blur-3xl" />
+      <section className="card relative overflow-hidden p-5 sm:p-8">
         <Confetti fire={acc >= 70 && Date.now() - attempt.finishedAt < 15000} />
         <div className="relative flex flex-wrap items-center justify-between gap-8">
           <div className="flex items-center gap-6">
-            <ScoreRing value={attempt.scaled - 200} max={600}>
+            <ScoreRing value={attempt.scaled - 200} max={600} color="#b80f3a" track="var(--color-soft)">
               <div className="text-center">
-                <CountUp to={attempt.scaled} className="display block text-[44px] leading-none" />
-                <span className="mt-1 block text-[11px] text-cream/55">of 800</span>
+                <CountUp to={attempt.scaled} className="block font-serif text-[44px] font-medium tracking-[-0.03em] leading-none" />
+                <span className="mt-1 block text-[12.5px] text-moss">of 800</span>
               </div>
             </ScoreRing>
             <div>
-              <p className="text-[13px] capitalize text-cream/55">
+              <p className="text-[13px] capitalize text-moss">
                 {attempt.testName} · {attempt.mode} mode
               </p>
-              <p className="display mt-2 text-[30px] leading-tight">{acc >= 85 ? 'Outstanding.' : acc >= 70 ? 'Strong work.' : acc >= 50 ? 'Solid base to build on.' : "Let's turn this around."}</p>
-              <p className="mt-1 text-[13px] text-cream/55">Estimated section score</p>
+              <p className="page-title mt-1">{acc >= 85 ? 'Outstanding.' : acc >= 70 ? 'Strong work.' : acc >= 50 ? 'Solid base to build on.' : "Let's turn this around."}</p>
+              <p className="mt-1 text-[13px] text-moss">Estimated section score</p>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-6 text-center">
@@ -215,21 +214,21 @@ export default function Results() {
             ).map(([v, f, l]) => (
               <div key={l}>
                 <CountUp to={v} format={f} className="font-serif text-[26px]" />
-                <p className="text-[12px] text-cream/50">{l}</p>
+                <p className="text-[12px] text-moss">{l}</p>
               </div>
             ))}
           </div>
         </div>
         <div className="relative mt-7 flex flex-wrap gap-2.5">
-          <button onClick={() => setChat({ open: true })} className="btn btn-green h-11 px-5 text-[14px]">
+          <button onClick={() => setChat({ open: true })} className="btn btn-primary h-11 px-5 text-[14px]">
             <img src="/brand/humo-mark.svg" alt="" className="size-6 rounded-md" /> Talk it through with Humo
           </button>
           {wrongN > 0 && (
-            <Link to="/app/mistakes" className="btn h-11 border border-white/15 px-5 text-[14px] text-cream hover:bg-white/[0.06]">
+            <Link to="/app/mistakes" className="btn btn-ghost h-11 px-5 text-[14px]">
               Retry my {wrongN} mistakes
             </Link>
           )}
-          <Link to="/app/tests" className="btn h-11 border border-white/15 px-5 text-[14px] text-cream hover:bg-white/[0.06]">
+          <Link to="/app/tests" className="btn btn-ghost h-11 px-5 text-[14px]">
             <RotateCcw className="size-4" /> Another test
           </Link>
         </div>
@@ -245,7 +244,7 @@ export default function Results() {
             <p className="flex items-center gap-2 text-[14px] font-semibold">
               <Target className="size-4 text-jg-600" /> Skills, weakest first
             </p>
-            <p className="text-[12px] text-moss">Fix the red ones first — that's where your next points are.</p>
+            <p className="text-[12px] text-moss">Start with the lowest ones.</p>
           </div>
           <div className="mt-4 ">
             <SkillBars stats={skills} />
@@ -263,16 +262,16 @@ export default function Results() {
               href={`#q-${a.module}-${a.index}`}
               onClick={() => setFilter('all')}
               title={a.seconds > slowLimit ? `${a.seconds}s — slow` : `${a.seconds}s`}
-              className={`relative grid size-8 place-items-center rounded-lg text-[11.5px] font-semibold tabular-nums ${a.correct ? 'bg-emerald-500 text-white' : a.value == null || a.value === '' ? 'bg-soft text-moss' : 'bg-red-500 text-white'}`}
+              className={`relative grid size-8 place-items-center rounded-lg text-[11.5px] font-semibold tabular-nums ${a.correct ? 'bg-emerald-700 text-card' : a.value == null || a.value === '' ? 'bg-soft text-moss' : 'bg-red-700 text-card'}`}
             >
               {n + 1}
-              {a.seconds > slowLimit && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-orange-500 ring-2 ring-white" />}
+              {a.seconds > slowLimit && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-orange-500 ring-2 ring-card" />}
             </a>
           ))}
         </div>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-moss">
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-emerald-500" /> Correct</span>
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-red-500" /> Wrong</span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-emerald-700" /> Correct</span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-red-700" /> Wrong</span>
           <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-soft" /> Blank</span>
           <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-orange-500" /> Over {slowLimit / 60} min{slowN ? ` (${slowN})` : ''}</span>
         </p>
@@ -280,7 +279,7 @@ export default function Results() {
 
       {/* Review */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="display text-[28px]">Review</h2>
+        <h2 className="page-title">Review</h2>
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -299,7 +298,7 @@ export default function Results() {
 
       <div className="mt-5 space-y-4">
         {!test ? (
-          <div className="skeleton h-40 rounded-[24px]" />
+          <div className="skeleton h-40 rounded-[14px]" />
         ) : items.length === 0 ? (
           <div className="card p-10 text-center text-[14px] text-moss">Nothing here.</div>
         ) : (
@@ -310,12 +309,11 @@ export default function Results() {
       {/* Floating Humo button */}
       <button
         onClick={() => setChat({ open: true })}
-        className="fixed bottom-24 right-5 z-30 flex items-center gap-2 rounded-full bg-pine py-2 pl-2 pr-4 text-[14px] font-semibold text-cream shadow-xl shadow-pine/30 transition hover:scale-[1.03] md:bottom-8"
+        className="fixed bottom-24 right-5 z-30 flex items-center gap-2 rounded-full bg-pine p-1 text-[14px] font-semibold text-cream md:bottom-8"
         aria-label="Chat with Humo about this test"
+        title="Ask Humo about this test"
       >
-        <img src="/brand/humo-mark.svg" alt="" className="size-9 rounded-full ring-2 ring-jg-500" />
-        Ask Humo
-        <MessageCircle className="size-4 opacity-70" />
+        <img src="/brand/humo-mark.svg" alt="" className="size-10 rounded-full" />
       </button>
 
       <HumoDrawer

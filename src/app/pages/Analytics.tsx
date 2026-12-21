@@ -62,9 +62,9 @@ function useTip() {
 
 function Card({ title, sub, children, className = '', right }: { title: string; sub?: string; children: React.ReactNode; className?: string; right?: React.ReactNode }) {
   return (
-    <motion.section initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className={`card p-6 ${className}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
+    <motion.section initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className={`card min-w-0 p-4 sm:p-6 ${className}`}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
           <h2 className="text-[15px] font-semibold">{title}</h2>
           {sub && <p className="mt-0.5 text-[12.5px] text-moss">{sub}</p>}
         </div>
@@ -200,7 +200,7 @@ export default function Analytics() {
   if (!s.attempts.length && !s.drills.length && !s.sessions.length && !Object.keys(s.qbank).length)
     return (
       <div>
-        <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Analytics</h1>
+        <h1 className="page-title">Analytics</h1>
         <div className="mt-6">
           <EmptyState title="Your analytics start with one test" body="Predicted score, accuracy by skill and domain, pacing, study time and your activity calendar appear after your first test or drill." action={{ to: '/app/tests', label: 'Take a practice test' }} />
         </div>
@@ -240,7 +240,7 @@ export default function Analytics() {
     return { k, n: perDay.get(k) ?? 0, future: dd > new Date() }
   })
   const maxDay = Math.max(1, ...cells.map((c) => c.n))
-  const shade = (n: number) => (n === 0 ? '#e9edf3' : ['#fadbe3', '#f3a3b6', '#e0456b', '#85082a'][Math.min(3, Math.floor((n / maxDay) * 3.999))])
+  const shade = (n: number) => (n === 0 ? 'var(--color-soft)' : ['#fadbe3', '#f3a3b6', '#e0456b', '#85082a'][Math.min(3, Math.floor((n / maxDay) * 3.999))])
 
   const summary = `Analytics (${RANGES.find((r) => r[0] === range)![1]}): ${d.total} questions, accuracy ${acc ?? '–'}%, predicted ${d.predicted ?? 'unknown'}. Weakest skills: ${d.skillList
     .slice(0, 4)
@@ -251,8 +251,8 @@ export default function Analytics() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Analytics</h1>
-          <p className="mt-2 text-[14px] text-moss">Every chart, free. From your tests, Question Bank, vocab and Desmos Lab on this device.</p>
+          <h1 className="page-title">Analytics</h1>
+          <p className="mt-2 text-[14px] text-moss">Measured from your tests, question bank, vocabulary and Desmos Lab.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl bg-card p-1 ring-1 ring-line">
@@ -272,22 +272,22 @@ export default function Analytics() {
       {/* KPI tiles */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[
-          { icon: Trophy, label: 'Predicted score', value: d.predicted, sub: `target ${s.profile.target}${d.delta != null ? ` · ${d.delta >= 0 ? '+' : ''}${d.delta} last test` : ''}`, accent: true },
+          { icon: Trophy, label: 'Estimated score', value: d.predicted, sub: `target ${s.profile.target}${d.delta != null ? ` · ${d.delta >= 0 ? '+' : ''}${d.delta} last test` : ''}`, accent: true },
           { icon: Target, label: 'Questions', value: d.total, sub: `${d.right} correct` },
-          { icon: Gauge, label: 'Accuracy', value: acc, suffix: '%', sub: 'your hit rate' },
+          { icon: Gauge, label: 'Accuracy', value: acc, suffix: '%', sub: 'of answers correct' },
           { icon: Clock, label: 'Study time', value: Math.round(d.studySec / 60), suffix: ' min', sub: `${(d.studySec / 3600).toFixed(1)} hours` },
           { icon: Flame, label: 'Streak', value: days, suffix: days === 1 ? ' day' : ' days', sub: `${s.activeDays.length} active days total` },
         ].map((k, i) => (
-          <motion.div key={k.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={`card p-4 ${k.accent ? 'bg-pine text-cream' : ''} ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`}>
-            <div className={`flex items-center gap-2 text-[12px] ${k.accent ? 'text-cream/60' : 'text-moss'}`}>
+          <motion.div key={k.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={`card p-4 ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`}>
+            <div className={`flex items-center gap-2 text-[12px] text-moss`}>
               <k.icon className="size-4" /> {k.label}
             </div>
-            <p className={`mt-2 font-serif text-[30px] leading-none tabular-nums ${k.accent ? 'text-jg-300' : ''}`}>
+            <p className={`mt-2 font-serif text-[30px] leading-none tabular-nums font-medium`}>
               {k.value == null ? '–' : <CountUp to={k.value} />}
               {k.value != null && k.suffix && <span className="font-sans text-[14px]">{k.suffix}</span>}
             </p>
-            <p className={`mt-1.5 flex items-center gap-1 text-[11.5px] ${k.accent ? 'text-cream/55' : 'text-moss'}`}>
-              {k.accent && d.delta != null && (d.delta >= 0 ? <ArrowUpRight className="size-3.5 text-jg-300" /> : <ArrowDownRight className="size-3.5 text-rose-300" />)}
+            <p className={`mt-1.5 flex items-center gap-1 text-[11.5px] text-moss`}>
+              {k.accent && d.delta != null && (d.delta >= 0 ? <ArrowUpRight className="size-3.5 text-emerald-700" /> : <ArrowDownRight className="size-3.5 text-red-700" />)}
               {k.sub}
             </p>
           </motion.div>
@@ -303,14 +303,14 @@ export default function Analytics() {
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Score trajectory">
               {[200, 400, 600, 800].map((v) => (
                 <g key={v}>
-                  <line x1={24} x2={W - 24} y1={yOf(v)} y2={yOf(v)} stroke="#e9edf3" />
-                  <text x={0} y={yOf(v) + 4} fontSize={10} fill="#7d8a84">
+                  <line x1={24} x2={W - 24} y1={yOf(v)} y2={yOf(v)} stroke="var(--color-line)" />
+                  <text x={0} y={yOf(v) + 4} fontSize={10} fill="var(--color-moss)">
                     {v}
                   </text>
                 </g>
               ))}
-              <line x1={24} x2={W - 24} y1={yOf(sectionTarget)} y2={yOf(sectionTarget)} stroke="#0b1d36" strokeDasharray="5 5" opacity={0.5} />
-              <text x={W - 24} y={yOf(sectionTarget) - 5} fontSize={10} fill="#0b1d36" textAnchor="end">
+              <line x1={24} x2={W - 24} y1={yOf(sectionTarget)} y2={yOf(sectionTarget)} stroke="var(--color-pine)" strokeDasharray="5 5" opacity={0.5} />
+              <text x={W - 24} y={yOf(sectionTarget) - 5} fontSize={10} fill="var(--color-pine)" textAnchor="end">
                 target {Math.round(sectionTarget)}
               </text>
               {(['EBRW', 'MATH'] as const).map((type) => {
@@ -469,7 +469,7 @@ export default function Analytics() {
               <div key={label} className="mb-5 last:mb-0">
                 <div className="flex items-baseline justify-between text-[13px]">
                   <span className="font-medium">{label}</span>
-                  <span className={`tabular-nums ${x.avg != null && x.avg > target ? 'text-rose-600' : 'text-moss'}`}>
+                  <span className={`tabular-nums ${x.avg != null && x.avg > target ? 'text-rose-700' : 'text-moss'}`}>
                     {x.avg == null ? 'no data' : `${x.avg}s avg`} {x.avg != null && (x.avg > target ? `· ${x.avg - target}s too slow` : '· on pace')}
                   </span>
                 </div>

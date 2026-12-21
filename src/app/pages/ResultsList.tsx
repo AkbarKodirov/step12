@@ -9,7 +9,7 @@ export default function ResultsList() {
   const chart = s.attempts.slice(-12)
   return (
     <div>
-      <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">My results</h1>
+      <h1 className="page-title">My results</h1>
       <p className="mt-2 text-[15px] text-moss">Every test you finish, with Humo's review.</p>
 
       {chart.length > 1 && (
@@ -23,7 +23,7 @@ export default function ResultsList() {
                   initial={{ height: 0 }}
                   animate={{ height: `${Math.max(((a.scaled - 200) / 600) * 100, 4)}%` }}
                   transition={{ delay: 0.15 + i * 0.05, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className={`w-full max-w-10 rounded-t-lg ${a.type === 'MATH' ? 'bg-sky-400' : 'bg-jg-500'} group-hover:opacity-80`}
+                  className={`w-full max-w-10 rounded-t-lg ${a.type === 'MATH' ? 'bg-[#2d70b3]' : 'bg-jg-500'} group-hover:opacity-80`}
                 />
               </Link>
             ))}
@@ -33,7 +33,7 @@ export default function ResultsList() {
               <span className="size-2.5 rounded-sm bg-jg-500" /> Reading & Writing
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-sm bg-sky-400" /> Math
+              <span className="size-2.5 rounded-sm bg-[#2d70b3]" /> Math
             </span>
           </div>
         </section>

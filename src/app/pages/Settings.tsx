@@ -130,7 +130,7 @@ export default function Settings() {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="flex items-end justify-between">
-        <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Settings</h1>
+        <h1 className="page-title">Settings</h1>
         <AnimatePresence>
           {saved && (
             <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-1.5 rounded-full bg-jg-50 px-3 py-1 text-[12.5px] font-medium text-jg-700">
@@ -153,24 +153,21 @@ export default function Settings() {
           {tab === 'account' && (
             <>
         <section className="card overflow-hidden">
-          <div className="relative h-24 bg-gradient-to-r from-[#0b1d36] via-[#85082a] to-[#c8103f]">
-            <img src="/enso.png" alt="" className="absolute -bottom-6 right-4 h-28 opacity-40" />
-          </div>
-          <div className="px-6 pb-6">
-            <div className="relative -mt-10 flex flex-wrap items-start gap-4">
-              <span className="rounded-full ring-4 ring-card">
-                <Avatar size="size-20" />
+          <div className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <span>
+                <Avatar size="size-14" />
               </span>
-              <div className="mt-12 min-w-0 flex-1">
+              <div className="min-w-[11rem] flex-1">
                 <p className="text-[20px] font-semibold">{user?.name}</p>
                 <p className="truncate text-[13px] text-moss">{user?.email}</p>
               </div>
               {acc.pro ? (
-                <button onClick={() => openUpgrade()} className="mt-14 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-3 py-1 text-[12px] font-bold text-[#3a2400]">
+                <button onClick={() => openUpgrade()} className="inline-flex min-h-10 items-center gap-1 rounded-[10px] bg-pine px-3 py-1 text-[12px] font-bold text-cream">
                   <Crown className="size-3.5" /> Humo Pro{acc.plan.until ? ` · until ${new Date(acc.plan.until).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : ''}
                 </button>
               ) : (
-                <button onClick={() => openUpgrade()} className="mt-14 inline-flex items-center gap-1 rounded-full bg-jg-50 px-3 py-1 text-[12px] font-semibold text-jg-700">
+                <button onClick={() => openUpgrade()} className="inline-flex min-h-10 items-center gap-1 rounded-[10px] bg-jg-50 px-3 py-1 text-[12px] font-semibold text-jg-700">
                   Free plan · <Crown className="size-3.5" /> Upgrade to Pro
                 </button>
               )}
@@ -277,7 +274,7 @@ export default function Settings() {
             ).map(([k, l, Icon]) => {
               const on = s.settings.theme === k
               return (
-                <motion.button key={k} whileTap={{ scale: 0.97 }} onClick={() => set({ theme: k })} className={`overflow-hidden rounded-2xl border-2 text-left transition ${on ? 'border-jg-500 shadow-[0_0_0_4px_rgb(72_174_79/.15)]' : 'border-line hover:border-line-strong'}`}>
+                <motion.button key={k} whileTap={{ scale: 0.97 }} onClick={() => set({ theme: k })} className={`overflow-hidden rounded-2xl border-2 text-left transition ${on ? 'border-jg-500 ' : 'border-line hover:border-line-strong'}`}>
                   <div className={`relative h-20 ${k === 'dark' ? 'bg-[#070f1c]' : k === 'light' ? 'bg-[#f6f7fb]' : 'bg-gradient-to-r from-[#f6f7fb] from-50% to-[#070f1c] to-50%'}`}>
                     <span className="absolute inset-y-2 left-2 w-5 rounded-md bg-[#0b1d36]" />
                     <span className={`absolute left-9 right-3 top-3 h-5 rounded-md ${k === 'dark' ? 'bg-[#0e1a2c]' : 'bg-[#ffffff]'} ring-1 ring-black/5`} />

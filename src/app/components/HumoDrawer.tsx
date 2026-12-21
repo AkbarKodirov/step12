@@ -47,7 +47,7 @@ function ReplyActions({ msg, onRetry }: { msg: ChatMsg; onRetry?: () => void }) 
     <div className="mt-1.5 flex items-center gap-1 pl-9 text-[12px] text-moss">
       {msg.error ? (
         onRetry && !msg.limit && (
-          <button onClick={onRetry} className="inline-flex items-center gap-1.5 rounded-full bg-jg-500 px-3 py-1 font-semibold text-white hover:bg-jg-600">
+          <button onClick={onRetry} className="inline-flex items-center gap-1.5 rounded-full bg-jg-500 px-3 py-1 font-semibold text-white hover:bg-[#a80a33]">
             <RotateCcw className="size-3.5" /> Try again
           </button>
         )
@@ -204,7 +204,7 @@ export function HumoDrawer({ open, onClose, context, greeting, suggestions, pref
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="fixed inset-0 z-40 bg-pine/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="fixed inset-0 z-40 bg-ink/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside
             role="dialog"
             aria-label="Chat with Humo"

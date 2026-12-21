@@ -94,7 +94,7 @@ export default function Feedback() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-8">
-      <h1 className="text-[26px] font-semibold tracking-tight">{t.title}</h1>
+      <h1 className="page-title">{t.title}</h1>
       <p className="mt-1 text-[14px] text-moss">{t.sub}</p>
       <div className="card mt-6 p-5 sm:p-6">
         {state === 'done' ? (

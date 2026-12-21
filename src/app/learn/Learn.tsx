@@ -48,9 +48,9 @@ function LessonCard({ c, l, s }: { c: Course; l: FullLesson; s: State }) {
   const { locked, guard } = useLessonLock()
   return (
     <Link to={`/app/learn/${c.id}/${l.id}`} onClick={guard} className="card card-hover group flex flex-col overflow-hidden">
-      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-navy to-navy-2">
+      <div className="relative aspect-video overflow-hidden bg-navy">
         {locked && (
-          <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-2.5 py-1 text-[11px] font-bold text-[#3a2400]">
+          <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-pine px-2.5 py-1 text-[11px] font-bold text-cream">
             <Lock className="size-3" /> Pro
           </span>
         )}
@@ -71,7 +71,6 @@ function LessonCard({ c, l, s }: { c: Course; l: FullLesson; s: State }) {
           </>
         ) : (
           <div className="absolute inset-0 grid place-items-center p-4 text-center text-white">
-            <div className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-full bg-jg-500/25 blur-2xl" />
             <div className="relative">
               <b className="block text-[16px] font-extrabold leading-tight tracking-tight">{l.title.split(':')[0].replace(/ \(.*\)$/, '')}</b>
               <small className="mt-1 block text-[11.5px] text-white/70">{soon ?? (l.desmos ? 'Lesson with Live Desmos' : 'Read-through lesson')}</small>
@@ -80,7 +79,7 @@ function LessonCard({ c, l, s }: { c: Course; l: FullLesson; s: State }) {
         )}
       </div>
       <div className="grid gap-1.5 px-3.5 pb-4 pt-3">
-        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-jg-500">{moduleName(l.module, lang)}</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-jg-600">{moduleName(l.module, lang)}</span>
         <h3 className="text-[15px] font-bold leading-snug">{l.title}</h3>
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-moss">
           {v ? <span>{left != null ? `▶ ${left} min left` : `▶ Video · ${Math.round(v.duration / 60)} min`}</span> : <span>{l.min} min read</span>}
@@ -94,7 +93,7 @@ function LessonCard({ c, l, s }: { c: Course; l: FullLesson; s: State }) {
               <Check className="size-3" /> Done
             </span>
           ) : v ? (
-            <span className="rounded-md bg-jg-50 px-1.5 py-0.5 text-[11px] font-bold text-jg-500">Mastery Check</span>
+            <span className="rounded-md bg-jg-50 px-1.5 py-0.5 text-[11px] font-bold text-jg-600">Mastery Check</span>
           ) : null}
         </div>
       </div>
@@ -124,7 +123,7 @@ export function CoursePage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative grid gap-7 overflow-hidden rounded-[28px] bg-[radial-gradient(120%_90%_at_85%_10%,#5a1230_0%,rgba(90,18,48,0)_55%),linear-gradient(135deg,#03244a_0%,#061a35_100%)] p-6 text-white sm:p-9 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+      <section className="relative grid gap-7 overflow-hidden rounded-[14px] bg-navy p-6 text-white sm:p-9 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <div className="relative min-w-0">
           <div className="flex flex-wrap gap-2">
             {p.videos > 0 && (
@@ -155,7 +154,7 @@ export function CoursePage() {
           </div>
           <div className="mt-6 max-w-md">
             <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
-              <motion.div initial={{ width: 0 }} animate={{ width: `${(p.done / p.total) * 100}%` }} className="h-full rounded-full bg-gradient-to-r from-[#ff5c83] to-white" />
+              <motion.div initial={{ width: 0 }} animate={{ width: `${(p.done / p.total) * 100}%` }} className="h-full rounded-full bg-white" />
             </div>
             <p className="mt-2 flex justify-between gap-3 text-[12.5px] text-white/70">
               <span>
@@ -165,7 +164,7 @@ export function CoursePage() {
             </p>
           </div>
         </div>
-        <Link to={`/app/learn/${c.id}/${next.id}`} onClick={guard} className="group relative block aspect-video max-w-full overflow-hidden rounded-[20px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10 lg:-rotate-[1.2deg]">
+        <Link to={`/app/learn/${c.id}/${next.id}`} onClick={guard} className="group relative block aspect-video max-w-full overflow-hidden rounded-[14px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10 lg:-rotate-[1.2deg]">
           {fv ? (
             <>
               <img src={posterSrc(fv)} alt={`${next.title} video lesson`} className="size-full object-cover" />
@@ -435,7 +434,7 @@ export function LessonPage() {
         </Link>
         <div className="mt-4">{header}</div>
         {c.id === 'rw' && VIDEO_SOON[l.id] && (
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-jg-50 px-3 py-1 text-[12.5px] font-semibold text-jg-500">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-jg-50 px-3 py-1 text-[12.5px] font-semibold text-jg-600">
             <PlayCircle className="size-4" /> {VIDEO_SOON[l.id]}
           </p>
         )}
@@ -465,7 +464,7 @@ export function LessonPage() {
                   <li key={x.id}>
                     {sep && x.part !== 'Intro' && <p className="px-2.5 pb-0.5 pt-2.5 text-[10.5px] font-bold uppercase tracking-[0.07em] text-moss">{x.part}</p>}
                     <button onClick={() => (window.innerWidth < 1024 ? rewatch(x.id) : player.current?.seek(x.t, true))} className={`grid w-full grid-cols-[44px_1fr_auto] items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] ${now ? 'bg-jg-50 font-semibold text-jg-500' : 'hover:bg-cream'}`}>
-                      <time className={`text-[12.5px] tabular-nums ${now ? 'text-jg-500' : 'text-moss'}`}>{fmtTime(x.t)}</time>
+                      <time className={`text-[12.5px] tabular-nums ${now ? 'text-jg-600' : 'text-moss'}`}>{fmtTime(x.t)}</time>
                       <span className={seen && !now ? 'text-moss' : ''}>{x.title}</span>
                       <span className="text-[12px]">{now ? <Play className="size-3 fill-current" /> : seen ? <Check className="size-3.5 text-emerald-600" /> : null}</span>
                     </button>
@@ -538,11 +537,11 @@ export function LessonPage() {
 
           {next && (
             <Link to={`/app/learn/${c.id}/${next.id}`} className="card card-hover grid grid-cols-[110px_1fr] items-center gap-3 p-3">
-              <div className="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-br from-navy to-navy-2">
+              <div className="relative aspect-video overflow-hidden rounded-xl bg-navy">
                 {nextV ? <img src={posterSrc(nextV)} alt="" className="size-full object-cover" /> : <span className="absolute inset-0 grid place-items-center px-2 text-center text-[11.5px] font-bold text-white">{next.title.split(':')[0].replace(/ \(.*\)$/, '')}</span>}
               </div>
               <p className="min-w-0 text-[12.5px] text-moss">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-jg-500">Up next</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-jg-600">Up next</span>
                 <b className="block text-[14px] leading-snug text-pine">{next.title}</b>
                 {nextV ? `${Math.round(nextV.duration / 60)} min video` : `${next.min} min read`}
               </p>

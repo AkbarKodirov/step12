@@ -56,7 +56,7 @@ export function HumoExplain({ testId, qKey, q, compact = false, onAsk, math = fa
   }, [testId, qKey, q, token, n])
 
   return (
-    <div className={`flex gap-3 rounded-2xl border border-jg-500/25 bg-gradient-to-b from-jg-50 to-card ${compact ? 'p-3.5' : 'p-4 sm:p-5'}`}>
+    <div className={`flex gap-3 rounded-2xl border border-jg-500/25 bg-card ${compact ? 'p-3.5' : 'p-4 sm:p-5'}`}>
       <img src="/brand/humo-mark.svg" alt="" className="size-9 shrink-0 rounded-xl" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">

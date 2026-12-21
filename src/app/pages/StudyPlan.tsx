@@ -94,7 +94,6 @@ function AskHumoPlan({ plan }: { plan: WeekPlan }) {
   }
   return (
     <div className="card relative overflow-hidden p-5">
-      <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-jg-400/15 blur-3xl" />
       <div className="relative flex items-center gap-3">
         <img src="/brand/humo-mark.svg" alt="" className="size-10 rounded-xl" />
         <div>
@@ -222,7 +221,7 @@ export default function StudyPlan() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Study plan</h1>
+          <h1 className="page-title">Study plan</h1>
           <p className="mt-2 text-[15px] text-moss">
             {weeksLeft != null ? `${weeksLeft} week${weeksLeft === 1 ? '' : 's'} until your SAT · ` : ''}
             {Math.round(minutes / 6) / 10} hours a week · target {s.profile.target}
@@ -285,7 +284,7 @@ export default function StudyPlan() {
             </span>
           </div>
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-cream">
-            <motion.div className="h-full rounded-full bg-gradient-to-r from-jg-700 to-jg-400" animate={{ width: `${all.length ? (done / all.length) * 100 : 0}%` }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+            <motion.div className="h-full rounded-full bg-jg-500" animate={{ width: `${all.length ? (done / all.length) * 100 : 0}%` }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11.5px] text-moss">
             {(Object.keys(KINDS) as PlanKind[])
@@ -334,7 +333,7 @@ export default function StudyPlan() {
           const isToday = date === today()
           const allDone = tasks.length > 0 && tasks.every((t) => s.planDone[`${date}:${t.id}`])
           return (
-            <motion.section layout key={date} className={`card p-4 transition-shadow ${isToday ? 'ring-2 ring-jg-500' : ''} ${allDone ? 'bg-gradient-to-b from-jg-50 to-card' : ''}`}>
+            <motion.section layout key={date} className={`card p-4 transition-shadow ${isToday ? 'ring-2 ring-jg-500' : ''} ${allDone ? 'bg-card' : ''}`}>
               <p className="flex items-center justify-between text-[13px]">
                 <span className="font-semibold">{d.toLocaleDateString(undefined, { weekday: 'long' })}</span>
                 <span className={isToday ? 'rounded-full bg-jg-500 px-2 py-0.5 text-[11px] font-semibold text-white' : 'text-moss'}>{isToday ? 'Today' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
