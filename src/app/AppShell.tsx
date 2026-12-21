@@ -279,7 +279,7 @@ export default function AppShell() {
     )
 
   const navLink = ({ isActive }: { isActive: boolean }) =>
-    `relative flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] transition-colors ${isActive ? 'bg-soft font-semibold text-pine' : 'font-medium text-moss hover:bg-soft hover:text-pine'}`
+    `relative flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14px] transition-colors ${isActive ? 'bg-soft font-semibold text-pine' : 'font-medium text-moss hover:bg-soft hover:text-pine'}`
 
   return (
     <div className="app-ui min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
@@ -293,7 +293,7 @@ export default function AppShell() {
             SAT
           </span>
         </Link>
-        <nav className="mt-5 flex-1 space-y-5 overflow-y-auto pr-1">
+        <nav className="mt-4 flex-1 space-y-4 overflow-y-auto pb-6 pr-1 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
           {GROUPS.map((g, i) => (
             <div key={i}>
               {g.label && <p className="eyebrow mb-1 px-3">{g.label}</p>}

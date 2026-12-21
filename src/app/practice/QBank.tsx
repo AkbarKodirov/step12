@@ -268,7 +268,7 @@ export function QBankSection() {
                         </span>
                       </span>
                       <span className="flex items-center justify-end gap-1.5 text-[13px] tabular-nums">
-                        {st.acc != null && <span className={`size-2 rounded-full ${st.acc >= 85 ? 'bg-jg-500' : st.acc >= 60 ? 'bg-amber-400' : 'bg-rose-500'}`} />}
+                        {st.acc != null && <span className={`size-2 rounded-full ${st.acc >= 85 ? 'bg-emerald-500' : st.acc >= 60 ? 'bg-amber-400' : 'bg-rose-500'}`} />}
                         {st.acc == null ? <span className="text-moss">–</span> : `${st.acc}%`}
                       </span>
                     </motion.div>

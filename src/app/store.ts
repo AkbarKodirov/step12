@@ -209,9 +209,9 @@ const OLD_PREFIXES = ['step12.progress.', 'jamals.progress.']
 const oldRaw = (id: string) => OLD_PREFIXES.reduce<string | null>((r, p) => r ?? localStorage.getItem(p + id), null)
 
 function hydrate(saved: Partial<State> | null): State {
-  // returning students who already used the app skip onboarding
+  // returning students who already used the app skip onboarding; progress saved before themes existed keeps following the device
   return saved
-    ? { ...initial, onboarded: !!(saved.attempts?.length || saved.drills?.length || saved.chats?.length || saved.plan), ...saved, highlights: {}, settings: { ...initial.settings, ...saved.settings }, profile: { ...initial.profile, ...saved.profile } }  // highlights are session-only now (src/app/highlights.ts): old saved ones are dropped
+    ? { ...initial, onboarded: !!(saved.attempts?.length || saved.drills?.length || saved.chats?.length || saved.plan), ...saved, highlights: {}, settings: { ...initial.settings, theme: 'system', ...saved.settings }, profile: { ...initial.profile, ...saved.profile } }  // highlights are session-only now (src/app/highlights.ts): old saved ones are dropped
     : initial
 }
 

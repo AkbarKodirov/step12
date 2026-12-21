@@ -151,14 +151,14 @@ export default function Home() {
                 <HumoScene layout="compact" bg="#0b1d36" />
               </Suspense>
             </div>
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1d36] to-transparent px-4 pb-3 pt-8 text-[12.5px] text-cream/80">Humo, your tutor — ask anything</span>
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1d36] to-transparent px-4 pb-3 pt-8 text-[12.5px] text-cream/80">Humo, your tutor</span>
           </Link>
         )}
       </section>
 
       {/* Plan + goal */}
       <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="card p-5 sm:p-6">
+        <div className="card self-start p-5 sm:p-6">
           <div className="flex items-baseline justify-between">
             <h2 className="section-title">Today's plan</h2>
             <Link to="/app/plan" className="text-[13px] font-medium text-jg-600 hover:text-jg-700">
