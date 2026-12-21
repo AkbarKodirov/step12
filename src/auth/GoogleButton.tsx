@@ -18,8 +18,8 @@ export function GoogleG({ className = 'size-[18px]' }: { className?: string }) {
 }
 
 const base =
-  'group inline-flex items-center justify-center gap-3 rounded-full bg-cream font-medium text-ink transition hover:bg-white active:scale-[0.98] disabled:opacity-60'
-const sizes = { md: 'h-11 px-5 text-sm', lg: 'h-13 px-7 text-[15px]' }
+  'group inline-flex items-center justify-center gap-3 rounded-[10px] border border-line-strong bg-white font-medium text-pine transition-colors hover:border-pine disabled:opacity-60'
+const sizes = { md: 'h-11 px-5 text-sm', lg: 'h-13 px-7 text-[16px]' }
 
 /** In-app browsers (Telegram, Instagram, Facebook…) are blocked by Google sign-in. */
 export const inAppBrowser = () => /Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)|MicroMessenger|TikTok/i.test(navigator.userAgent)
@@ -142,7 +142,7 @@ function LiveButton({ size = 'lg', className = '', label = 'Continue with Google
         <GoogleG />
         {busy ? 'Opening Google…' : label}
       </button>
-      {error && <p className={`text-xs ${inAppBrowser() ? "text-white/70" : "text-red-300"}`}>{error}</p>}
+      {error && <p role="alert" className={`text-[14px] ${inAppBrowser() ? 'text-moss' : 'text-red-800'}`}>{error}</p>}
     </div>
   )
 }
