@@ -523,7 +523,7 @@ export default function Runner() {
           </div>
         </div>
       )
-    return <Session key={sig} items={items} rush={rush} back={back} start={p.get('start') ? Number(p.get('start')) || 0 : undefined} resume={!rush && (p.get('status') || 'all') === 'all' && !p.get('set')} />
+    return <Session key={sig} items={items} rush={rush} back={back} start={p.get('start') ? Number(p.get('start')) || 0 : undefined} resume={!rush && (p.get('status') || 'all') === 'all' && (!p.get('set') || p.has('resume'))} />
   }, [items, rush, back, sig])
   return content
 }

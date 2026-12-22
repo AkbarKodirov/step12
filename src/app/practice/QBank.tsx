@@ -39,6 +39,7 @@ export function QBankHome() {
   const m = stats('MATH')
   const tries = Object.values(s.qbank)
   const acc = tries.length ? Math.round((tries.filter((x) => x.correct).length / tries.length) * 100) : null
+  const module2 = (bank ?? []).filter((b) => b.set === 'desmos').length
   const openMistakes = s.mistakes.filter((x) => !x.cleared)
   const account = useAccount()
   const freePlan = account.loaded && !account.pro
@@ -110,7 +111,7 @@ export function QBankHome() {
         {[
           { icon: X, t: 'Retry my mistakes', d: `${openMistakes.length} waiting — they leave once you get them right`, to: openMistakes.length ? `/app/practice/run?keys=${openMistakes.slice(-40).map((x) => x.key).join(',')}` : null },
           { icon: Target, t: weakest ? `Weakest: ${weakest}` : 'Your weakest skill', d: weakest ? '10 unsolved questions on the skill costing you most' : 'Answer a few questions and Humo finds it', to: weakest ? `/app/practice/run?skills=${encodeURIComponent(weakest)}&status=unsolved&order=random&n=10` : null },
-          { icon: Sigma, t: 'Module 2', d: 'Guaranteed hard Module 2 questions for any exam, with full Desmos walkthroughs', to: '/app/practice/run?set=desmos&status=unsolved&order=random&n=10', pro: true },
+          { icon: Sigma, t: 'Module 2', d: `${module2 ? `All ${module2} guaranteed` : 'Guaranteed'} hard Module 2 questions for any exam, with full Desmos walkthroughs`, to: '/app/practice/run?set=desmos&resume=1', pro: true },
           { icon: Shuffle, t: 'Random 10, mixed', d: 'Both sections, unsolved, like a mini module', to: '/app/practice/run?status=unsolved&order=random&n=10' },
         ].map(({ icon: Icon, t, d, to, pro }: { icon: typeof Sigma; t: string; d: string; to: string | null; pro?: boolean }) => (
           <li key={t}>
