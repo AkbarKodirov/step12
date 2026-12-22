@@ -2,13 +2,13 @@ import { KINDS } from '../plan'
 import { hello, timeGreeting } from '../greetings'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import { BookMarked, CheckCircle2, ChevronRight, NotebookPen, Pencil, Play, Target, Trophy } from 'lucide-react'
 import { BlitzIcon, DesmosIcon } from '../icons'
 import { useAuth } from '../../lib/auth'
 import { setStore, today, useStore } from '../store'
 import { WORDS } from '../../data/vocab'
 import { DailyQuestion } from '../components/DailyQuestion'
-import { Stars } from '../../auth/NightScene'
 import { Mascot } from '../../brand/Mascot'
 import { CountUp } from '../../components/motion'
 
@@ -27,28 +27,47 @@ function useWide() {
   return wide
 }
 
+/** One digit of the countdown: the old one rolls down and out while the new one rolls in from above. */
+function Digit({ d }: { d: string }) {
+  return (
+    <span className="relative inline-block h-[1.2em] w-[0.66em] overflow-hidden">
+      <AnimatePresence initial={false}>
+        <motion.span key={d} className="absolute inset-0 grid place-items-center" initial={{ y: '-100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '100%', opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+          {d}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  )
+}
+
 function Countdown({ date }: { date: string | null }) {
   const [now, setNow] = useState(Date.now())
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30_000)
+    const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
   }, [])
-  const diff = date ? Math.max(0, new Date(date + 'T08:00:00').getTime() - now) : 0
-  const d = Math.floor(diff / 86400000)
-  const h = Math.floor((diff % 86400000) / 3600000)
-  const m = Math.floor((diff % 3600000) / 60000)
+  const left = date ? Math.max(0, Math.floor((new Date(date + 'T08:00:00').getTime() - now) / 1000)) : 0
+  const units: [number, string][] = [
+    [Math.floor(left / 86400), 'days'],
+    [Math.floor((left % 86400) / 3600), 'hours'],
+    [Math.floor((left % 3600) / 60), 'mins'],
+    [left % 60, 'secs'],
+  ]
   return (
-    <div className="grid grid-cols-3 gap-2">
-      {[
-        [d, 'days'],
-        [h, 'hours'],
-        [m, 'mins'],
-      ].map(([v, l]) => (
-        <div key={l as string} className="rounded-[14px] bg-soft py-3 text-center">
-          <p className="font-display font-semibold text-[26px] leading-none tabular-nums">{String(v).padStart(2, '0')}</p>
-          <p className="mt-1.5 text-[11.5px] text-moss">{l}</p>
-        </div>
-      ))}
+    <div role="timer" aria-label={units.slice(0, 3).map(([v, l]) => `${v} ${l}`).join(', ')} className="grid grid-cols-4 gap-2">
+      {units.map(([v, l]) => {
+        const digits = String(v).padStart(2, '0')
+        return (
+          <div key={l} aria-hidden className={`rounded-[14px] py-3 text-center ${l === 'secs' ? 'bg-jg-50 text-jg-700' : 'bg-soft'}`}>
+            <p className="flex justify-center font-display text-[24px] font-semibold leading-none sm:text-[26px]">
+              {[...digits].map((d, i) => (
+                <Digit key={digits.length - i} d={d} />
+              ))}
+            </p>
+            <p className={`mt-1 text-[11.5px] ${l === 'secs' ? '' : 'text-moss'}`}>{l}</p>
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -76,6 +95,29 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
         </button>
       )}
       <p className="mt-1.5 text-[13px] text-moss">{label}</p>
+    </div>
+  )
+}
+
+/** One sky over the whole greeting bar: [x %, y %, size px, brightness]. Fixed, so it looks the same on every visit. */
+const SKY = Array.from({ length: 150 }, (_, i) => {
+  const at = (n: number) => (Math.sin((i + 1) * n) * 43758.5453) % 1
+  const [x, y, size, glow] = [12.9898, 78.233, 37.719, 93.989].map((n) => Math.abs(at(n)))
+  return { x: x * 100, y: y * 100, size: 1 + size ** 3 * 2.2, glow: 0.3 + glow * 0.6 }
+})
+const SPARKS = [[33, 14, 11], [53, 76, 14], [56, 24, 9], [64, 84, 10], [94, 16, 12], [97, 72, 9]]
+
+function Sky() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {SKY.map((s, i) => (
+        <span key={i} className={`absolute rounded-full bg-[#fff6e0] ${i >= 90 ? 'max-sm:hidden' : ''} ${i % 4 ? '' : 'ns-twinkle'}`} style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, opacity: s.glow, animationDelay: `${-(i % 11) * 0.7}s` }} />
+      ))}
+      {SPARKS.map(([x, y, size], i) => (
+        <svg key={x} viewBox="0 0 20 20" className="ns-twinkle absolute max-sm:hidden" style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${-i * 0.9}s` }}>
+          <path d="M10 0c.8 6 3.2 9 10 10-6.8 1-9.2 4-10 10-.8-6-3.2-9-10-10 6.8-1 9.2-4 10-10Z" fill={i % 2 ? '#ffd1dc' : '#fff6e0'} />
+        </svg>
+      ))}
     </div>
   )
 }
@@ -131,10 +173,17 @@ export default function Home() {
 
   return (
     <div className="space-y-8">
-      {/* Header: today's main action, with Humo as a compact tutor card beside it */}
-      <section className="relative grid items-stretch overflow-hidden rounded-[18px] bg-[#0b1d36] text-white lg:grid-cols-[1fr_21rem]">
-        <Stars />
-        <div className="relative p-6 pr-28 sm:p-8 sm:pr-40 lg:pr-8">
+      {/* Header: today's main action over one continuous sky, with Humo glowing on the right */}
+      <section className="relative overflow-hidden rounded-[18px] bg-[#0b1d36] text-white lg:min-h-[15rem]">
+        {wide && (
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <Suspense fallback={null}>
+              <HumoScene layout="banner" bg="#0b1d36" />
+            </Suspense>
+          </div>
+        )}
+        <Sky />
+        <div className="relative p-6 pr-28 sm:p-8 sm:pr-40 lg:pr-[42%]">
           {!wide && <Mascot pose="hello" className="absolute bottom-3 right-3 size-24 sm:size-32" />}
           <p className="text-[13px] font-medium text-white/75">{greet}</p>
           <h1 className="page-title mt-1.5 max-w-2xl !text-white">{greeting}</h1>
@@ -150,13 +199,8 @@ export default function Home() {
           </div>
         </div>
         {wide && (
-          <Link to="/app/humo" aria-label="Ask Humo" className="theme-light relative block h-44 overflow-hidden bg-[#0b1d36] text-cream lg:h-auto lg:min-h-[10.5rem]">
-            <div className="pointer-events-none absolute inset-0">
-              <Suspense fallback={null}>
-                <HumoScene layout="compact" bg="#0b1d36" />
-              </Suspense>
-            </div>
-            <span className="absolute inset-x-0 bottom-0 px-4 pb-3 text-[12.5px] text-cream/80">Humo, your tutor</span>
+          <Link to="/app/humo" aria-label="Ask Humo, your tutor" className="absolute inset-y-0 right-0 flex w-[42%] items-end justify-end px-6 pb-4 text-[12.5px] text-white/80 hover:text-white">
+            Humo, your tutor
           </Link>
         )}
       </section>
