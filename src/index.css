@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./landing/home.css";
 
 /* Humo AI brand — navy + crimson */
 @theme {

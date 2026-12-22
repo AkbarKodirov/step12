@@ -1,214 +1,74 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Menu, X } from 'lucide-react'
-import { HumoLogo } from '../brand/HumoLogo'
+import { ArrowDown, ArrowRight, BookOpen, Check, ChevronRight, Globe2, Pause, Play, Sparkles, Target, Timer } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
+import { MobileMenu } from './MobileMenu'
 import { useAuth } from '../lib/auth'
-import { NightCity } from '../auth/NightScene'
-import { Mascot } from '../brand/Mascot'
-import { DemoQuestion } from './DemoQuestion'
-import { Closing, Faq, Footer } from './Closing'
-import { LangSwitch } from './LangSwitch'
-import { Plans } from './Plans'
+import { TryHumo } from './TryHumo'
+import { Features } from './Features'
+import { Faq } from './Sections'
+import { Pricing } from './Pricing'
 import { Results } from './results/Results'
-import { RESULTS } from './results/data'
-import { Tutor, Workflow } from './Workflow'
-import { useLang } from './i18n'
+import { LANGS, setLang, useLang, type Lang } from './i18n'
 
-const T = {
-  en: {
-    how: 'How it works',
-    results: 'Results',
-    pricing: 'Pricing',
-    schools: 'For schools',
-    faq: 'Questions',
-    open: 'Open app',
-    login: 'Log in',
-    start: 'Start free',
-    menu: 'Menu',
-    skip: 'Skip to content',
-    h1: 'Find the exact step that costs you SAT points.',
-    lead: 'Digital SAT practice with Humo, an AI tutor that shows where your thinking went wrong and explains it in Uzbek, Russian or English.',
-    free: 'Free to start. No card needed.',
-  },
-  ru: {
-    how: 'Как это работает',
-    results: 'Результаты',
-    pricing: 'Цены',
-    schools: 'Для школ',
-    faq: 'Вопросы',
-    open: 'Открыть',
-    login: 'Войти',
-    start: 'Начать бесплатно',
-    menu: 'Меню',
-    skip: 'К содержанию',
-    h1: 'Найдите шаг, на котором вы теряете баллы SAT.',
-    lead: 'Практика Digital SAT с Humo: ИИ-репетитор показывает, где вы ошиблись, и объясняет это на русском, узбекском или английском.',
-    free: 'Начать можно бесплатно. Карта не нужна.',
-  },
-  uz: {
-    how: 'Qanday ishlaydi',
-    results: 'Natijalar',
-    pricing: 'Narxlar',
-    schools: 'Maktablar uchun',
-    faq: 'Savollar',
-    open: 'Ochish',
-    login: 'Kirish',
-    start: 'Bepul boshlash',
-    menu: 'Menyu',
-    skip: 'Asosiy qismga o‘tish',
-    h1: 'SAT’da ball yo‘qotayotgan qadamingizni toping.',
-    lead: 'Humo bilan Digital SAT mashqlari: AI ustoz qayerda xato qilganingizni ko‘rsatadi va uni o‘zbek, rus yoki ingliz tilida tushuntiradi.',
-    free: 'Boshlash bepul. Karta kerak emas.',
-  },
-}
+const copy = {
+  en: { nav: ['How it works', 'Practice', 'Student stories', 'Pricing'], login: 'Log in', start: 'Start free', open: 'Open app', eyebrow: 'A LITTLE PRACTICE. A BIG NEXT CHAPTER.', title: ['Your next chapter', 'starts with', 'one question.'], lead: 'More than a right answer. Understand your mistakes, find your rhythm, and get ready for the Digital SAT—with Humo by your side.', try: 'Try a question', free: 'Free to start. No card needed.', meet: 'Meet Humo', tutor: 'Your AI study companion', hint: 'Let’s figure it out together.', scene: 'A glimpse of studying with Humo', loop: 'LESS GUESSWORK. MORE “I GET IT.”', loopTitle: 'A better way to get better.', loopLead: 'Not another endless to-do list. A clear next step, every time you sit down to study.', steps: ['Find your starting point', 'Make the tricky part click', 'Come back a little stronger'], bodies: ['Take a timed practice test. See where you are and what needs your attention.', 'Practise by topic. Ask Humo to explain the step you missed—in your language.', 'Review your mistakes and follow your progress. Small sessions, with a purpose.'], end: 'Big ambitions.', end2: 'One small first step.', endLead: 'You don’t have to have it all figured out. Just start with a question.', langs: 'English · O‘zbekcha · Русский' },
+  ru: { nav: ['Как это работает', 'Практика', 'Истории учеников', 'Цены'], login: 'Войти', start: 'Начать бесплатно', open: 'Открыть', eyebrow: 'НЕМНОГО ПРАКТИКИ. НОВАЯ ГЛАВА.', title: ['Ваша новая глава', 'начинается', 'с одного вопроса.'], lead: 'Больше, чем правильный ответ. Поймите свои ошибки и подготовьтесь к Digital SAT вместе с Humo.', try: 'Попробовать вопрос', free: 'Начать бесплатно. Без карты.', meet: 'Знакомьтесь: Humo', tutor: 'Ваш ИИ-помощник в учёбе', hint: 'Давайте разберёмся вместе.', scene: 'Пример занятий с Humo', loop: 'МЕНЬШЕ ДОГАДОК. БОЛЬШЕ ПОНИМАНИЯ.', loopTitle: 'Становиться лучше — проще.', loopLead: 'Не бесконечный список задач, а понятный следующий шаг.', steps: ['Найдите отправную точку', 'Разберитесь в сложном', 'Вернитесь сильнее'], bodies: ['Пройдите тест на время и узнайте, над чем работать.', 'Практикуйтесь по темам. Попросите Humo объяснить ошибку на вашем языке.', 'Повторяйте ошибки и следите за прогрессом.'], end: 'Большие цели.', end2: 'Один первый шаг.', endLead: 'Не нужно знать всё заранее. Начните с вопроса.', langs: 'English · O‘zbekcha · Русский' },
+  uz: { nav: ['Qanday ishlaydi', 'Mashq', 'O‘quvchilar hikoyalari', 'Narxlar'], login: 'Kirish', start: 'Bepul boshlash', open: 'Ochish', eyebrow: 'OZGINA MASHQ. KATTA YANGI SAHIFA.', title: ['Yangi sahifangiz', 'bitta savoldan', 'boshlanadi.'], lead: 'Faqat to‘g‘ri javob emas. Xatolaringizni tushuning va Humo bilan Digital SAT imtihoniga tayyorlaning.', try: 'Savolni sinab ko‘rish', free: 'Bepul boshlash. Karta kerak emas.', meet: 'Humo bilan tanishing', tutor: 'AI o‘quv hamrohingiz', hint: 'Keling, birga tushunib olamiz.', scene: 'Humo bilan mashq namunasi', loop: 'KAMROQ TAXMIN. KO‘PROQ TUSHUNISH.', loopTitle: 'Yaxshilanishning yaxshiroq yo‘li.', loopLead: 'Cheksiz vazifalar emas. Har safar aniq keyingi qadam.', steps: ['Boshlang‘ich nuqtani toping', 'Qiyin joyini tushunib oling', 'Yanada kuchliroq qayting'], bodies: ['Vaqtli test ishlang va qaysi mavzular ustida ishlashni biling.', 'Mavzular bo‘yicha mashq qiling. Humodan xatoni o‘z tilingizda tushuntirishni so‘rang.', 'Xatolarni takrorlang va natijalaringizni kuzating.'], end: 'Katta maqsadlar.', end2: 'Bitta kichik qadam.', endLead: 'Hammasini oldindan bilish shart emas. Bitta savoldan boshlang.', langs: 'English · O‘zbekcha · Русский' },
+} satisfies Record<Lang, unknown>
+const hrefs = ['#how-it-works', '#try', '#results', '#pricing']
 
 export function Logo() {
-  return <HumoLogo className="h-8" />
+  return <span className="home-logo"><img src="/brand/humo-mark.svg" width="36" height="36" alt="" /><span>humo<span className="home-logo-dot">.</span></span><span className="home-logo-label">SAT PREP</span></span>
 }
 
-/** The menu link of the section now on screen, such as "#results". */
-function useCurrentSection() {
-  const [id, setId] = useState('')
-  useEffect(() => {
-    const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setId(`#${e.target.id}`)), { rootMargin: '-35% 0px -60% 0px' })
-    document.querySelectorAll('#main > section, #schools').forEach((el) => seen.observe(el))
-    return () => seen.disconnect()
-  }, [])
-  return id
+function Languages() {
+  const l = useLang()
+  return <div className="home-languages" role="group" aria-label="Language"><Globe2 size={14} aria-hidden="true" />{LANGS.map(({ id, label }) => <button key={id} aria-pressed={l === id} onClick={() => setLang(id)}>{label}</button>)}</div>
 }
 
 function Nav() {
+  const l = useLang()
+  const t = copy[l]
   const { user } = useAuth()
-  const t = T[useLang()]
-  const [open, setOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      setOpen(false)
-      menuButton.current?.focus()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-  const here = useCurrentSection()
-  const links = [
-    ['#how', t.how],
-    ...(RESULTS.length ? [['#results', t.results]] : []),
-    ['#pricing', t.pricing],
-    ['#schools', t.schools],
-    ['#faq', t.faq],
-  ]
-  return (
-    <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-[78rem] rounded-[20px] bg-card shadow-[0_10px_34px_-10px_rgb(3_10_24/0.45)]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:bg-card focus:px-3 focus:py-2">
-        {t.skip}
-      </a>
-      <div className="flex h-16 items-center justify-between gap-3 pl-4 pr-3">
-        <Link to="/" className="shrink-0">
-          <Logo />
-        </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 text-[14.5px] font-medium lg:flex">
-          {links.map(([href, label]) => (
-            <a key={href} href={href} aria-current={here === href ? 'true' : undefined} className={`rounded-[11px] px-3.5 py-2 transition-colors ${here === href ? 'bg-jg-50 text-jg-600' : 'text-moss hover:bg-soft hover:text-pine'}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <LangSwitch />
-          {user ? (
-            <Link to="/app" className="btn btn-dark h-10 px-4 text-[14px]">
-              {t.open}
-            </Link>
-          ) : (
-            <>
-              <Link to="/login" className="btn hidden h-10 px-3.5 text-[14px] hover:bg-soft sm:inline-flex">
-                {t.login}
-              </Link>
-              <Link to="/signup" className="btn btn-primary hidden h-10 px-4 text-[14px] sm:inline-flex">
-                {t.start}
-              </Link>
-            </>
-          )}
-          <button ref={menuButton} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu" aria-label={t.menu} className="grid size-11 place-items-center rounded-[10px] lg:hidden">
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav id="site-menu" aria-label={t.menu} className="absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[20px] bg-card shadow-[0_20px_44px_-12px_rgb(3_10_24/0.5)] lg:hidden">
-          <div className="p-3 pb-4">
-            {links.map(([href, label]) => (
-              <a key={href} href={href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-[12px] px-3.5 text-[16px] font-medium hover:bg-soft">
-                {label}
-                <ArrowRight className="size-4 text-moss" />
-              </a>
-            ))}
-            {!user && (
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
-                <Link to="/login" className="btn btn-ghost h-12 text-[15px]">
-                  {t.login}
-                </Link>
-                <Link to="/signup" className="btn btn-primary h-12 text-[15px]">
-                  {t.start}
-                </Link>
-              </div>
-            )}
-          </div>
-        </nav>
-      )}
-    </header>
-  )
+  return <header className="home-header"><div className="home-nav">
+    <Link to="/" aria-label="Humo Prep home"><Logo /></Link>
+    <nav className="home-desktop-links" aria-label="Main navigation">{t.nav.map((label, i) => <a href={hrefs[i]} key={label}>{label}</a>)}</nav>
+    <div className="home-nav-actions"><div className="home-desktop-language"><Languages /></div><Link className="home-login" to={user ? '/app' : '/login'}>{user ? t.open : t.login}</Link><Link to={user ? '/app' : '/signup'} className="home-button home-button-small">{user ? t.open : t.start}<ArrowRight size={15} /></Link>
+    <MobileMenu>{(close) => <><nav aria-label="Mobile navigation">{t.nav.map((label, i) => <a href={hrefs[i]} key={label} onClick={close}>{label}<ChevronRight size={18} /></a>)}<Link to={user ? '/app' : '/login'}>{user ? t.open : t.login}<ArrowRight size={18} /></Link></nav><Languages /></>}</MobileMenu>
+    </div></div></header>
 }
 
-function Hero() {
-  const { user } = useAuth()
-  const t = T[useLang()]
-  return (
-    <section className="night-sky night-hero relative -mt-[4.75rem] pt-[4.75rem] text-white">
-      <NightCity className="absolute inset-0" />
-      <div className="page-shell relative grid gap-9 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] lg:gap-16 lg:pt-20">
-      <div>
-        <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.3rem)] font-bold leading-[1.03] tracking-[-0.04em] text-balance">{t.h1}</h1>
-        <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-white/85 sm:text-[18px]">{t.lead}</p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link to={user ? '/app' : '/signup'} className="btn btn-primary h-14 px-7 text-[17px]">
-            {user ? t.open : t.start}
-            <ArrowRight className="size-5" strokeWidth={2.4} />
-          </Link>
-          {!user && <p className="text-[14px] text-white/80">{t.free}</p>}
-        </div>
-      </div>
-      {/* Humo sits on the edge of the question card */}
-      <div className="relative mt-14 self-start text-pine lg:mt-10">
-        <Mascot pose="thinking" className="absolute -top-[5.6rem] right-5 size-28 sm:right-8" />
-        <DemoQuestion />
-      </div>
-      </div>
-    </section>
-  )
+function StudyScene() {
+  const l = useLang()
+  const t = copy[l]
+  const reduced = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const stage = useRef<HTMLDivElement>(null)
+  const active = !reduced && !paused
+  return <div className={`home-scene ${active ? 'is-moving' : ''}`} ref={stage} role="group" aria-label={t.scene}
+    onPointerMove={(e) => { if (!active || e.pointerType !== 'mouse' || !stage.current) return; const r = e.currentTarget.getBoundingClientRect(); stage.current.style.setProperty('--tilt-x', `${(e.clientY - r.top - r.height / 2) / 65}deg`); stage.current.style.setProperty('--tilt-y', `${(e.clientX - r.left - r.width / 2) / 55}deg`) }}
+    onPointerLeave={() => { stage.current?.style.setProperty('--tilt-x', '0deg'); stage.current?.style.setProperty('--tilt-y', '0deg') }}>
+    <div className="home-scene-world" aria-hidden="true"><div className="home-orbit home-orbit-one" /><div className="home-orbit home-orbit-two" /><span className="home-star home-star-one">✦</span><span className="home-star home-star-two">✧</span><span className="home-star home-star-three">+</span>
+    <div className="home-scene-platform" /><img className="home-mascot" src="/brand/mascot/hello.png" width="512" height="512" fetchPriority="high" alt="" />
+    <div className="home-floating home-floating-question"><span className="home-mini-label"><BookOpen size={13} />DIGITAL SAT · MATH</span><p>3(x − 2) = 2x + 5</p><div className="home-mini-options"><span>A &nbsp; −1</span><span>B &nbsp; 7</span><span className="selected"><Check size={12} /> C &nbsp; 11</span></div><span className="home-sample">Sample practice question</span></div>
+    <div className="home-floating home-floating-hint"><span className="home-hint-icon"><Sparkles size={18} /></span><div><strong>{t.hint}</strong><span>3x − 6 = 2x + 5 → x = 11</span></div></div>
+    <div className="home-floating home-floating-focus"><Timer size={19} /><div><strong>One focused session</strong><span>One step closer.</span></div></div>
+    </div><div className="home-scene-caption"><span><span className="home-status-dot" />{t.meet} <span className="home-caption-separator">/</span> {t.tutor}</span><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play animation' : 'Pause animation'} aria-pressed={paused} disabled={!!reduced}>{active ? <Pause size={14} /> : <Play size={14} />}</button></div>
+  </div>
 }
 
 export default function Landing() {
   const l = useLang()
-  useEffect(() => {
-    document.documentElement.lang = l
-  }, [l])
-  return (
-    <div className="paper min-h-svh bg-cream text-pine">
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Results />
-        <Workflow />
-        <Tutor />
-        <Plans />
-        <Faq />
-        <Closing />
-      </main>
-      <Footer />
-    </div>
-  )
+  const t = copy[l]
+  useEffect(() => { document.documentElement.lang = l }, [l])
+  return <div className="modern-home"><a className="home-skip" href="#main">Skip to content</a><Nav /><main id="main">
+    <section className="home-hero home-shell"><div className="home-hero-copy"><p className="home-eyebrow"><span />{t.eyebrow}</p><h1>{t.title[0]}<br />{t.title[1]}<br /><em>{t.title[2]}</em></h1><p className="home-lead">{t.lead}</p><div className="home-hero-actions"><Link to="/signup" className="home-button">{t.start}<ArrowRight size={18} /></Link><a className="home-text-link" href="#try">{t.try}<ArrowDown size={16} /></a></div><p className="home-free"><Check size={13} />{t.free}</p></div><StudyScene /></section>
+    <div className="home-capabilities home-shell"><span>DIGITAL SAT, MADE PERSONAL</span><div><BookOpen size={17} />Topic-by-topic practice</div><div><Timer size={17} />Timed mock tests</div><div><Sparkles size={17} />AI explanations</div><div><Globe2 size={17} />{t.langs}</div></div>
+    <section id="how-it-works" className="home-workflow home-shell"><div className="home-section-top"><div><p className="home-eyebrow">{t.loop}</p><h2>{t.loopTitle}</h2></div><p>{t.loopLead}</p></div><div className="home-steps">{t.steps.map((title, i) => { const Icon = [Target, Sparkles, BookOpen][i]; return <article key={title}><div className="home-step-head"><span>0{i + 1}</span>{Icon && <Icon size={24} />}</div><h3>{title}</h3><p>{t.bodies[i]}</p><a href={i === 1 ? '#try' : '#features'} aria-label={title}><ArrowRight size={20} /></a></article> })}</div></section>
+    <div className="home-existing-section"><TryHumo /><Features /></div>
+    <div className="home-results-section"><Results /></div>
+    <div className="home-existing-section"><Pricing /><Faq /></div>
+    <section className="home-final home-shell"><div><p className="home-eyebrow">YOUR NEXT CHAPTER</p><h2>{t.end}<br /><em>{t.end2}</em></h2><p>{t.endLead}</p><Link className="home-button" to="/signup">{t.start}<ArrowRight size={18} /></Link></div><img src="/brand/mascot/reading.png" alt="Humo reading a book" loading="lazy" width="512" height="512" /></section>
+    </main><footer className="home-footer home-shell"><Link to="/" aria-label="Humo Prep home"><Logo /></Link><p>Independent SAT preparation. Not affiliated with the College Board.</p><div><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="#main">Back to top ↑</a></div></footer></div>
 }

@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { GoogleButton, inAppBrowser, openInRealBrowser } from './GoogleButton'
 import { GOOGLE_CLIENT_ID, useAuth } from '../lib/auth'
 import { NightScene } from './NightScene'
-import { Logo } from '../landing/Landing'
+import { HumoLogo } from '../brand/HumoLogo'
 
 function copyText(text: string) {
   try {
@@ -97,7 +97,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
     <div className="paper grid min-h-svh grid-rows-[auto_1fr] lg:grid-rows-1 bg-cream text-pine lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <main className="flex flex-col px-4 py-6 sm:px-10">
         <Link to="/" className="self-start">
-          <Logo />
+          <HumoLogo className="h-8" />
         </Link>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <h1 className="headline">{banner}</h1>

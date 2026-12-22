@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Logo } from '../landing/Landing'
+import { HumoLogo } from '../brand/HumoLogo'
 
 const UPDATED = 'October 17, 2026'
 
@@ -129,7 +129,7 @@ export default function Legal({ page }: { page: 'privacy' | 'terms' }) {
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
           <Link to="/">
-            <Logo />
+            <HumoLogo className="h-8" />
           </Link>
           <Link to={isPrivacy ? '/terms' : '/privacy'} className="py-2 text-[14.5px] text-moss hover:text-pine">
             {isPrivacy ? 'Terms of Service' : 'Privacy Policy'}
