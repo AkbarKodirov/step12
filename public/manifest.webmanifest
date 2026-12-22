@@ -8,8 +8,8 @@
   "background_color": "#050e19",
   "theme_color": "#050e19",
   "icons": [
-    { "src": "/humo-mark.png", "sizes": "256x256", "type": "image/png" },
-    { "src": "/humo-mark-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/humo-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/humo-mark.png?v=humo4", "sizes": "256x256", "type": "image/png" },
+    { "src": "/humo-mark-512.png?v=humo4", "sizes": "512x512", "type": "image/png" },
+    { "src": "/humo-maskable.png?v=humo4", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
