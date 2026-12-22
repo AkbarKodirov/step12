@@ -292,7 +292,7 @@ export default function Tests() {
       {!data && !error && (
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="skeleton h-44 rounded-[14px]" />
+            <div key={i} className="skeleton h-64 rounded-[18px]" />
           ))}
         </div>
       )}
@@ -303,7 +303,7 @@ export default function Tests() {
             The whole test in one go: Reading & Writing, a 10-minute break, then Math, like test day. {fullDone}/{fulls.length} completed.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {fulls.map((f) => {
+            {fulls.map((f, i) => {
               const br = best.get(f.rw.id)
               const bm = best.get(f.math.id)
               const both = br && bm
@@ -313,12 +313,15 @@ export default function Tests() {
               return (
                 <TestCard
                   key={f.id}
-                  subject="Reading & Writing + Math"
+                  kind="FULL"
+                  delay={Math.min(i * 0.04, 0.35)}
+                  subject="Full test"
                   title={f.name}
-                  meta={`${mins} min, ${f.rw.questions + f.math.questions} questions`}
-                  status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(f.rw) ? { text: 'Free', tone: 'free' } : undefined}
+                  sub="Reading & Writing + Math"
+                  minutes={`${mins} min`}
+                  questions={`${f.rw.questions + f.math.questions} questions`}
+                  status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(f.rw) ? { text: 'Free', tone: 'free' } : !both ? { text: 'New', tone: 'new' } : undefined}
                   score={both ? br.scaled + bm.scaled : undefined}
-                  scoreOf={1600}
                   locked={lock}
                   resumeTo={run && `/app/tests/${f.id}/take?mode=exam&resume=1`}
                   reviewTo={br && `/app/results/${br.id}`}
@@ -355,19 +358,22 @@ export default function Tests() {
       )}
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((t) => {
+        {list.map((t, i) => {
           const b = best.get(t.id)
           const run = s.runs?.[t.id]
           const lock = locked(t)
           return (
             <TestCard
               key={t.id}
+              kind={t.type === 'MATH' ? 'MATH' : 'EBRW'}
+              delay={Math.min(i * 0.04, 0.35)}
               subject={t.type === 'MATH' ? 'Math' : 'Reading & Writing'}
               title={t.name}
-              meta={`${t.minutesPerModule * t.modules} min, ${t.questions} questions${b ? `, taken ${b.n}×` : ''}`}
-              status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(t) ? { text: 'Free', tone: 'free' } : undefined}
+              minutes={`${t.minutesPerModule * t.modules} min`}
+              questions={`${t.questions} questions`}
+              taken={b && `taken ${b.n}×`}
+              status={lock ? { text: 'Pro', tone: 'pro' } : run ? { text: 'In progress', tone: 'progress' } : !acc.pro && isFree(t) ? { text: 'Free', tone: 'free' } : !b ? { text: 'New', tone: 'new' } : undefined}
               score={b?.scaled}
-              scoreOf={800}
               locked={lock}
               resumeTo={run && `/app/tests/${t.id}/take?mode=${run.mode}&resume=1`}
               reviewTo={b && `/app/results/${b.id}`}

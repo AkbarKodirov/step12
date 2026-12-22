@@ -351,7 +351,7 @@ export default function ExamPapers() {
           {!papers && (
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="skeleton h-44 rounded-[14px]" />
+                <div key={i} className="skeleton h-64 rounded-[18px]" />
               ))}
             </div>
           )}
@@ -378,8 +378,8 @@ export default function ExamPapers() {
           )}
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {list.map((it) => (
-              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked && !isFreeTest(it.rw.id)} best={best} run={s.runs?.[it.key]} onStart={() => startItem(it)} />
+            {list.map((it, i) => (
+              <PaperCard key={it.key} it={it} t={t} lang={lang} locked={locked && !isFreeTest(it.rw.id)} best={best} run={s.runs?.[it.key]} delay={Math.min(i * 0.04, 0.35)} onStart={() => startItem(it)} />
             ))}
           </div>
         </div>
@@ -395,7 +395,7 @@ export default function ExamPapers() {
 
 type Best = Map<string, { scaled: number; id: string; n: number }>
 
-function PaperCard({ it, t, lang, locked, best, run, onStart }: { it: Item; t: Record<string, string>; lang: Lang; locked: boolean; best: Best; run?: SavedRun; onStart: () => void }) {
+function PaperCard({ it, t, lang, locked, best, run, delay, onStart }: { it: Item; t: Record<string, string>; lang: Lang; locked: boolean; best: Best; run?: SavedRun; delay: number; onStart: () => void }) {
   const full = it.full
   const br = best.get(it.rw.id)
   const bm = it.math ? best.get(it.math.id) : undefined
@@ -404,13 +404,16 @@ function PaperCard({ it, t, lang, locked, best, run, onStart }: { it: Item; t: R
   const questions = it.rw.questions + (it.math?.questions ?? 0)
   return (
     <TestCard
+      kind={it.type}
+      delay={delay}
       subject={full ? t.fullTest : it.type === 'MATH' ? t.math : t.rw}
       title={`${monthName(it.month, lang)} ${it.year}`}
       sub={[it.ver, full ? t.rwMath : ''].filter(Boolean).join(', ') || undefined}
-      meta={`${mins} ${t.min}, ${questions} ${t.questions}${b ? `, ${t.taken} ${b.n}×` : ''}`}
+      minutes={`${mins} ${t.min}`}
+      questions={`${questions} ${t.questions}`}
+      taken={b && `${t.taken} ${b.n}×`}
       status={locked ? { text: t.pro, tone: 'pro' } : run ? { text: t.progress, tone: 'progress' } : undefined}
       score={b?.scaled}
-      scoreOf={full ? 1600 : 800}
       locked={locked}
       resumeTo={run && `/app/tests/${it.key}/take?mode=${run.mode ?? 'exam'}&resume=1`}
       reviewTo={b && br ? `/app/results/${br.id}` : undefined}
