@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /** Fixed star positions (x, y, radius, delay) so the sky never changes between renders. */
-const STARS = Array.from({ length: 58 }, (_, i) => {
+export const STARS = Array.from({ length: 58 }, (_, i) => {
   const r = (n: number) => {
     const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453
     return v - Math.floor(v)
@@ -43,7 +43,7 @@ function Minaret({ x, top }: { x: number; top: number }) {
 }
 
 /** Portal, domes and minarets. It stands on y = 650 and is centred on x = 350. */
-function City() {
+export function City() {
   return (
     <>
       <Minaret x={196} top={408} />
