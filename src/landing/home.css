@@ -148,10 +148,10 @@
 .score-promise { margin-top:16px; font-size:10px; color:color-mix(in oklab,var(--home-paper) 50%,transparent); }
 @media(max-width:767px) { .score-map { padding-block:38px; }.score-map-heading { display:block; }.score-map h2 { font-size:39px; letter-spacing:-1.8px; }.score-map-heading > p { margin-top:15px; }.score-scale { height:auto; margin:28px 0 20px; display:flex; gap:10px; overflow-x:auto; padding:3px 1px 8px; scroll-snap-type:x mandatory; }.score-scale-line,.score-tick { display:none; }.score-pin,.score-pin.low { position:static; transform:none; flex:0 0 auto; scroll-snap-align:start; border:1px solid color-mix(in oklab,var(--home-paper) 18%,transparent); border-radius:99px; padding:4px 13px 4px 4px; display:flex; align-items:center; gap:8px; }.score-pin::after { display:none; }.score-pin span { width:34px; height:34px; box-shadow:none; }.score-pin.active { border-color:var(--home-crimson); }.score-story { display:block; padding:24px; }.score-monogram { width:56px; height:56px; font-size:20px; }.score-story h3 { font-size:20px; }.score-story-total { border:0; padding:26px 0; }.score-story-total strong { font-size:82px; letter-spacing:-4px; }.score-sections { grid-template-columns:1fr; gap:18px; }.score-story blockquote { font-size:19px; margin:28px 0; }.score-story-footer { display:grid; }.score-report-status { white-space:normal; } }
 
-.score-proof { grid-column:1/-1; display:grid; grid-template-columns:1fr 220px; align-items:center; gap:35px; border-top:1px solid color-mix(in oklab,var(--home-paper) 14%,transparent); padding-top:25px; }
+.score-proof { grid-column:1/-1; display:grid; grid-template-columns:1fr 300px; align-items:center; gap:35px; border-top:1px solid color-mix(in oklab,var(--home-paper) 14%,transparent); padding-top:25px; }
 .score-proof-label { display:flex; align-items:center; gap:8px; font-size:11px; text-transform:uppercase; letter-spacing:1.1px; color:var(--home-blush); }
 .score-proof p { margin:13px 0 20px; font-size:12px; max-width:330px; color:color-mix(in oklab,var(--home-paper) 65%,transparent); }
-.score-proof > img { width:220px; height:180px; object-fit:cover; object-position:top; border-radius:8px; transform:rotate(3deg); border:6px solid var(--home-paper); box-shadow:0 15px 30px -15px var(--home-ink); }
+.score-proof > img { width:300px; height:auto; max-height:260px; object-fit:contain; background:var(--home-paper); border-radius:8px; transform:rotate(3deg); border:6px solid var(--home-paper); box-shadow:0 15px 30px -15px var(--home-ink); }
 .score-report-button { display:inline-flex; align-items:center; gap:18px; border-radius:7px; background:var(--home-paper); color:var(--home-ink); padding:12px 17px; font-size:12px; font-weight:600; cursor:pointer; }
 .score-report-button:hover { background:var(--home-blush); }
 .score-report-dialog { background:var(--home-paper); color:var(--home-ink); width:calc(100vw - 28px); max-width:850px; max-height:92vh; overflow:auto; border:1px solid var(--home-line); border-radius:15px; }
@@ -159,7 +159,7 @@
 .score-report-page { max-height:65vh; overflow:auto; border:1px solid var(--home-line); background:var(--home-surface); border-radius:6px; }
 .score-report-page img { width:100%; height:auto; }
 .score-report-download { display:flex; justify-content:center; align-items:center; gap:12px; background:var(--home-crimson); color:var(--home-paper); padding:12px; font-size:13px; border-radius:7px; }
-@media(max-width:767px) { .score-proof { display:grid; grid-template-columns:1fr; gap:25px; margin-top:24px; }.score-proof > img { width:100%; height:230px; transform:rotate(1deg); }.score-report-dialog { padding:20px; }.score-report-page { max-height:62vh; } }
+@media(max-width:767px) { .score-proof { display:grid; grid-template-columns:1fr; gap:25px; margin-top:24px; }.score-proof > img { width:100%; height:auto; max-height:300px; transform:rotate(1deg); }.score-report-dialog { padding:20px; }.score-report-page { max-height:62vh; } }
 
 /* Dialogs on the homepage: the phone menu and the score report. */
 .home-dialog::backdrop { background:oklch(0 0 0 / .8); }
