@@ -7,6 +7,7 @@ import { HumoExplain } from '../components/HumoExplain'
 import { Highlightable } from '../components/Highlightable'
 import { clearHighlights } from '../highlights'
 import { RichText } from '../components/RichText'
+import { Figure, figureOf } from '../components/Figure'
 import { ReferenceSheet } from '../components/ReferenceSheet'
 import { askHumo, questionPayload } from '../humo'
 import { useAuth } from '../../lib/auth'
@@ -16,9 +17,10 @@ const LETTERS = ['A', 'B', 'C', 'D']
 export function QuestionBody({ q, className = '' }: { q: TestQuestion; className?: string }) {
   // Question text is authored by Humo AI and bundled with the app: HTML (line breaks, tables) is rendered, and a figure image is shown above the text.
   const html = /<[a-z][^>]*>/i.test(q.question)
+  const figure = figureOf(q).question
   return (
     <div className={className}>
-      {q.image && <img src={q.image} alt="Figure for this question" className="mb-4 max-h-[420px] w-full rounded-lg border border-line bg-white object-contain" />}
+      {figure && <Figure src={figure} />}
       {html ? (
         <div className="prose-q math-q whitespace-pre-wrap text-[16.5px] font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: q.question }} />
       ) : (
@@ -360,7 +362,8 @@ function Runner({ test, mode, resume }: { test: Test; mode: Mode; resume: SavedR
   const mm = String(Math.max(0, Math.floor(left / 60))).padStart(2, '0')
   const ss = String(Math.max(0, left % 60)).padStart(2, '0')
   const answeredCount = answers[mod].filter((x) => x.value != null && x.value !== '').length
-  const hasPassage = !!q.passage
+  const passageFigure = figureOf(q).passage
+  const hasPassage = !!q.passage || !!passageFigure
 
   const locked = mode === 'practice' && a.checked
   const sectionLabel = section === 'MATH' ? 'Math' : 'Reading and Writing'
@@ -517,7 +520,8 @@ function Runner({ test, mode, resume }: { test: Test; mode: Mode; resume: SavedR
           <div className={`mx-auto grid h-full ${hasPassage ? 'max-w-7xl lg:grid-cols-2' : 'max-w-3xl'}`}>
             {hasPassage && (
               <motion.section key={`p-${mod}-${idx}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} className="border-b border-line px-5 py-8 sm:px-10 lg:max-h-[calc(100svh-8.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r">
-                {isRW ? <Highlightable html={q.passage!} storeKey={`${test.id}:${mod}:${idx}:p`} enabled={annotate} className="prose-q font-serif text-[17px] leading-[1.75] text-pine" /> : <Passage html={q.passage!} />}
+                {passageFigure && <Figure src={passageFigure} />}
+                {q.passage && (isRW ? <Highlightable html={q.passage} storeKey={`${test.id}:${mod}:${idx}:p`} enabled={annotate} className="prose-q font-serif text-[17px] leading-[1.75] text-pine" /> : <Passage html={q.passage} />)}
               </motion.section>
             )}
             <motion.section key={`${mod}-${idx}`} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }} className="px-5 py-8 sm:px-10 lg:max-h-[calc(100svh-8.5rem)] lg:overflow-y-auto">

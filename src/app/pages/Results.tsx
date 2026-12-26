@@ -6,6 +6,7 @@ import { SkillBars } from '../components/SkillBars'
 import { Confetti, CountUp, ScoreRing } from '../../components/motion'
 import { HumoExplain } from '../components/HumoExplain'
 import { HumoDrawer } from '../components/HumoDrawer'
+import { Figure, figureOf } from '../components/Figure'
 import { Passage, QuestionBody } from './TakeTest'
 
 const L = ['A', 'B', 'C', 'D']
@@ -25,6 +26,7 @@ function useInView<T extends Element>() {
 
 function ReviewItem({ test, attempt, m, i, n, onAsk }: { test: Test; attempt: Attempt; m: number; i: number; n: number; onAsk: (prefill: string) => void }) {
   const q = test.modules[m].questions[i]
+  const figure = figureOf(q).passage
   const a = attempt.answers.find((x) => x.module === m && x.index === i)!
   const ok = isCorrect(q, a.value)
   const blank = a.value == null || a.value === ''
@@ -69,14 +71,15 @@ function ReviewItem({ test, attempt, m, i, n, onAsk }: { test: Test; attempt: At
           </div>
         )}
 
-        {q.passage && (
+        {(q.passage || figure) && (
           <div>
             <button onClick={() => setShowPassage((v) => !v)} className="flex items-center gap-1 text-[13px] font-medium text-moss hover:text-pine">
               <ChevronDown className={`size-4 transition ${showPassage ? 'rotate-180' : ''}`} /> {showPassage ? 'Hide text' : 'Show text'}
             </button>
             {showPassage && (
               <div className="mt-3 rounded-2xl bg-cream p-4 sm:p-5">
-                <Passage html={q.passage} />
+                {figure && <Figure src={figure} />}
+                {q.passage && <Passage html={q.passage} />}
               </div>
             )}
           </div>

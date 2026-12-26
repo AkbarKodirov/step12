@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Flame, Heart, Trophy, X } from 'lucide-react'
 import { BlitzIcon } from '../icons'
 import { isCorrect, loadIndex, loadTest, markActive, setStore, useStore, type TestQuestion } from '../store'
+import { Figure, figureOf } from '../components/Figure'
 import { Passage } from './TakeTest'
 import { useAuth } from '../../lib/auth'
 import { markLimit, noteUse, openUpgrade, useAccount } from '../account'
@@ -197,6 +198,7 @@ export default function Blitz() {
     )
 
   if (!q) return null
+  const figure = figureOf(q).passage
   return (
     <div className="mx-auto max-w-3xl">
       <div className="flex items-center justify-between gap-3">
@@ -225,6 +227,7 @@ export default function Blitz() {
         <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.18 }} className="card mt-5 p-6 sm:p-7">
           {q.passage && (
             <div className="mb-5 rounded-2xl bg-cream p-4">
+              {figure && <Figure src={figure} />}
               <Passage html={q.passage} />
             </div>
           )}
