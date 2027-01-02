@@ -81,7 +81,7 @@ export function Results() {
                 </div>
               </div>
             </div>
-            <p className="mt-4 flex-1 text-[14px] leading-relaxed text-white/70">{s.quote ? `“${s.quote[l] ?? s.quote.original}”` : s.line?.[l]}</p>
+            <p className="mt-4 flex-1 text-[14px] leading-relaxed text-white/70">{s.quote && `“${s.quote[l] ?? s.quote.original}”`}</p>
             {s.tags && (
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {s.tags[l].map((t) => (

@@ -8,6 +8,7 @@
  *   Without a report the page says that the report is not published.
  * - `date` is left out until it is confirmed.
  * - `line` is Humo speaking about the result. It must be provable from the report or the scores.
+ *   The page does not show it: a student without a `quote` has an empty feedback space.
  * - `quote` is the student's own words, or a text the student has approved.
  *   The 8 quotes here were drafted in November 2026; the owner confirmed on 2 January 2027 that each student approved theirs.
  * - `tags` are the parts of Humo the student used. Leave them out if the student has not told us.
