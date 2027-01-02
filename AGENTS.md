@@ -21,7 +21,7 @@ This overrides any earlier content rules in `HANDOFF.md` or elsewhere when the o
 
 ## Project reminders
 
-- Live site: https://step12.onrender.com
+- Live site: https://humo-prep.com
 - Every change must work at 390px width.
 - Commit in small pieces with plain English messages and push to `main`.
 - Never commit `.env` or API keys.

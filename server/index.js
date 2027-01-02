@@ -1110,7 +1110,7 @@ app.get('/api/health', (_, res) => res.json({ status: 'ok', platform: 'Humo AI',
 /* ---------- serve the built website from the same server (one free service on Render) ---------- */
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'humo-prep.com'
 app.use((req, res, next) => {
-  if ((req.method === 'GET' || req.method === 'HEAD') && req.hostname === 'step12.onrender.com' && !req.path.startsWith('/api/'))
+  if ((req.method === 'GET' || req.method === 'HEAD') && ['step12.onrender.com', 'humo-egkq.onrender.com'].includes(req.hostname) && !req.path.startsWith('/api/'))
     return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`)
   next()
 })

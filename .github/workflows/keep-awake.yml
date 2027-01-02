@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -fsS --max-time 90 https://step12.onrender.com/api/health || true
+      - run: curl -fsS --max-time 90 https://humo-egkq.onrender.com/api/health || true
