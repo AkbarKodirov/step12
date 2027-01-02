@@ -59,19 +59,6 @@ function Countdown({ date }: { date: string | null }) {
   )
 }
 
-/** true when the banner is at least 900px wide, the width at which the landing scene puts Humo on the right. */
-function useRoomyBanner() {
-  const q = '(min-width: 1240px)'
-  const [roomy, setRoomy] = useState(() => window.matchMedia(q).matches)
-  useEffect(() => {
-    const m = window.matchMedia(q)
-    const on = () => setRoomy(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return roomy
-}
-
 function EditableScore({ label, value, onSave, accent }: { label: string; value: number | null; onSave: (n: number) => void; accent?: boolean }) {
   const [edit, setEdit] = useState(false)
   const [v, setV] = useState(String(value ?? ''))
@@ -101,7 +88,6 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
 
 export default function Home() {
   const { user } = useAuth()
-  const roomy = useRoomyBanner()
   const s = useStore()
   const first = user?.name?.split(' ')[0] ?? 'there'
   const [greeting] = useState(() => hello(first, s.settings.language))
@@ -147,11 +133,11 @@ export default function Home() {
   return (
     <div className="space-y-5">
       {/* Hero */}
-      {/* the same scene and night colour as the landing page; narrow banners keep Humo in the corner, clear of the greeting */}
-      <section className="theme-light relative overflow-hidden rounded-[28px] bg-ink text-cream ring-1 ring-white/[0.07] lg:min-h-[300px]">
+      {/* one colour, one scene: the stars drift across the whole banner and Humo sits large on the right */}
+      <section className="theme-light relative overflow-hidden rounded-[28px] bg-[#0b1d36] text-cream lg:min-h-[300px]">
         <div className="pointer-events-none absolute inset-0">
           <Suspense fallback={null}>
-            <HumoScene layout={roomy ? 'hero' : 'banner'} />
+            <HumoScene layout="banner" bg="#0b1d36" />
           </Suspense>
         </div>
         <div className="relative max-w-xl p-7 sm:p-10">
