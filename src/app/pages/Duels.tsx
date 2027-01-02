@@ -311,7 +311,7 @@ export default function Duels() {
       <div className="mx-auto max-w-2xl">
         <div className="relative overflow-hidden rounded-[28px] bg-pine p-6 text-center text-cream sm:p-10">
           <div className="pointer-events-none absolute left-1/2 top-0 size-72 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
-          <img src="/brand/humo-mark.svg" alt="" className="relative mx-auto size-14 rounded-2xl" />
+          <img src="/brand/humo-mark.svg?v=humo5" alt="" className="relative mx-auto size-14 rounded-2xl" />
           <h1 className="display relative mt-4 flex items-center justify-center gap-3 text-[40px] sm:text-[44px]">
             <GoldSwords className="size-9" /> {t.title}
           </h1>
@@ -416,7 +416,7 @@ export default function Duels() {
       <div className="mx-auto max-w-md">
         <div className="relative overflow-hidden rounded-[28px] bg-pine p-8 text-center text-cream">
           <div className="pointer-events-none absolute left-1/2 top-0 size-64 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
-          <img src="/brand/humo-mark.svg" alt="" className={`relative mx-auto size-16 rounded-2xl ${mode === 'searching' ? 'animate-pulse' : ''}`} />
+          <img src="/brand/humo-mark.svg?v=humo5" alt="" className={`relative mx-auto size-16 rounded-2xl ${mode === 'searching' ? 'animate-pulse' : ''}`} />
           <h1 className="display relative mt-5 text-[28px]">{mode === 'searching' ? t.searching : t.timeout}</h1>
           <p className="relative mt-2 text-[14px] text-cream/65">{mode === 'searching' ? t.searchingSub : t.timeoutSub}</p>
           {mode === 'searching' ? (
@@ -465,7 +465,7 @@ export default function Duels() {
       <div className="mx-auto max-w-md">
         <div className="relative overflow-hidden rounded-[28px] bg-pine p-7 text-center text-cream">
           <div className="pointer-events-none absolute left-1/2 top-0 size-64 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
-          <img src="/brand/humo-mark.svg" alt="" className="relative mx-auto size-14 animate-pulse rounded-2xl" />
+          <img src="/brand/humo-mark.svg?v=humo5" alt="" className="relative mx-auto size-14 animate-pulse rounded-2xl" />
           <h1 className="display relative mt-4 text-[26px]">{t.waiting}</h1>
           <p className="relative mt-1 text-[13.5px] text-cream/65">{t.share}</p>
           <div className="relative mt-5 rounded-2xl bg-white/10 p-4">

@@ -214,7 +214,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
   if (done)
     return (
       <div className="mx-auto max-w-2xl px-6 py-16 text-center">
-        <motion.img initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} src="/brand/humo-mark.svg" alt="" className="mx-auto size-20 rounded-3xl" />
+        <motion.img initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} src="/brand/humo-mark.svg?v=humo5" alt="" className="mx-auto size-20 rounded-3xl" />
         <h1 className="display mt-6 text-[38px]">Session done</h1>
         <p className="mt-2 text-[15px] text-moss">
           {right} of {answered.length} correct · {Math.round(ans.reduce((x, y) => x + y.seconds, 0) / 60)} min
@@ -398,7 +398,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
                         )}
                         {!a.correct && (
                           <button onClick={openWhy} className="inline-flex items-center gap-1.5 rounded-full bg-pine px-3.5 py-1.5 text-[12.5px] font-semibold text-cream">
-                            <img src="/brand/humo-mark.svg" alt="" className="size-4 rounded" /> Why was I wrong?
+                            <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-4 rounded" /> Why was I wrong?
                           </button>
                         )}
                       </span>
@@ -466,7 +466,7 @@ function Session({ items, rush, back, start, resume = false }: { items: Item[]; 
         </div>
         <div className="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto">
           <button onClick={() => setPanel(panel === 'ask' ? null : 'ask')} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0b1d36] to-[#85082a] px-3.5 text-[13px] font-semibold text-cream">
-            <img src="/brand/humo-mark.svg" alt="" className="size-5 rounded-md" /> Ask Humo
+            <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-5 rounded-md" /> Ask Humo
           </button>
           {lessonFor(item.r.skill) && (
             <Link to={lessonFor(item.r.skill)!.to} className="hidden h-10 shrink-0 items-center gap-1.5 rounded-xl bg-jg-50 px-3 text-[13px] font-semibold text-jg-700 md:inline-flex">

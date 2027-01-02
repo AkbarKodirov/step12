@@ -368,7 +368,7 @@ export function LessonPage() {
         </Link>
       )}
       <button onClick={() => setHumo(true)} className="btn btn-ghost h-11 px-5 text-[14px]">
-        <img src="/brand/humo-mark.svg" alt="" className="size-5 rounded-md" /> Ask Humo about this lesson
+        <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-5 rounded-md" /> Ask Humo about this lesson
       </button>
       <button
         onClick={() => setStore((x) => ({ ...x, lessonsDone: done ? Object.fromEntries(Object.entries(x.lessonsDone).filter(([k]) => k !== key)) : { ...x.lessonsDone, [key]: Date.now() } }))}
@@ -522,7 +522,7 @@ export function LessonPage() {
 
           <section className="card p-4">
             <div className="flex items-center gap-3">
-              <img src="/brand/humo-mark.svg" alt="" className="size-11 shrink-0 rounded-2xl" />
+              <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-11 shrink-0 rounded-2xl" />
               <p className="text-[13px] text-moss">
                 <b className="block text-[14px] text-pine">Stuck on a part?</b>Ask Humo. It knows which part of the video you’re watching.
               </p>

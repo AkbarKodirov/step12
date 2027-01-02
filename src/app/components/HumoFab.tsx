@@ -57,7 +57,7 @@ export function HumoFab() {
         className="group fixed bottom-24 right-4 z-30 flex animate-breathe items-center gap-2 rounded-full bg-pine p-1.5 text-[14px] font-semibold sm:pr-4 text-cream transition-transform hover:scale-[1.04] md:bottom-6 md:right-6"
       >
         <span className="relative">
-          <img src="/brand/humo-mark.svg" alt="" className="size-9 rounded-full ring-2 ring-jg-500" />
+          <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-9 rounded-full ring-2 ring-jg-500" />
           <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-jg-400 ring-2 ring-pine" />
         </span>
         <span className="hidden sm:inline">Ask Humo</span>

@@ -96,7 +96,7 @@ function AskHumoPlan({ plan }: { plan: WeekPlan }) {
     <div className="card relative overflow-hidden p-5">
       <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-jg-400/15 blur-3xl" />
       <div className="relative flex items-center gap-3">
-        <img src="/brand/humo-mark.svg" alt="" className="size-10 rounded-xl" />
+        <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-10 rounded-xl" />
         <div>
           <p className="text-[15px] font-semibold">Ask Humo to change your plan</p>
           <p className="text-[12.5px] text-moss">Say it in your own words — English, O'zbekcha or Русский.</p>

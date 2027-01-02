@@ -150,7 +150,7 @@ export default function Onboarding() {
               <motion.div key={step} custom={dir} variants={slide} initial="enter" animate="center" exit="exit" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
                 {step === 0 && (
                   <div>
-                    <img src="/brand/humo-mark.svg" alt="" className="size-16 rounded-2xl lg:hidden" />
+                    <img src="/brand/humo-mark.svg?v=humo5" alt="" className="size-16 rounded-2xl lg:hidden" />
                     <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1 text-[12.5px] text-jg-300 lg:mt-0">
                       <Sparkles className="size-3.5" /> Welcome to Humo AI
                     </p>

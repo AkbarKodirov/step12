@@ -231,7 +231,7 @@ export default function AppShell() {
     at.setHours(h, m, 0, 0)
     const ms = at.getTime() - Date.now()
     if (ms < 0) return
-    const t = setTimeout(() => new Notification('Time to study with Humo', { body: `Today's plan: ${(s.plan?.days[day] ?? []).map((x) => x.title).slice(0, 3).join(' · ') || 'Daily 20 words'}`, icon: '/humo-mark.png' }), ms)
+    const t = setTimeout(() => new Notification('Time to study with Humo', { body: `Today's plan: ${(s.plan?.days[day] ?? []).map((x) => x.title).slice(0, 3).join(' · ') || 'Daily 20 words'}`, icon: '/humo-mark.png?v=humo5' }), ms)
     return () => clearTimeout(t)
   }, [s.settings.reminders, s.profile.studyDays, s.profile.studyTime, s.plan])
 
@@ -310,7 +310,7 @@ export default function AppShell() {
                         {isActive && <motion.span layoutId="nav-bar" className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-jg-400" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                         <Icon className="relative size-[18px]" />
                         <span className="relative">{label}</span>
-                        {to === '/app/humo' && <img src="/brand/humo-mark.svg" alt="" className="relative ml-auto size-5 rounded-md" />}
+                        {to === '/app/humo' && <img src="/brand/humo-mark.svg?v=humo5" alt="" className="relative ml-auto size-5 rounded-md" />}
                         {!acc.pro && proOnly(to) && <Lock className="relative ml-auto size-3.5 text-cream/35" />}
                         {badge && <span className="relative ml-auto rounded-md bg-gradient-to-br from-[#f7da85] to-[#d79a22] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#4a3207]">{badge}</span>}
                       </>
