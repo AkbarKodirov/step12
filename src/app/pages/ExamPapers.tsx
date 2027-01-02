@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Calculator, CalendarClock, Clock, Layers, Lock, PlayCircle } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, Clock, Layers, Lock, PlayCircle } from 'lucide-react'
 import { useStore, type SavedRun, type TestMeta } from '../store'
 import { ScoreRing, Tilt } from '../../components/motion'
 import { FullSheet, ModeSheet } from './Tests'
@@ -10,7 +10,7 @@ import { isFreeTest } from '../../../shared/plans.js'
 
 type PaperTest = TestMeta & { year: number; month: number; region: string; form?: string }
 
-const YEARS = [2023, 2024, 2025, 2026]
+const YEARS = [2023, 2024, 2025, 2026, 2027]
 type Lang = 'en' | 'ru' | 'uz'
 const T: Record<Lang, Record<string, string>> = {
   en: {
@@ -21,7 +21,7 @@ const T: Record<Lang, Record<string, string>> = {
     bestMath: 'Best Math',
     year: 'Exam year',
     tests: 'tests',
-    soon: 'Soon',
+    soon: 'Coming soon',
     all: 'All',
     full: 'Full tests',
     rw: 'Reading & Writing',
@@ -204,8 +204,8 @@ export default function ExamPapers() {
 
   const years = useMemo(() => [...new Set([...YEARS, ...(papers ?? []).map((p) => p.year)])].sort((a, b) => a - b), [papers])
   const count = (y: number) => (papers ?? []).filter((p) => p.year === y).length
-  // default to the newest year that has papers
-  const fallback = [...years].reverse().find((y) => count(y) > 0) ?? years[years.length - 1]
+  // default to the newest year that has papers; a year with none stays locked as coming soon until its first paper is added
+  const fallback = [...years].reverse().find((y) => count(y) > 0) ?? 2026
   const year = Number(params.get('year')) || fallback
   const pick = (y: number) => setParams((p) => (p.set('year', String(y)), p), { replace: true })
 
@@ -299,10 +299,20 @@ export default function ExamPapers() {
             const on = y === year
             const n = count(y)
             return (
-              <button key={y} role="tab" aria-selected={on} onClick={() => pick(y)} className={`relative flex items-center justify-between gap-3 rounded-[16px] px-4 py-3 text-left transition ${on ? '' : 'hover:bg-cream'}`}>
+              <button key={y} role="tab" aria-selected={on} onClick={() => pick(y)} className={`relative flex items-center justify-between gap-2 rounded-[16px] px-3.5 py-3 text-left transition ${on ? '' : 'hover:bg-cream'}`}>
                 {on && <motion.span layoutId="paper-year" className="absolute inset-0 rounded-[16px] bg-pine shadow-lg shadow-pine/20" transition={{ type: 'spring', damping: 28, stiffness: 320 }} />}
                 <span className={`relative font-serif text-[24px] leading-none tabular-nums ${on ? 'text-cream' : 'text-pine'}`}>{y}</span>
-                <span className={`relative rounded-full px-2.5 py-1 text-[11.5px] font-medium ${on ? 'bg-white/15 text-cream' : n ? 'bg-jg-50 text-jg-700' : 'bg-cream text-moss'}`}>{papers ? (n ? `${n} ${t.tests}` : t.soon) : '…'}</span>
+                <span className={`relative rounded-full px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap ${on ? 'bg-white/15 text-cream' : n ? 'bg-jg-50 text-jg-700' : 'bg-cream text-moss'}`}>
+                  {!papers || failed ? (
+                    '…'
+                  ) : n ? (
+                    `${n} ${t.tests}`
+                  ) : (
+                    <span className="inline-flex items-center gap-1">
+                      <Lock className="size-3" /> {t.soon}
+                    </span>
+                  )}
+                </span>
               </button>
             )
           })}
@@ -489,9 +499,10 @@ function EmptyYear({ t, year, next, onPick }: { t: Record<string, string>; year:
   return (
     <div className="mt-8 flex flex-col items-center rounded-[28px] border-2 border-dashed border-line px-6 py-12 text-center">
       <span className="grid size-14 place-items-center rounded-2xl bg-jg-50 text-jg-700">
-        <CalendarClock className="size-6" />
+        <Lock className="size-6" />
       </span>
-      <p className="mt-4 font-serif text-[24px]">
+      <span className="mt-4 rounded-full bg-cream px-3 py-1 text-[12px] font-semibold text-moss">{t.soon}</span>
+      <p className="mt-3 font-serif text-[24px]">
         {year} {t.soonTitle}
       </p>
       <p className="mt-1.5 max-w-md text-[14px] text-moss">{t.soonSub}</p>
