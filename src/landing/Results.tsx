@@ -92,8 +92,11 @@ export function Results() {
               </div>
             )}
             {s.report && (
-              <a href={s.report.src} target="_blank" rel="noreferrer" aria-label={`${TX.report[l]}, ${s.name} (${TX.reportNote[l]})`} title={TX.reportNote[l]} className="mt-3 inline-flex items-center gap-1.5 self-start py-1.5 text-[13px] font-medium text-white/75 underline-offset-4 hover:text-white hover:underline">
-                <FileText className="size-4 text-jg-300" aria-hidden /> {TX.report[l]}
+              <a href={s.report.src} target="_blank" rel="noreferrer" aria-label={`${TX.report[l]}, ${s.name} (${TX.reportNote[l]})`} title={TX.reportNote[l]} className="mt-4 block py-1.5 text-[13px] font-medium text-white/75 underline-offset-4 hover:text-white hover:underline">
+                {s.report.inCard && <img src={s.report.src} width={s.report.width} height={s.report.height} alt="" loading="lazy" decoding="async" className="mb-2.5 h-auto w-full rounded-lg bg-white" />}
+                <span className="inline-flex items-center gap-1.5">
+                  <FileText className="size-4 text-jg-300" aria-hidden /> {TX.report[l]}
+                </span>
               </a>
             )}
           </motion.li>
