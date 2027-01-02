@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { FileText } from 'lucide-react'
 import { Reveal } from '../components/motion'
 import { useLang, type Lang } from './i18n'
 import { RESULTS } from './results/data'
@@ -24,8 +23,6 @@ const TX = {
   rw: { en: 'English', ru: 'Английский', uz: 'Ingliz tili' },
   math: { en: 'Math', ru: 'Математика', uz: 'Matematika' },
   total: { en: 'Total', ru: 'Итого', uz: 'Jami' },
-  report: { en: 'Score report', ru: 'Отчёт о баллах', uz: 'Ball hisoboti' },
-  reportNote: { en: 'private details removed', ru: 'личные данные скрыты', uz: 'shaxsiy ma’lumotlar olib tashlangan' },
 }
 
 function initials(n: string) {
@@ -90,14 +87,6 @@ export function Results() {
                   </span>
                 ))}
               </div>
-            )}
-            {s.report && (
-              <a href={s.report.src} target="_blank" rel="noreferrer" aria-label={`${TX.report[l]}, ${s.name} (${TX.reportNote[l]})`} title={TX.reportNote[l]} className="mt-4 block py-1.5 text-[13px] font-medium text-white/75 underline-offset-4 hover:text-white hover:underline">
-                {s.report.inCard && <img src={s.report.src} width={s.report.width} height={s.report.height} alt="" loading="lazy" decoding="async" className="mb-2.5 h-auto w-full rounded-lg bg-white" />}
-                <span className="inline-flex items-center gap-1.5">
-                  <FileText className="size-4 text-jg-300" aria-hidden /> {TX.report[l]}
-                </span>
-              </a>
             )}
           </motion.li>
         ))}
