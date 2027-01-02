@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HumoLogo } from '../brand/HumoLogo'
+import { Logo } from '../landing/Landing'
 
 const UPDATED = 'October 17, 2026'
 
@@ -125,27 +125,27 @@ export default function Legal({ page }: { page: 'privacy' | 'terms' }) {
   const isPrivacy = page === 'privacy'
   const sections = isPrivacy ? PRIVACY : TERMS
   return (
-    <div className="paper min-h-svh bg-cream text-pine">
-      <header className="border-b border-line">
+    <div className="min-h-svh bg-ink text-cream">
+      <header className="border-b border-white/[0.07]">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
           <Link to="/">
-            <HumoLogo className="h-8" />
+            <Logo />
           </Link>
-          <Link to={isPrivacy ? '/terms' : '/privacy'} className="py-2 text-[14.5px] text-moss hover:text-pine">
+          <Link to={isPrivacy ? '/terms' : '/privacy'} className="text-[13px] text-cream/55 hover:text-cream">
             {isPrivacy ? 'Terms of Service' : 'Privacy Policy'}
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="headline">{isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h1>
-        <p className="mt-4 text-[14px] text-moss">Last updated {UPDATED}</p>
+      <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <h1 className="display text-[clamp(2.4rem,6vw,3.6rem)]">{isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h1>
+        <p className="mt-4 text-[14px] text-cream/45">Last updated {UPDATED}</p>
         <div className="mt-12 space-y-10">
           {sections.map((s) => (
             <section key={s.h}>
-              <h2 className="font-display font-semibold text-[22px] tracking-tight">{s.h}</h2>
+              <h2 className="font-serif text-[22px] tracking-tight">{s.h}</h2>
               <div className="mt-3 space-y-3">
                 {s.p.map((t, i) => (
-                  <p key={i} className="text-[16px] leading-[1.7]">
+                  <p key={i} className="text-[15.5px] leading-[1.75] text-cream/65">
                     {t}
                   </p>
                 ))}

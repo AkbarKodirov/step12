@@ -2,7 +2,7 @@ import { Flag } from 'lucide-react'
 import { Reveal, Spotlight } from '../components/motion'
 import { DesmosScreen } from '../desmos/DesmosScreen'
 import type { DesmosScreen as Screen } from '../../shared/desmos-render.js'
-import sample from './regressionSample.json'
+import sample from './desmosSample.json'
 import { useLang, type Lang } from './i18n'
 import { Mascot } from './Roadmap'
 
@@ -72,22 +72,14 @@ export function Features() {
         <div className="mt-6 grid gap-3 md:grid-cols-6">
           <Card className="md:col-span-6 border-[#2d70b3]/30" pose="explain" title={tr(l, 'Humo solves Math the Desmos way — only in Uzbekistan', 'Humo решает математику через Desmos — только в Узбекистане', 'Humo matematikani Desmos orqali yechadi — faqat O‘zbekistonda')} body={tr(l, 'Send any Math question. Humo turns it into Desmos lines, graphs it on a real Desmos screen and checks every number before you see it. Open it live in one click, or train on 132 hard questions in the Desmos Lab.', 'Отправьте любую задачу по математике. Humo превратит её в линии Desmos, построит график на настоящем экране Desmos и проверит каждое число. Откройте вживую в один клик или тренируйтесь на 132 сложных вопросах в Desmos Lab.', 'Istalgan matematik savolni yuboring. Humo uni Desmos chiziqlariga aylantiradi, haqiqiy Desmos ekranida chizadi va har bir sonni tekshiradi. Bir bosishda jonli oching yoki Desmos Labda 132 ta qiyin savolda mashq qiling.')}>
             <div className="grid items-center gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
-              <p className="mb-3 text-[15px] font-medium leading-snug">{tr(l, 'A parabola passes through (−2, 17), (1, 2) and (5, 38). What is y when x = 10?', 'Парабола проходит через (−2, 17), (1, 2) и (5, 38). Чему равен y при x = 10?', 'Parabola (−2, 17), (1, 2) va (5, 38) nuqtalardan o‘tadi. x = 10 bo‘lganda y nechaga teng?')}</p>
               <ol className="space-y-2 font-mono text-[13px] text-white/75">
-                {[
-                  tr(l, '1  type the three points as x₁ and y₁', '1  введите три точки как x₁ и y₁', '1  uchta nuqtani x₁ va y₁ qilib yozing'),
-                  '2  y₁ ~ ax₁² + bx₁ + c',
-                  tr(l, '→  regression gives a = 2, b = −3, c = 3', '→  регрессия даёт a = 2, b = −3, c = 3', '→  regressiya: a = 2, b = −3, c = 3'),
-                  tr(l, '✓  y = 173, no system of equations', '✓  y = 173, без системы уравнений', '✓  y = 173, tenglamalar sistemasisiz'),
-                ].map((l, i) => (
+                {['1  y = 3(x − 2)', '2  y = 2x + 5', '→  intersection (11, 27)', '✓  x = 11, checked by plugging back'].map((l, i) => (
                   <li key={l} className={`rounded-xl border px-3.5 py-2.5 ${i === 3 ? 'border-jg-500/40 bg-jg-500/10 text-jg-200' : 'border-white/[0.08] bg-white/[0.03]'}`}>
                     {l}
                   </li>
                 ))}
               </ol>
-              </div>
-              <DesmosScreen screen={{ ...(sample as unknown as Screen), title: 'Humo · Desmos regression' }} compact />
+              <DesmosScreen screen={{ ...(sample as unknown as Screen), title: 'Humo · Desmos solve' }} compact />
             </div>
           </Card>
 
@@ -127,7 +119,7 @@ export function Features() {
           </Card>
 
           <Card className="md:col-span-3" pose="reading" title={tr(l, 'A study plan Humo can rewrite', 'План, который Humo может переписать', 'Humo qayta yoza oladigan o‘quv reja')} body={tr(l, 'Answer six questions and Humo builds your week. Edit any task, ask Humo to change it in your own words, and send it to Google Calendar.', 'Ответьте на шесть вопросов, и Humo составит вашу неделю. Правьте любую задачу, просите Humo изменить её своими словами и отправляйте в Google Calendar.', 'Oltita savolga javob bering, Humo haftangizni tuzadi. Istalgan topshiriqni tahrirlang, o‘z so‘zlaringiz bilan o‘zgartirishni so‘rang va Google Calendarga yuboring.')}>
-            <div className="grid grid-cols-4 gap-1.5 text-center text-[11px] lg:grid-cols-7">
+            <div className="grid grid-cols-7 gap-1.5 text-center text-[11px]">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => (
                 <div key={d} className={`rounded-xl border px-1 py-2.5 ${i === 2 ? 'border-jg-500/50 bg-jg-500/10' : 'border-white/[0.07]'}`}>
                   <p className="text-white/40">{d}</p>

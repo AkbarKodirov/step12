@@ -1,31 +1,18 @@
 import { KINDS } from '../plan'
 import { hello, timeGreeting } from '../greetings'
+import { UNIVERSITIES, uniLogo } from '../../landing/Sections'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { BookMarked, CheckCircle2, ChevronRight, NotebookPen, Pencil, Play, Target, Trophy } from 'lucide-react'
+import { BookMarked, CalendarDays, CheckCircle2, Clock, NotebookPen, Pencil, Target, Trophy } from 'lucide-react'
 import { BlitzIcon, DesmosIcon } from '../icons'
 import { useAuth } from '../../lib/auth'
 import { setStore, today, useStore } from '../store'
 import { WORDS } from '../../data/vocab'
 import { DailyQuestion } from '../components/DailyQuestion'
-import { Mascot } from '../../brand/Mascot'
+import { AnimatePresence, motion } from 'framer-motion'
 import { CountUp } from '../../components/motion'
 
 const HumoScene = lazy(() => import('../../three/HumoScene'))
-
-/** true from 1024px up: the Humo tutor card is not mounted on phones, so no 3D runs there */
-function useWide() {
-  const q = '(min-width: 1024px)'
-  const [wide, setWide] = useState(() => window.matchMedia(q).matches)
-  useEffect(() => {
-    const m = window.matchMedia(q)
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return wide
-}
 
 /** One digit of the countdown: the old one rolls down and out while the new one rolls in from above. */
 function Digit({ d }: { d: string }) {
@@ -58,13 +45,13 @@ function Countdown({ date }: { date: string | null }) {
       {units.map(([v, l]) => {
         const digits = String(v).padStart(2, '0')
         return (
-          <div key={l} aria-hidden className={`rounded-[14px] py-3 text-center ${l === 'secs' ? 'bg-jg-50 text-jg-700' : 'bg-soft'}`}>
-            <p className="flex justify-center font-display text-[24px] font-semibold leading-none sm:text-[26px]">
+          <div key={l} aria-hidden className={`rounded-2xl px-1 py-3 text-center ${l === 'secs' ? 'bg-jg-50 text-jg-700' : 'bg-cream'}`}>
+            <p className="flex justify-center font-serif text-[24px] leading-none sm:text-[28px]">
               {[...digits].map((d, i) => (
                 <Digit key={digits.length - i} d={d} />
               ))}
             </p>
-            <p className={`mt-1 text-[11.5px] ${l === 'secs' ? '' : 'text-moss'}`}>{l}</p>
+            <p className={`mt-1 text-[11px] ${l === 'secs' ? '' : 'text-moss'}`}>{l}</p>
           </div>
         )
       })}
@@ -86,11 +73,11 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
             setEdit(false)
           }}
         >
-          <input autoFocus type="number" min={400} max={1600} step={10} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => setEdit(false)} className="w-28 rounded-xl border border-line px-3 py-1.5 font-display font-semibold text-[30px] focus:border-jg-500 focus:outline-none" />
+          <input autoFocus type="number" min={400} max={1600} step={10} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => setEdit(false)} className="w-28 rounded-xl border border-line px-3 py-1.5 font-serif text-[30px] focus:border-jg-500 focus:outline-none" />
         </form>
       ) : (
         <button onClick={() => setEdit(true)} className="group flex items-center gap-2">
-          <span className={`font-display font-semibold text-[36px] leading-none tabular-nums ${accent ? 'text-jg-600' : ''}`}>{value ?? '—'}</span>
+          <span className={`font-serif text-[40px] leading-none tabular-nums ${accent ? 'text-jg-600' : ''}`}>{value ?? '—'}</span>
           <Pencil className="size-3.5 text-moss opacity-50 group-hover:opacity-100" />
         </button>
       )}
@@ -98,32 +85,6 @@ function EditableScore({ label, value, onSave, accent }: { label: string; value:
     </div>
   )
 }
-
-/** One sky over the whole greeting bar: [x %, y %, size px, brightness]. Fixed, so it looks the same on every visit. */
-const SKY = Array.from({ length: 150 }, (_, i) => {
-  const at = (n: number) => (Math.sin((i + 1) * n) * 43758.5453) % 1
-  const [x, y, size, glow] = [12.9898, 78.233, 37.719, 93.989].map((n) => Math.abs(at(n)))
-  return { x: x * 100, y: y * 100, size: 1 + size ** 3 * 2.2, glow: 0.3 + glow * 0.6 }
-})
-const SPARKS = [[33, 14, 11], [53, 76, 14], [56, 24, 9], [64, 84, 10], [94, 16, 12], [97, 72, 9]]
-
-function Sky() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      {SKY.map((s, i) => (
-        <span key={i} className={`absolute rounded-full bg-[#fff6e0] ${i >= 90 ? 'max-sm:hidden' : ''} ${i % 4 ? '' : 'ns-twinkle'}`} style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, opacity: s.glow, animationDelay: `${-(i % 11) * 0.7}s` }} />
-      ))}
-      {SPARKS.map(([x, y, size], i) => (
-        <svg key={x} viewBox="0 0 20 20" className="ns-twinkle absolute max-sm:hidden" style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${-i * 0.9}s` }}>
-          <path d="M10 0c.8 6 3.2 9 10 10-6.8 1-9.2 4-10 10-.8-6-3.2-9-10-10 6.8-1 9.2-4 10-10Z" fill={i % 2 ? '#ffd1dc' : '#fff6e0'} />
-        </svg>
-      ))}
-    </div>
-  )
-}
-
-/** Icon colours for the plan list, from the night scene. */
-const PLAN_TONES = ['bg-[#c8103f] text-white', 'bg-[#1a7285] text-white', 'bg-[#4a3a72] text-white']
 
 export default function Home() {
   const { user } = useAuth()
@@ -144,6 +105,7 @@ export default function Home() {
   const lastM = lastOf('MATH')
   const predicted = lastRW && lastM ? lastRW.scaled + lastM.scaled : null
   const shown = current ?? predicted
+  const progress = shown ? Math.min(100, Math.max(4, ((shown - 400) / (s.profile.target - 400)) * 100)) : 4
 
   const dueWords = WORDS.filter((w) => {
     const p = s.vocab[w.word]
@@ -168,136 +130,163 @@ export default function Home() {
     ? (fromPlan ?? []).map((t) => ({ icon: KIND_ICON[t.kind], title: t.title, sub: `${t.min} min · ${KINDS[t.kind].label}`, to: KINDS[t.kind].to(t), done: !!s.planDone[`${today()}:${t.id}`] }))
     : fallback
 
-  const nextIdx = plan.findIndex((t) => !t.done)
-  const wide = useWide()
-
   return (
-    <div className="space-y-8">
-      {/* Header: today's main action over one continuous sky, with Humo glowing on the right */}
-      <section className="relative overflow-hidden rounded-[18px] bg-[#0b1d36] text-white lg:min-h-[15rem]">
-        {wide && (
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <Suspense fallback={null}>
-              <HumoScene layout="banner" bg="#0b1d36" />
-            </Suspense>
-          </div>
-        )}
-        <Sky />
-        <div className="relative p-6 pr-28 sm:p-8 sm:pr-40 lg:pr-[42%]">
-          {!wide && <Mascot pose="hello" className="absolute bottom-3 right-3 size-24 sm:size-32" />}
-          <p className="text-[13px] font-medium text-white/75">{greet}</p>
-          <h1 className="page-title mt-1.5 max-w-2xl !text-white">{greeting}</h1>
-          <p className="page-lead !text-white/80">{s.attempts.length ? "Here is what to do today." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}</p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link to="/app/tests" className="btn btn-primary h-12 px-5 text-[15px]">
-              <Play className="size-4 fill-current" />
+    <div className="space-y-5">
+      {/* Hero */}
+      {/* one colour, one scene: the stars drift across the whole banner and Humo sits large on the right */}
+      <section className="theme-light relative overflow-hidden rounded-[28px] bg-[#0b1d36] text-cream lg:min-h-[300px]">
+        <div className="pointer-events-none absolute inset-0">
+          <Suspense fallback={null}>
+            <HumoScene layout="banner" bg="#0b1d36" />
+          </Suspense>
+        </div>
+        <div className="relative max-w-xl p-7 sm:p-10">
+          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[13px] font-medium text-jg-300">
+            {greet}
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="display mt-2 text-[clamp(2rem,4vw,2.9rem)]">
+            {greeting}
+          </motion.h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-cream/65">
+            {s.attempts.length ? "Here's today's plan. Humo has reviewed your last test." : "Let's find your starting score. Take your first practice test and Humo will plan the rest."}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <Link to="/app/tests" className="btn btn-green h-11 px-5 text-[14px]">
               {s.attempts.length ? 'Start a practice test' : 'Take your first test'}
             </Link>
-            <Link to="/app/humo" className="btn h-12 bg-white/12 px-5 text-[15px] text-white hover:bg-white/20">
+            <Link to="/app/humo" className="btn h-11 border border-white/15 px-5 text-[14px] text-cream hover:bg-white/[0.06]">
               Ask Humo
             </Link>
           </div>
         </div>
-        {wide && (
-          <Link to="/app/humo" aria-label="Ask Humo, your tutor" className="absolute inset-y-0 right-0 flex w-[42%] items-end justify-end px-6 pb-4 text-[12.5px] text-white/80 hover:text-white">
-            Humo, your tutor
-          </Link>
-        )}
       </section>
 
-      {/* Plan + goal */}
-      <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="card self-start p-5 sm:p-6">
-          <div className="flex items-baseline justify-between">
-            <div>
-              <h2 className="section-title">Today's plan</h2>
-              <p className="mt-0.5 text-[13px] text-moss">{s.plan ? 'From your weekly plan' : s.weakSkills[0] ? 'Based on your last test' : s.attempts.length ? 'Suggested for today' : 'A good first day'}</p>
-            </div>
-            <Link to="/app/plan" className="text-[13px] font-medium text-jg-600 hover:text-jg-700">
-              Weekly plan
-            </Link>
+      {/* Scores + countdown */}
+      <section className="grid gap-5 md:grid-cols-[1.3fr_1fr]">
+        <div className="card p-6 sm:p-7">
+          <div className="flex items-center gap-2 text-[14px] font-semibold">
+            <Target className="size-4 text-jg-600" /> Score goal
           </div>
-          {plan.length === 0 && <p className="mt-4 rounded-lg bg-cream p-5 text-center text-[13.5px] text-moss">Rest day in your plan. A light Daily 20 words keeps the streak alive.</p>}
-          <ul className="mt-3 divide-y divide-line">
-            {plan.map(({ icon: Icon, title, sub, to, done }, i) => (
-              <li key={title}>
-                <Link to={to} className="group flex items-center gap-3.5 py-3.5">
-                  <span className={`grid size-10 shrink-0 place-items-center rounded-[12px] ${done ? 'bg-soft text-moss' : PLAN_TONES[i % PLAN_TONES.length]}`}>{done ? <CheckCircle2 className="size-[18px]" /> : <Icon className="size-[18px]" />}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className={`block text-[14.5px] font-medium ${done ? 'text-moss line-through' : ''}`}>{title}</span>
-                    <span className="block text-[12.5px] text-moss">{sub}</span>
-                  </span>
-                  {i === nextIdx ? <span className="text-[13px] font-semibold text-jg-600">Start</span> : <ChevronRight className="size-4 text-moss/60 transition-transform group-hover:translate-x-0.5" />}
-                </Link>
+          <div className="mt-5 flex flex-wrap items-end gap-10">
+            <EditableScore label={current ? 'Current score' : predicted ? 'Predicted score' : 'Current score'} value={shown} onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, current: n } }))} />
+            <EditableScore label="Target score" value={s.profile.target} accent onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, target: n } }))} />
+          </div>
+          <p className="mt-5 rounded-2xl bg-cream px-4 py-3 text-[13px]">
+            {predicted ? (
+              <>
+                <span className="font-semibold">Predicted SAT: {predicted - 30}–{Math.min(1600, predicted + 30)}</span>
+                <span className="text-moss"> · from your latest R&W ({lastRW!.scaled}) and Math ({lastM!.scaled}) tests</span>
+              </>
+            ) : (
+              <span className="text-moss">Finish one Reading & Writing test and one Math test to unlock your predicted SAT score.</span>
+            )}
+          </p>
+          <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-cream">
+            <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }} className="h-full rounded-full bg-gradient-to-r from-jg-700 to-jg-400" />
+          </div>
+          <div className="mt-2 flex justify-between text-[11px] text-moss">
+            <span>400</span>
+            <span>{s.profile.target}</span>
+          </div>
+        </div>
+        <div className="card p-6 sm:p-7">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-[14px] font-semibold">
+              <CalendarDays className="size-4 text-jg-600" /> Exam countdown
+            </span>
+            <input
+              type="date"
+              value={s.profile.testDate ?? ''}
+              min={today()}
+              onChange={(e) => setStore((x) => ({ ...x, profile: { ...x.profile, testDate: e.target.value || null } }))}
+              className="rounded-lg border border-line px-2 py-1 text-[12px] text-moss focus:border-jg-500 focus:outline-none"
+              aria-label="Exam date"
+            />
+          </div>
+          <div className="mt-5">
+            <Countdown date={s.profile.testDate} />
+          </div>
+          <p className="mt-3 text-[12px] text-moss">{s.profile.testDate ? `SAT on ${new Date(s.profile.testDate).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}` : 'Pick your test date to start the countdown.'}</p>
+        </div>
+      </section>
+
+      {/* Analytics strip */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { icon: CheckCircle2, color: 'text-jg-600 bg-jg-50', label: 'Questions solved', value: answered ? <CountUp to={answered} /> : '–' },
+          { icon: Target, color: 'text-rose-600 bg-rose-50', label: 'Accuracy', value: accuracy != null ? <CountUp to={accuracy} format={(n) => `${Math.round(n)}%`} /> : '–' },
+          { icon: Clock, color: 'text-sky-600 bg-sky-50', label: 'Study time', value: hours ? (hours < 1 ? `${Math.round(hours * 60)} min` : `${hours.toFixed(1)} h`) : '–' },
+          { icon: CalendarDays, color: 'text-fuchsia-600 bg-fuchsia-50', label: 'Active days', value: `${last30} of 30` },
+        ].map(({ icon: Icon, color, label, value }, i) => (
+          <motion.div key={label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }} className="card card-hover flex items-center gap-4 p-5">
+            <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${color}`}>
+              <Icon className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[12.5px] text-moss">{label}</p>
+              <p className="font-serif text-[24px] leading-tight tabular-nums">{value}</p>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* where Humo AI students go */}
+      <section className="card overflow-hidden p-5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[15px] font-semibold">Where Humo AI students go</h2>
+          <span className="text-[12px] text-moss">Your target: {s.profile.target}</span>
+        </div>
+        <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
+          <ul className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+            {[...UNIVERSITIES, ...UNIVERSITIES].map(([u, d], i) => (
+              <li key={i} aria-hidden={i >= UNIVERSITIES.length} className="flex shrink-0 items-center gap-2.5 rounded-xl bg-soft py-2 pl-2 pr-4">
+                <span className="grid size-8 place-items-center rounded-lg bg-white">
+                  <img src={uniLogo(d)} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-7 object-contain" />
+                </span>
+                <span className="whitespace-nowrap text-[13px] font-medium">{u}</span>
               </li>
             ))}
           </ul>
         </div>
+      </section>
 
-        <div className="card p-5 sm:p-6">
-          <h2 className="section-title">Score goal</h2>
-          <div className="mt-4 flex flex-wrap items-end gap-x-10 gap-y-4">
-            <EditableScore label={current ? 'Your score, entered by you' : predicted ? 'Estimate from your tests' : 'Your score, not entered yet'} value={shown} onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, current: n } }))} />
-            <EditableScore label="Your target" value={s.profile.target} accent onSave={(n) => setStore((x) => ({ ...x, profile: { ...x.profile, target: n } }))} />
+      <DailyQuestion />
+
+      {/* Plan + recent */}
+      <section className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <div className="card p-6 sm:p-7">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[16px] font-semibold">Today's plan</h2>
+            <Link to="/app/plan" className="text-[13px] text-jg-600 hover:text-jg-700">
+              Weekly plan
+            </Link>
           </div>
-          <p className="mt-4 text-[13px] leading-relaxed">
-            {predicted ? (
-              <>
-                <span className="font-semibold">Estimated SAT: {predicted - 30} to {Math.min(1600, predicted + 30)}</span>
-                <span className="text-moss"> from your latest R&W ({lastRW!.scaled}) and Math ({lastM!.scaled}) tests</span>
-              </>
-            ) : (
-              <span className="text-moss">Finish one Reading & Writing test and one Math test to get an estimated SAT score.</span>
-            )}
-          </p>
-          <div className="mt-5 border-t border-line pt-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold">Exam countdown</span>
-              <input
-                type="date"
-                value={s.profile.testDate ?? ''}
-                min={today()}
-                onChange={(e) => setStore((x) => ({ ...x, profile: { ...x.profile, testDate: e.target.value || null } }))}
-                className="rounded-lg border border-line bg-card px-2 py-1 text-[12px] text-moss focus:border-jg-500 focus:outline-none"
-                aria-label="Exam date"
-              />
-            </div>
-            <div className="mt-3">
-              <Countdown date={s.profile.testDate} />
-            </div>
-            <p className="mt-2.5 text-[12px] text-moss">{s.profile.testDate ? `SAT on ${new Date(s.profile.testDate).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}` : 'Pick your test date to start the countdown.'}</p>
-          </div>
+          {plan.length === 0 && <p className="mt-6 rounded-2xl bg-cream p-6 text-center text-[13.5px] text-moss">Rest day in your plan 🌿 — a light Daily 20 words keeps the streak alive.</p>}
+          <ul className="mt-4 space-y-2.5">
+            {plan.map(({ icon: Icon, title, sub, to, done }, i) => (
+              <motion.li key={title} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.07 }}>
+                <Link to={to} className="card-hover flex items-center gap-4 rounded-2xl border border-line p-4">
+                  <span className={`grid size-10 place-items-center rounded-xl ${done ? 'bg-jg-500 text-white' : 'bg-cream text-pine'}`}>{done ? <CheckCircle2 className="size-5" /> : <Icon className="size-5" />}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block text-[14.5px] font-medium ${done ? 'text-moss line-through' : ''}`}>{title}</span>
+                    <span className="block text-[12.5px] text-moss">{sub}</span>
+                  </span>
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
         </div>
-      </section>
-
-      {/* One quiet stats row */}
-      <section className="card grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x [&>div:nth-child(-n+2)]:border-b [&>div:nth-child(-n+2)]:border-line sm:[&>div:nth-child(-n+2)]:border-b-0">
-        {[
-          { label: 'Questions solved', value: answered ? <CountUp to={answered} /> : '–' },
-          { label: 'Accuracy', value: accuracy != null ? <CountUp to={accuracy} format={(n) => `${Math.round(n)}%`} /> : '–' },
-          { label: 'Study time', value: hours ? (hours < 1 ? `${Math.round(hours * 60)} min` : `${hours.toFixed(1)} h`) : '–' },
-          { label: 'Active days', value: `${last30} of 30` },
-        ].map(({ label, value }) => (
-          <div key={label} className="px-5 py-4">
-            <p className="text-[12.5px] text-moss">{label}</p>
-            <p className="mt-0.5 font-display font-semibold text-[24px] leading-tight tabular-nums">{value}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <DailyQuestion />
-        <div className="card self-start p-5 sm:p-6">
-          <div className="flex items-baseline justify-between">
-            <h2 className="section-title">Recent tests</h2>
-            <Link to="/app/results" className="text-[13px] font-medium text-jg-600 hover:text-jg-700">
+        <div className="card p-6 sm:p-7">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[16px] font-semibold">Recent tests</h2>
+            <Link to="/app/results" className="text-[13px] text-jg-600 hover:text-jg-700">
               See all
             </Link>
           </div>
           {s.attempts.length === 0 ? (
-            <div className="mt-4 rounded-lg border border-dashed border-line p-6 text-center text-[13px] text-moss">No tests yet. Your results will show up here.</div>
+            <div className="mt-6 rounded-2xl border border-dashed border-line p-8 text-center text-[13px] text-moss">No tests yet. Your results will show up here.</div>
           ) : (
-            <ul className="mt-2 divide-y divide-line">
+            <ul className="mt-4 divide-y divide-line">
               {s.attempts
                 .slice(-5)
                 .reverse()
@@ -311,7 +300,7 @@ export default function Home() {
                         </span>
                       </span>
                       <span className="text-right">
-                        <span className="block font-display font-semibold text-[20px] tabular-nums">{a.scaled}</span>
+                        <span className="block font-serif text-[20px] tabular-nums">{a.scaled}</span>
                         <span className="text-[11px] text-moss">
                           {a.raw}/{a.total}
                         </span>

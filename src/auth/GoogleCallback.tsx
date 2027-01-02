@@ -25,12 +25,12 @@ export default function GoogleCallback() {
       .catch((e) => setError((e as Error).message))
   }, [nav, signInWithGoogle])
   return (
-    <div className="paper grid min-h-svh place-items-center bg-cream px-6 text-center text-pine">
+    <div className="grid min-h-svh place-items-center bg-ink px-6 text-center text-cream">
       <div>
         <img src="/brand/humo-mark.svg" alt="" className={`mx-auto size-16 rounded-2xl ${error ? '' : 'animate-pulse'}`} />
-        <p role="status" className="mt-5 text-[16px]">{error ?? 'Signing you in with Google…'}</p>
+        <p className="mt-5 text-[16px]">{error ?? 'Signing you in with Google…'}</p>
         {error && (
-          <Link to="/login" className="btn btn-primary mt-6 h-12 px-6 text-[15px]">
+          <Link to="/login" className="mt-6 inline-flex rounded-full bg-cream px-6 py-3 text-[14px] font-semibold text-ink">
             Back to sign in
           </Link>
         )}

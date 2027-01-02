@@ -79,9 +79,9 @@ const WHY: { title: L3; body: L3 }[] = [
   {
     title: { en: 'Free to start', ru: 'Можно начать бесплатно', uz: 'Bepul boshlash mumkin' },
     body: {
-      en: 'A full question bank of 4,000+ questions is free, with Pro for when your test date is close.',
-      ru: 'Полный банк из 4 000+ вопросов бесплатен, а Pro нужен, когда экзамен близко.',
-      uz: '4 000+ savollik to‘liq bank bepul, Pro esa imtihon yaqinlashganda kerak bo‘ladi.',
+      en: 'A full question bank of 5,200+ questions is free, with Pro for when your test date is close.',
+      ru: 'Полный банк из 5 200+ вопросов бесплатен, а Pro нужен, когда экзамен близко.',
+      uz: '5 200+ savollik to‘liq bank bepul, Pro esa imtihon yaqinlashganda kerak bo‘ladi.',
     },
   },
 ]

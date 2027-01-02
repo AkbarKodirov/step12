@@ -111,7 +111,7 @@ function useAdminData(token: string | null): Ctx {
 function PlanBadge({ p }: { p: Plan }) {
   if (p.tier === 'free') return <span className="rounded-full bg-soft px-2 py-0.5 text-[11.5px] font-semibold text-moss">Free{p.expired ? ' · Pro ended' : ''}</span>
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-pine px-2 py-0.5 text-[11.5px] font-bold text-cream">
+    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-2 py-0.5 text-[11.5px] font-bold text-[#3a2400]">
       <Crown className="size-3" /> {p.source === 'owner' ? 'Pro · always' : p.until ? `Pro · until ${day(p.until)}` : 'Pro · no end date'}
     </span>
   )
@@ -132,7 +132,7 @@ function PageHead({ title, sub }: { title: string; sub: string }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="page-title">{title}</h1>
+        <h1 className="display text-[clamp(1.9rem,4vw,2.6rem)] leading-tight">{title}</h1>
         <p className="mt-1 text-[14px] text-moss">{sub}</p>
       </div>
       <div className="flex items-center gap-3">
@@ -189,7 +189,7 @@ function GrantForm() {
             </option>
           ))}
         </select>
-        <button disabled={!!busy} className="btn h-11 bg-pine px-5 text-[14px] text-cream disabled:opacity-60">
+        <button disabled={!!busy} className="btn h-11 bg-gradient-to-r from-amber-300 to-amber-500 px-5 text-[14px] text-[#3a2400] disabled:opacity-60">
           <Crown className="size-4" /> Make Pro
         </button>
       </div>
@@ -245,7 +245,7 @@ function BulkGrant({ title, hint, schoolField }: { title: string; hint: string; 
             </option>
           ))}
         </select>
-        <button disabled={busy || !count} className="btn h-11 bg-pine px-5 text-[14px] text-cream disabled:opacity-60">
+        <button disabled={busy || !count} className="btn h-11 bg-gradient-to-r from-amber-300 to-amber-500 px-5 text-[14px] text-[#3a2400] disabled:opacity-60">
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />} Give Pro{count ? ` to ${count}` : ''}
         </button>
       </div>
@@ -373,12 +373,13 @@ function Overview() {
         ))}
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
-        <div className="card relative overflow-hidden px-5 py-5 sm:px-6">
-          <p className="relative flex items-center gap-1.5 text-[12.5px] text-moss">
+        <div className="relative overflow-hidden rounded-[24px] bg-[#03244a] px-5 py-5 text-white sm:px-6">
+          <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#bb0937]/40 blur-3xl" />
+          <p className="relative flex items-center gap-1.5 text-[12.5px] text-white/60">
             <Wallet className="size-3.5" /> Monthly value of Pro students
           </p>
           <p className="relative mt-0.5 text-[30px] font-semibold tabular-nums">{uzs(s.monthlyUzs)} so'm</p>
-          <p className="relative text-[12px] text-moss">
+          <p className="relative text-[12px] text-white/55">
             {Math.round(s.monthlyUzs / data.config.priceUzs)} Pro × {uzs(data.config.priceUzs)} so'm, not counting always-Pro accounts
           </p>
         </div>
@@ -827,45 +828,44 @@ export default function AdminApp() {
   }
   return (
     <AdminCtx.Provider value={ctx}>
-      <div className="paper min-h-svh bg-cream text-pine md:bg-[#0b1d36] md:py-2 md:pl-64 md:pr-2">
-        <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-[#0b1d36] p-3 text-white md:flex">
+      <div className="min-h-svh bg-cream pb-20 text-pine md:pb-0 md:pl-64">
+        <aside className="theme-light fixed inset-y-0 left-0 hidden w-64 flex-col bg-[#03244a] p-4 text-white md:flex">
           <div className="flex items-center gap-2.5 px-2 py-2">
             <HumoLogo className="h-8" />
-            <span className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+            <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white/80">Admin</span>
           </div>
           <nav className="mt-6 flex-1 space-y-0.5">
             {NAV.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors ${isActive ? 'font-semibold text-white' : 'text-white/72 hover:bg-white/8 hover:text-white'}`}>
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-medium transition-colors ${isActive ? 'text-white' : 'text-white/60 hover:bg-white/[0.05] hover:text-white'}`}>
                 {({ isActive }) => (
                   <>
-                    {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 rounded-[12px] bg-white/16" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                    <Icon className="duo relative size-[19px]" />
+                    {isActive && <motion.span layoutId="admin-pill" className="absolute inset-0 rounded-xl bg-white/[0.1]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                    <Icon className="relative size-[18px]" />
                     <span className="relative">{label}</span>
                   </>
                 )}
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center gap-3 px-1 pt-3">
-            <span className="grid size-8 place-items-center rounded-full bg-[#c8103f] text-[13px] font-semibold text-white">
+          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.06] p-2.5">
+            <span className="grid size-8 place-items-center rounded-full bg-[#bb0937] text-[13px] font-semibold">
               <ShieldCheck className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium">Admin</p>
-              <p className="truncate text-[12px] text-white/65">{user?.email}</p>
+              <p className="truncate text-[11px] text-white/45">{user?.email}</p>
             </div>
-            <button aria-label="Log out" onClick={logout} className="rounded-lg p-1.5 text-white/72 hover:bg-white/10 hover:text-white">
+            <button aria-label="Log out" onClick={logout} className="rounded-lg p-1.5 text-white/45 hover:bg-white/[0.08] hover:text-white">
               <LogOut className="size-4" />
             </button>
           </div>
         </aside>
 
-        <div className="min-h-svh bg-cream pb-20 md:min-h-[calc(100svh-1rem)] md:overflow-clip md:rounded-[20px] md:pb-0">
-        <header className="sticky top-0 z-30 border-b border-line bg-cream md:hidden">
+        <header className="sticky top-0 z-30 border-b border-line bg-cream/85 backdrop-blur-xl md:hidden">
           <div className="flex h-16 items-center justify-between px-4">
             <span className="flex items-center gap-2">
               <HumoLogo className="h-7" />
-              <span className="rounded-md bg-soft px-1.5 py-0.5 text-[11px] font-semibold text-moss">Admin</span>
+              <span className="rounded-md bg-[#03244a] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">Admin</span>
             </span>
             <button onClick={logout} className="btn btn-ghost h-9 px-3 text-[12.5px]">
               <LogOut className="size-4" /> Log out
@@ -892,11 +892,10 @@ export default function AdminApp() {
             </motion.div>
           )}
         </main>
-        </div>
 
-        <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
+        <nav className="theme-light fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-[#03244a] pb-[env(safe-area-inset-bottom)] md:hidden">
           {NAV.map(({ to, short, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] ${isActive ? 'font-semibold text-jg-600' : 'text-moss'}`}>
+            <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 text-[11px] ${isActive ? 'text-amber-300' : 'text-white/55'}`}>
               <Icon className="size-5" />
               {short}
             </NavLink>

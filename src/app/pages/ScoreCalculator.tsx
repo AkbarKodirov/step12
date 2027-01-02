@@ -26,7 +26,7 @@ function Section({ label, value, max, onChange }: { label: string; value: Mods; 
         )
       })}
       <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-4">
-        <p className="font-display text-[34px] font-semibold leading-none tabular-nums">{scaleSection(right, max * 2)}</p>
+        <p className="font-serif text-[34px] leading-none tabular-nums">{scaleSection(right, max * 2)}</p>
         <p className="text-[13px] tabular-nums text-moss">
           {right} / {max * 2} in total
         </p>
@@ -41,15 +41,15 @@ export default function ScoreCalculator() {
   const total = scaleSection(rw[0] + rw[1], 54) + scaleSection(m[0] + m[1], 44)
   return (
     <div>
-      <h1 className="page-title">Score calculator</h1>
+      <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Score calculator</h1>
       <p className="mt-2 max-w-2xl text-[15px] text-moss">Set how many you got right in each module to see roughly what a raw score converts to. The real SAT is adaptive, so the exact score also depends on which questions you got right — treat this as an estimate.</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr_0.8fr]">
         <Section label="Reading & Writing" value={rw} max={27} onChange={setRw} />
         <Section label="Math" value={m} max={22} onChange={setM} />
-        <section className="card flex flex-col justify-center p-6">
-          <p className="text-[13px] text-moss">Estimated SAT total</p>
-          <p className="mt-1 font-display text-[56px] font-semibold tracking-[-0.03em] leading-none tabular-nums">{total}</p>
-          <p className="mt-3 text-[12.5px] text-moss">
+        <section className="flex flex-col justify-center rounded-[24px] bg-pine p-6 text-cream">
+          <p className="text-[13px] text-cream/55">Estimated SAT total</p>
+          <p className="display mt-1 text-[64px] leading-none tabular-nums">{total}</p>
+          <p className="mt-3 text-[12.5px] text-cream/55">
             Likely range {Math.max(400, total - 40)}–{Math.min(1600, total + 40)}
           </p>
         </section>
